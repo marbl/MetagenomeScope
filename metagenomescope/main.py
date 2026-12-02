@@ -1727,16 +1727,17 @@ def run(
             Input("infoCovLenElesTab", "n_clicks"),
             Input("covlenEleScatterXScale", "value"),
             Input("covlenEleScatterYScale", "value"),
+            Input("covlenEleScatterNRType", "value"),
             prevent_initial_call=True,
         )
-        def plot_covlen_ele_scatter(n_clicks, xscale, yscale):
+        def plot_covlen_ele_scatter(n_clicks, xscale, yscale, nr_type):
             fig = go.Figure()
             desc = (
                 f"{ag.cov_source.title()} lengths and "
                 f"{ui_config.COVATTR2PLURAL[ag.cov_field]}"
             )
             fancycovtitle = ui_config.COVATTR2TITLE[ag.cov_field]
-            names, covs, lens, missing_info = ag.to_covlen_ele_scatter()
+            names, covs, lens, missing_info = ag.to_covlen_ele_scatter(nr_type)
             fig.add_trace(
                 # "whatever. go my scattergls"
                 go.Scattergl(

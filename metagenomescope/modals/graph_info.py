@@ -251,8 +251,8 @@ def get_covlen_eles_tab(ag):
     return html.Div(
         [
             html.Div(id="covlenEleScatterContainer"),
-            # chart_utils.get_nr_cc_option(ag, "covlenEleScatterNRType"),
-            # ui_config.OPTIONS_SEP,
+            chart_utils.get_nr_cc_option(ag, "covlenEleScatterNRType"),
+            ui_config.OPTIONS_SEP,
             chart_utils.get_scatterplot_options(
                 "covlenEleScatterXScale",
                 "covlenEleScatterYScale",

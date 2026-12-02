@@ -1007,21 +1007,9 @@ class AssemblyGraph(object):
 
         if self.has_covlens:
             for obj in id2obj.values():
-                if self.cov_field in obj.data:
-                    ocov = obj.data[self.cov_field]
-                    if ocov is not None:
-                        olen = obj.data[self.length_field]
-                        if olen is None:
-                            # should never happen, since we already should have
-                            # verified that all nodes or all edges have lengths
-                            raise WeirdError(
-                                f"{obj} has no {self.length_field}"
-                            )
-                        if self.node_centric:
-                            key = obj.name
-                        else:
-                            key = obj.get_userspecified_id()
-                        self.name2covlen[key] = (ocov, olen)
+                covlen = self.get_covlen(obj)
+                if covlen is not None:
+                    self.name2covlen[covlen[0]] = (covlen[1], covlen[2])
 
         if self.node_centric:
             id2obj = self.nodeid2obj
@@ -2732,6 +2720,22 @@ class AssemblyGraph(object):
         cc_sizes.insert(0, sum(cc_sizes))
         return cc_names, cc_parents, cc_sizes, cc_aggs
 
+    def get_covlen(self, obj):
+        if self.cov_field in obj.data:
+            ocov = obj.data[self.cov_field]
+            if ocov is not None:
+                olen = obj.data[self.length_field]
+                if olen is None:
+                    # should never happen, since we already should have
+                    # verified that all nodes or all edges have lengths
+                    raise WeirdError(f"{obj} has no {self.length_field}")
+                if self.node_centric:
+                    key = obj.basename
+                else:
+                    key = obj.get_userspecified_id()
+                return (key, ocov, olen)
+        return None
+
     def get_covs(self, nr_type):
         graph_utils.validate_nr_type(self, nr_type)
         if nr_type == ui_config.CHART_SINGLE:
@@ -2772,17 +2776,39 @@ class AssemblyGraph(object):
         else:
             return self.lengths
 
-    def to_covlen_ele_scatter(self):
+    def to_covlen_ele_scatter(self, nr_type):
+        graph_utils.validate_nr_type(self, nr_type)
         lens = []
         covs = []
         names = []
-        for objname, (ocov, olen) in self.name2covlen.items():
-            lens.append(olen)
-            covs.append(ocov)
-            names.append(objname)
+        if nr_type == ui_config.CHART_SINGLE:
+            missing_cov_ct = 0
+            possible_covlen_ct = 0
+            for cc in self.get_ccs(nr_type):
+                if self.node_centric:
+                    objfunc = cc.gen_unique_nodes
+                else:
+                    objfunc = cc.gen_real_edges
+                for obj in objfunc(nr_type):
+                    possible_covlen_ct += 1
+                    covlen = self.get_covlen(obj)
+                    if covlen is None:
+                        missing_cov_ct += 1
+                    else:
+                        lens.append(covlen[2])
+                        covs.append(covlen[1])
+                        names.append(covlen[0])
+        else:
+            for objname, (ocov, olen) in self.name2covlen.items():
+                lens.append(olen)
+                covs.append(ocov)
+                names.append(objname)
+            missing_cov_ct = self.missing_cov_ct
+            possible_covlen_ct = self.possible_covlen_ct
+
         missing_info = chart_utils.get_plot_missing_data_msg(
-            self.missing_cov_ct,
-            self.possible_covlen_ct,
+            missing_cov_ct,
+            possible_covlen_ct,
             self.cov_source,
             "not having coverage data",
         )
