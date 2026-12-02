@@ -1537,6 +1537,7 @@ def run(
             Input("covHistMaxX", "n_submit"),
             Input("covHistMaxXApply", "n_clicks"),
             Input("covHistYScale", "value"),
+            Input("covHistNRType", "value"),
             prevent_initial_call=True,
         )
         def plot_cov_hist(
@@ -1549,6 +1550,7 @@ def run(
             maxx_n_submit,
             maxx_n_clicks,
             yscale,
+            nr_type,
         ):
             try:
                 ibins = ui_utils.get_hist_nbins(nbinsx)
@@ -1566,7 +1568,8 @@ def run(
                 f"{ag.cov_source.title()} "
                 f"{ui_config.COVATTR2PLURAL[ag.cov_field]}"
             )
-            covs, title = ui_utils.truncate_hist(ag.covs, title, maxx)
+            cov_vals, missing_cov_ct, possible_cov_ct = ag.get_covs(nr_type)
+            covs, title = ui_utils.truncate_hist(cov_vals, title, maxx)
             fig.add_trace(
                 go.Histogram(
                     x=covs,
@@ -1584,8 +1587,8 @@ def run(
             )
             chart_utils.prettify_go_fig(fig)
             missing_info = chart_utils.get_plot_missing_data_msg(
-                ag.missing_cov_ct,
-                ag.possible_covlen_ct,
+                missing_cov_ct,
+                possible_cov_ct,
                 ag.cov_source,
                 "not having coverage data",
             )

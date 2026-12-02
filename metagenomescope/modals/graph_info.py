@@ -211,10 +211,12 @@ def get_components_tab(ag):
     return modal_utils.get_tabs(navs, panes)
 
 
-def get_lengths_tab():
+def get_lengths_tab(ag):
     return html.Div(
         [
             html.Div(id="seqLenHistContainer"),
+            # chart_utils.get_nr_cc_option(ag, "seqLenHistNRType"),
+            # ui_config.OPTIONS_SEP,
             chart_utils.get_hist_options(
                 "seqLenHistNumBins",
                 "seqLenHistNumBinsApply",
@@ -226,10 +228,12 @@ def get_lengths_tab():
     )
 
 
-def get_coverages_tab():
+def get_coverages_tab(ag):
     return html.Div(
         [
             html.Div(id="covHistContainer"),
+            chart_utils.get_nr_cc_option(ag, "covHistNRType"),
+            ui_config.OPTIONS_SEP,
             chart_utils.get_hist_options(
                 "covHistNumBins",
                 "covHistNumBinsApply",
@@ -243,10 +247,12 @@ def get_coverages_tab():
     )
 
 
-def get_covlen_eles_tab():
+def get_covlen_eles_tab(ag):
     return html.Div(
         [
             html.Div(id="covlenEleScatterContainer"),
+            # chart_utils.get_nr_cc_option(ag, "covlenEleScatterNRType"),
+            # ui_config.OPTIONS_SEP,
             chart_utils.get_scatterplot_options(
                 "covlenEleScatterXScale",
                 "covlenEleScatterYScale",
@@ -286,12 +292,12 @@ def get_modal_body(ag):
         panes.append(modal_utils.get_pane(get_components_tab(ag), "infoCCTab"))
 
     navs.append(modal_utils.get_nav("Lengths", "infoLengthsTab"))
-    panes.append(modal_utils.get_pane(get_lengths_tab(), "infoLengthsTab"))
+    panes.append(modal_utils.get_pane(get_lengths_tab(ag), "infoLengthsTab"))
 
     if ag.has_covs:
         navs.append(modal_utils.get_nav("Coverages", "infoCoveragesTab"))
         panes.append(
-            modal_utils.get_pane(get_coverages_tab(), "infoCoveragesTab")
+            modal_utils.get_pane(get_coverages_tab(ag), "infoCoveragesTab")
         )
 
         if ag.has_covlens:
@@ -303,7 +309,7 @@ def get_modal_body(ag):
             )
             panes.append(
                 modal_utils.get_pane(
-                    get_covlen_eles_tab(), "infoCovLenElesTab"
+                    get_covlen_eles_tab(ag), "infoCovLenElesTab"
                 )
             )
 

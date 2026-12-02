@@ -897,6 +897,22 @@ class AssemblyGraph(object):
             have a coverage but also they won't be described in this count
             because that would be silly.
 
+        self.possible_cov_ct: int
+            Number of available coverages + number of missing coverages.
+            Basically, this is a way of saying "if every possible node or edge
+            in the input graph had an associated coverage, how big would
+            self.covs be?"
+
+            This should ALWAYS (?) be the same as self.possible_covlen_ct,
+            at least given the types of graphs we accept in December 2026:
+            for GFA / FASTG / LastGraph files nodes have both length & cov,
+            and for DOT files edges have both length & cov. This means that
+            the only filetype where length & cov are separate is GML, and in
+            those graphs we strictly enforce that all edges must have a cov
+            (bsize) given.
+
+            ... But we track this anyway just out of paranoia + future proofing
+
         self.possible_covlen_ct: int
             Equal to len(self.lengths). Basically, this is a way of saying
             "if every possible node or edge in the input graph had an
@@ -938,6 +954,7 @@ class AssemblyGraph(object):
         self.has_covlens = False
         self.name2covlen = {}
         self.missing_cov_ct = 0
+        self.possible_cov_ct = 0
 
         # Do the nodes have coverages?
         for ncfield in ui_config.NODE_COV_ATTRS:
@@ -962,6 +979,7 @@ class AssemblyGraph(object):
                 id2obj = self.edgeid2obj
 
             for obj in id2obj.values():
+                self.possible_cov_ct += 1
                 if self.cov_field in obj.data:
                     cov = obj.data[self.cov_field]
                     if cov is not None:
@@ -2714,6 +2732,31 @@ class AssemblyGraph(object):
         cc_sizes.insert(0, sum(cc_sizes))
         return cc_names, cc_parents, cc_sizes, cc_aggs
 
+    def get_covs(self, nr_type):
+        graph_utils.validate_nr_type(self, nr_type)
+        if nr_type == ui_config.CHART_SINGLE:
+            covs = []
+            missing_cov_ct = 0
+            possible_cov_ct = 0
+            for cc in self.get_ccs(nr_type):
+                if self.cov_source == "node":
+                    objfunc = cc.gen_unique_nodes
+                else:
+                    objfunc = cc.gen_real_edges
+                for obj in objfunc(nr_type):
+                    possible_cov_ct += 1
+                    if self.cov_field in obj.data:
+                        cov = obj.data[self.cov_field]
+                        if cov is not None:
+                            covs.append(cov)
+                            continue
+                    missing_cov_ct += 1
+            # TODO what happens when there are covs, but none of the DC'd
+            # ccs have covs? presumably just show an empty plot...
+            return covs, missing_cov_ct, possible_cov_ct
+        else:
+            return self.covs, self.missing_cov_ct, self.possible_cov_ct
+
     def to_covlen_ele_scatter(self):
         lens = []
         covs = []
@@ -2769,29 +2812,24 @@ class AssemblyGraph(object):
                 # but i don't wanna do that ._.)
                 if self.node_centric:
                     # NODES have lengths and covs.
-                    seen_basenames = set()
-                    for n in cc.get_nodes(nr_type):
-                        bn = n.basename
-                        # only consider a node with a basename once - this
-                        # means that we only process a split node pair once
-                        if bn not in seen_basenames and bn in self.name2covlen:
-                            ncov, nlen = self.name2covlen[bn]
+                    for n in cc.gen_unique_nodes(nr_type):
+                        if n.basename in self.name2covlen:
+                            # TODO can merge this code with edge case below
+                            ncov, nlen = self.name2covlen[n.basename]
                             cc_total_len += nlen
                             cc_total_weighted_cov += nlen * ncov
-                            seen_basenames.add(bn)
                             covs_given_in_cc = True
                             cc_cov_ct += 1
                 else:
                     # EDGES have lengths and covs.
-                    for e in cc.get_edges(nr_type):
-                        if not e.is_fake:
-                            eid = e.get_userspecified_id()
-                            if eid in self.name2covlen:
-                                ecov, elen = self.name2covlen[eid]
-                                cc_total_len += elen
-                                cc_total_weighted_cov += elen * ecov
-                                covs_given_in_cc = True
-                                cc_cov_ct += 1
+                    for e in cc.gen_real_edges(nr_type):
+                        eid = e.get_userspecified_id()
+                        if eid in self.name2covlen:
+                            ecov, elen = self.name2covlen[eid]
+                            cc_total_len += elen
+                            cc_total_weighted_cov += elen * ecov
+                            covs_given_in_cc = True
+                            cc_cov_ct += 1
                 # avoid division by zero issues. not that any node or
                 # edge should have a length of zero lol. anyway if
                 # cc_total_len is 0 we'll detect it below and not include
@@ -2808,12 +2846,11 @@ class AssemblyGraph(object):
                     # x-axis = total node length
                     # y-axis = average edge cov
                     cc_total_len = cc.total_length
-                    for e in cc.get_edges(nr_type):
-                        if not e.is_fake:
-                            cc_total_unweighted_cov += e.data[self.cov_field]
-                            num_seen_covs += 1
-                            covs_given_in_cc = True
-                            cc_cov_ct += 1
+                    for e in cc.gen_real_edges(nr_type):
+                        cc_total_unweighted_cov += e.data[self.cov_field]
+                        num_seen_covs += 1
+                        covs_given_in_cc = True
+                        cc_cov_ct += 1
                 else:
                     # edges have lengths, nodes have coverages. We don't
                     # currently support any graphs that are formatted like

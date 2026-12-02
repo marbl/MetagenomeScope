@@ -631,6 +631,32 @@ class Subgraph(object):
         else:
             return self.edges
 
+    def gen_unique_nodes(self, nr_type=ui_config.CHART_DOUBLE):
+        """Generates Nodes, only reporting split nodes once.
+
+        Parameters
+        ----------
+        nr_type: str
+
+        Yields
+        ------
+        Node
+            If multiple nodes in this Subgraph would share the same basename
+            (due to being split), then this will only yield one of them. Which
+            is yielded (-L or -R) is arbitrary.
+        """
+        seen_basenames = set()
+        for n in self.get_nodes(nr_type):
+            bn = n.basename
+            if bn not in seen_basenames:
+                seen_basenames.add(n)
+                yield n
+
+    def gen_real_edges(self, nr_type=ui_config.CHART_DOUBLE):
+        for e in self.get_edges(nr_type):
+            if not e.is_fake:
+                yield e
+
     def to_cyjs(
         self, scope_settings, modifier_settings, layout_alg, layout_params
     ):
