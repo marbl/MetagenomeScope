@@ -429,7 +429,7 @@ COVATTR2PLURAL = {
 
 COVATTR2TITLE = {
     "cov": "Coverage",
-    "kp1mer_cov": "(K+1)-mer Cov",
+    "kp1mer_cov": "(K+1)-mer cov",
     "bsize": "Bundle Size",
     "multiplicity": "Multiplicity",
 }
