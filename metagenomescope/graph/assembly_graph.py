@@ -2739,6 +2739,49 @@ class AssemblyGraph(object):
         return None
 
     def get_covs(self, nr_type):
+        """Returns coverage values for a histogram, and some other info.
+
+        Parameters
+        ----------
+        nr_type: str
+            One of {ui_config.CHART_DOUBLE, ui_config.CHART_SINGLE}.
+
+        Returns
+        -------
+        covs, missing_cov_ct, possible_cov_ct: list of float, int, int
+            covs is the main thing -- it is a list of coverage values to be
+            plotted in a histogram.
+
+            missing_cov_ct indicates the number of coverage values that were
+            not present in the graph, causing some nodes or edges to be
+            unrepresented in the histogram.
+
+            possible_cov_ct indicates the total number of possible coverage
+            values in the graph. This should be equal to
+            len(covs) + missing_cov_ct.
+
+        Notes
+        -----
+        In theory, we could run into the situation where a graph HAS coverages
+        (hence why we would be showing the coverage histogram in the first
+        place) but where, after filtering to NR components and decoupling the
+        graph (due to a CHART_SINGLE nr_type), none of these coverages are
+        included in the corresponding part of the graph.
+
+        This hypothetical situation would result in covs being [], and
+        missing_cov_ct == possible_cov_ct.
+
+        So, first off, this is fine -- passing a [] to Plotly for the histogram
+        seems to work as expected (it just shows an empty plot, so -- in
+        conjunction with the message about missing coverage data -- the user
+        can figure it out).
+
+        Beyond that! I think this situation might be impossible given the
+        current inputs we accept, because the only types of graphs that can
+        be asymmetric like this are FASTG and DOT -- and we require that all
+        nodes or edges (respectively) in those types of graphs have coverages
+        given. So, whatever.
+        """
         graph_utils.validate_nr_type(self, nr_type)
         if nr_type == ui_config.CHART_SINGLE:
             covs = []
@@ -2756,8 +2799,11 @@ class AssemblyGraph(object):
                         covs.append(cov)
                     else:
                         missing_cov_ct += 1
-            # TODO what happens when there are covs, but none of the DC'd
-            # ccs have covs? presumably just show an empty plot...
+            if len(covs) == 0:
+                logger.warning(
+                    "No coverage data available to plot. This suggests that "
+                    "your graph is asymmetric in a weird way we didn't expect?"
+                )
             return covs, missing_cov_ct, possible_cov_ct
         else:
             return self.covs, self.missing_cov_ct, self.possible_cov_ct
