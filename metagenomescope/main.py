@@ -1591,7 +1591,7 @@ def run(
             )
             return no_update, dcc.Graph(figure=fig), missing_info
 
-    if ag.has_covs:
+    if ag.has_covs and ag.multiple_ccs:
 
         @callback(
             Output("covlenCCScatterGraph", "figure"),
