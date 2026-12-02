@@ -97,7 +97,7 @@ def get_total_length_label(node_centric):
 
 def get_weightedavg_cov_label(node_centric, cov_field):
     coverage = ui_config.COVATTR2TITLE_LOWER[cov_field]
-    return f"Length-weighted average {get_noun(node_centric)} {coverage}"
+    return f"Length-weighted average<br>{get_noun(node_centric)} {coverage}"
 
 
 def get_unweightedavg_cov_label(node_centric, cov_field):
