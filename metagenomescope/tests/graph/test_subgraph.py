@@ -398,3 +398,43 @@ def test_decouple_non_cc_subgraph_currently_fails():
     with pytest.raises(WeirdError) as ei:
         sg.decouple(ag.graph, ag.nodename2objs)
     assert str(ei.value) == "Decoupling not currently supported for non-CCs"
+
+
+def test_gen_unique_nodes():
+    ag = AssemblyGraph("metagenomescope/tests/input/2bubbcyc.gfa")
+    cc = ag.components[0]
+    u = list(cc.gen_unique_nodes())
+    assert len(u) == 6
+    assert set(n.basename for n in u) == {
+        "39",
+        "195",
+        "118",
+        "22",
+        "21",
+        "251",
+    }
+
+
+def test_gen_real_edges():
+    ag = AssemblyGraph("metagenomescope/tests/input/2bubbcyc.gfa")
+    cc = ag.components[0]
+    r = list(cc.gen_real_edges())
+    assert len(r) == 8
+    etups = []
+    for e in r:
+        etups.append(
+            (
+                ag.nodeid2obj[e.new_src_id].name,
+                ag.nodeid2obj[e.new_tgt_id].name,
+            )
+        )
+    assert set(etups) == {
+        ("39-R", "195"),
+        ("39-R", "118"),
+        ("195", "22-L"),
+        ("118", "22-L"),
+        ("22-R", "21"),
+        ("22-R", "251"),
+        ("21", "39-L"),
+        ("251", "39-L"),
+    }

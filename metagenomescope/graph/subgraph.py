@@ -649,7 +649,7 @@ class Subgraph(object):
         for n in self.get_nodes(nr_type):
             bn = n.basename
             if bn not in seen_basenames:
-                seen_basenames.add(n)
+                seen_basenames.add(bn)
                 yield n
 
     def gen_real_edges(self, nr_type=ui_config.CHART_DOUBLE):
