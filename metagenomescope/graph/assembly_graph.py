@@ -2762,7 +2762,7 @@ class AssemblyGraph(object):
         if nr_type == ui_config.CHART_SINGLE:
             lengths = []
             for cc in self.get_ccs(nr_type):
-                if self.cov_source == "node":
+                if self.node_centric:
                     objfunc = cc.gen_unique_nodes
                 else:
                     objfunc = cc.gen_real_edges
