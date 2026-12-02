@@ -632,7 +632,7 @@ class Subgraph(object):
             return self.edges
 
     def gen_unique_nodes(self, nr_type=ui_config.CHART_DOUBLE):
-        """Generates Nodes, only reporting split nodes once.
+        """Generates nodes, only reporting split nodes once.
 
         Parameters
         ----------
@@ -653,6 +653,7 @@ class Subgraph(object):
                 yield n
 
     def gen_real_edges(self, nr_type=ui_config.CHART_DOUBLE):
+        """Generates real edges (i.e. ignoring fake edges)."""
         for e in self.get_edges(nr_type):
             if not e.is_fake:
                 yield e
