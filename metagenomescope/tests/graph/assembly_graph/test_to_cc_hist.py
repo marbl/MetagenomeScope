@@ -65,3 +65,11 @@ def test_get_cc_ele_cts_lja_dot():
     assert ag.get_cc_ele_cts(E, nr_type=D) == [1, 1]
     assert ag.get_cc_ele_cts(N, nr_type=S) == [2]
     assert ag.get_cc_ele_cts(E, nr_type=S) == [1]
+
+
+def test_get_cc_ele_cts_split_nodes_fake_edges():
+    ag = AssemblyGraph("metagenomescope/tests/input/2bubbcyc.gfa")
+    assert ag.get_cc_ele_cts(N, nr_type=D) == [6, 6]
+    assert ag.get_cc_ele_cts(E, nr_type=D) == [8, 8]
+    assert ag.get_cc_ele_cts(N, nr_type=S) == [6]
+    assert ag.get_cc_ele_cts(E, nr_type=S) == [8]
