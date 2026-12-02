@@ -215,8 +215,8 @@ def get_lengths_tab(ag):
     return html.Div(
         [
             html.Div(id="seqLenHistContainer"),
-            # chart_utils.get_nr_cc_option(ag, "seqLenHistNRType"),
-            # ui_config.OPTIONS_SEP,
+            chart_utils.get_nr_cc_option(ag, "seqLenHistNRType"),
+            ui_config.OPTIONS_SEP,
             chart_utils.get_hist_options(
                 "seqLenHistNumBins",
                 "seqLenHistNumBinsApply",

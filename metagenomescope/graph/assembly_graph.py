@@ -2757,6 +2757,21 @@ class AssemblyGraph(object):
         else:
             return self.covs, self.missing_cov_ct, self.possible_cov_ct
 
+    def get_lengths(self, nr_type):
+        graph_utils.validate_nr_type(self, nr_type)
+        if nr_type == ui_config.CHART_SINGLE:
+            lengths = []
+            for cc in self.get_ccs(nr_type):
+                if self.cov_source == "node":
+                    objfunc = cc.gen_unique_nodes
+                else:
+                    objfunc = cc.gen_real_edges
+                for obj in objfunc(nr_type):
+                    lengths.append(obj.data[self.length_field])
+            return lengths
+        else:
+            return self.lengths
+
     def to_covlen_ele_scatter(self):
         lens = []
         covs = []

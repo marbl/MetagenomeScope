@@ -1476,6 +1476,7 @@ def run(
         Input("seqLenHistMaxX", "n_submit"),
         Input("seqLenHistMaxXApply", "n_clicks"),
         Input("seqLenHistYScale", "value"),
+        Input("seqLenHistNRType", "value"),
         prevent_initial_call=True,
     )
     def plot_seqlen_hist(
@@ -1488,6 +1489,7 @@ def run(
         maxx_n_submit,
         maxx_n_clicks,
         yscale,
+        nr_type,
     ):
         try:
             ibins = ui_utils.get_hist_nbins(nbinsx)
@@ -1500,7 +1502,8 @@ def run(
                 no_update,
             )
         title = f"{ag.seq_noun.title()} sequence lengths"
-        lens, title = ui_utils.truncate_hist(ag.lengths, title, maxx)
+        len_vals = ag.get_lengths(nr_type)
+        lens, title = ui_utils.truncate_hist(len_vals, title, maxx)
         fig = go.Figure()
         fig.add_trace(
             go.Histogram(
