@@ -2800,6 +2800,7 @@ class AssemblyGraph(object):
                     else:
                         missing_cov_ct += 1
             if len(covs) == 0:
+                logger = logging.getLogger(__name__)
                 logger.warning(
                     "No coverage data available to plot. This suggests that "
                     "your graph is asymmetric in a weird way we didn't expect?"
