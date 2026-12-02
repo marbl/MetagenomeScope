@@ -1601,9 +1601,12 @@ def run(
             Input("covlenCCScatterXScale", "value"),
             Input("covlenCCScatterYScale", "value"),
             Input("covlenCCScatterNRType", "value"),
+            Input("covlenCCScatterFancyLabels", "value"),
             prevent_initial_call=True,
         )
-        def plot_covlen_cc_scatter(btn_nclicks, xscale, yscale, nr_type):
+        def plot_covlen_cc_scatter(
+            btn_nclicks, xscale, yscale, nr_type, fancy_labels
+        ):
             fig = go.Figure()
             (
                 cc_names,
@@ -1612,9 +1615,9 @@ def run(
                 cc_scaled_sizes,
                 missing_cc_ct,
                 aggname,
-                xlatex,
-                ylatex,
-            ) = ag.to_covlen_cc_scatter(nr_type)
+                xlabel,
+                ylabel,
+            ) = ag.to_covlen_cc_scatter(nr_type, fancy_labels)
             fig.add_trace(
                 go.Scattergl(
                     text=cc_names,
@@ -1645,8 +1648,8 @@ def run(
             title = chart_utils.get_covlen_cc_title(ag, nr_type)
             fig.update_layout(
                 title_text=title,
-                xaxis_title_text=xlatex,
-                yaxis_title_text=ylatex,
+                xaxis_title_text=xlabel,
+                yaxis_title_text=ylabel,
                 xaxis_type=xscale,
                 yaxis_type=yscale,
             )

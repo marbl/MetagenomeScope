@@ -23,6 +23,10 @@ def get_eqn_parts(node_centric):
     return n, objs
 
 
+def get_noun(node_centric):
+    return "node" if node_centric else "edge"
+
+
 def get_total_length_latex(node_centric, incl_dollarsigns=True):
     n, objs = get_eqn_parts(node_centric)
     lenaxislatex_inner = (
@@ -85,6 +89,23 @@ def get_unweightedavg_cov_latex(node_centric, cov_field):
             r"\text{Edges}"
             r"|}$"
         )
+
+
+def get_total_length_label(node_centric):
+    return f"Total {get_noun(node_centric)} length"
+
+
+def get_weightedavg_cov_label(node_centric, cov_field):
+    coverage = ui_config.COVATTR2TITLE_LOWER[cov_field]
+    return f"Length-weighted average {get_noun(node_centric)} {coverage}"
+
+
+def get_unweightedavg_cov_label(node_centric, cov_field):
+    if not node_centric:
+        raise WeirdError("we don't support this yet")
+    else:
+        coverage = ui_config.COVATTR2TITLE_LOWER[cov_field]
+        return f"Average edge {coverage}"
 
 
 def get_plot_missing_data_msg(num, den, noun, reason):
@@ -294,6 +315,39 @@ def get_scatterplot_options(x_scale_id, y_scale_id):
             ),
             ui_config.OPTIONS_SEP,
         ]
+    )
+
+
+def get_fancy_label_option(html_obj_id):
+    return dbc.InputGroup(
+        [
+            dbc.InputGroupText(
+                "Show fancy math axis labels?",
+                className="input-group-text-next-to-radio-button-group",
+            ),
+            html.Div(
+                dbc.RadioItems(
+                    options=[
+                        {
+                            "label": "Yes",
+                            "value": ui_config.FANCY_LABELS_YES,
+                        },
+                        {
+                            "label": "No",
+                            "value": ui_config.FANCY_LABELS_NO,
+                        },
+                    ],
+                    value=ui_config.FANCY_LABELS_YES,
+                    className="btn-group",
+                    inputClassName="btn-check",
+                    labelClassName="btn btn-sm btn-outline-dark",
+                    labelCheckedClassName="active",
+                    id=html_obj_id,
+                ),
+                className="btn-opt-group",
+            ),
+        ],
+        size="sm",
     )
 
 

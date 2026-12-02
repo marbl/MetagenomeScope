@@ -229,6 +229,12 @@ ELE_TYPE_TO_HIST_BAR_COLOR = {CHART_NODES: "#0a0", CHART_EDGES: "#7a0"}
 CHART_SINGLE = "single"
 CHART_DOUBLE = "double"
 
+# yes means show fancy LaTeX math labels; no means don't.
+# matters because some browsers / environments* mess up the y-axis label so this
+# gives us a bail out option *(e.g. firefox on macos)
+FANCY_LABELS_YES = "yes"
+FANCY_LABELS_NO = "no"
+
 # if a graph has < this many components, then don't bother aggregating its
 # components in the treemap
 MIN_LARGE_CC_COUNT = 100
@@ -426,6 +432,15 @@ COVATTR2TITLE = {
     "kp1mer_cov": "(K+1)-mer Cov",
     "bsize": "Bundle Size",
     "multiplicity": "Multiplicity",
+}
+
+# like COVATTR2TITLE, but in lowercase. Except I wanna keep K uppercase because
+# k vs. K is an important distinction in LJA
+COVATTR2TITLE_LOWER = {
+    "cov": "coverage",
+    "kp1mer_cov": "(K+1)-mer cov",
+    "bsize": "bundle size",
+    "multiplicity": "multiplicity",
 }
 
 # some attributes are obvious and/or not worth showing in the selected element

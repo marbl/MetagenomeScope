@@ -143,6 +143,8 @@ def get_cc_covlen_tab(ag):
                 "covlenCCScatterXScale",
                 "covlenCCScatterYScale",
             ),
+            chart_utils.get_fancy_label_option("covlenCCScatterFancyLabels"),
+            ui_config.OPTIONS_SEP,
             html.Div(
                 id="covlenCCScatterMissingInfo",
             ),

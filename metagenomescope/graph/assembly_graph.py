@@ -2730,13 +2730,16 @@ class AssemblyGraph(object):
         )
         return names, covs, lens, missing_info
 
-    def to_covlen_cc_scatter(self, nr_type):
+    def to_covlen_cc_scatter(self, nr_type, fancy_labels):
         """Returns info for a scatterplot of component coverage x length.
 
         Parameters
         ----------
         nr_type: str
             One of {ui_config.CHART_DOUBLE, ui_config.CHART_SINGLE}.
+
+        fancy_labels: str
+            One of {ui_config.FANCY_LABELS_YES, ui_config.FANCY_LABELS_NO}.
         """
         graph_utils.validate_multiple_ccs(self)
         graph_utils.validate_nr_type(self, nr_type)
@@ -2832,17 +2835,26 @@ class AssemblyGraph(object):
                 ect = ui_utils.pluralize(cc.num_real_edges, "edge")
                 cc_names.append(f"{cc.cc_num:,} ({nct}, {ect})")
 
-        xlatex = chart_utils.get_total_length_latex(self.node_centric)
         if self.has_covlens:
-            ylatex = chart_utils.get_weightedavg_cov_latex(
-                self.node_centric, self.cov_field
-            )
             aggname = "Weighted Average"
         else:
-            ylatex = chart_utils.get_unweightedavg_cov_latex(
-                self.node_centric, self.cov_field
-            )
             aggname = "Average"
+
+        if fancy_labels == ui_config.FANCY_LABELS_YES:
+            xlblfunc = chart_utils.get_total_length_latex
+            if self.has_covlens:
+                ylblfunc = chart_utils.get_weightedavg_cov_latex
+            else:
+                ylblfunc = chart_utils.get_unweightedavg_cov_latex
+        else:
+            xlblfunc = chart_utils.get_total_length_label
+            if self.has_covlens:
+                ylblfunc = chart_utils.get_weightedavg_cov_label
+            else:
+                ylblfunc = chart_utils.get_unweightedavg_cov_label
+
+        xlabel = xlblfunc(self.node_centric)
+        ylabel = ylblfunc(self.node_centric, self.cov_field)
 
         return (
             cc_names,
@@ -2851,8 +2863,8 @@ class AssemblyGraph(object):
             cc_scaled_sizes,
             missing_cc_ct,
             aggname,
-            xlatex,
-            ylatex,
+            xlabel,
+            ylabel,
         )
 
     def run_seq_search(self, in_fasta):

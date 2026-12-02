@@ -55,6 +55,8 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
   - Currently, this contains controls that can be used to change how selected
     nodes are represented, and how wide various types of edges should be.
 
+- Add some basic pattern label options (`Offset` and `Outline`).
+
 - For the component length × coverage scatterplot: using Plotly's box / lasso
   selection tools in this plot now shows a list of all selected components
   ([#448](https://github.com/marbl/MetagenomeScope/issues/448)).
@@ -70,19 +72,6 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
 - Add the option to use logarithmic scales for the length × coverage
   scatterplots.
 
-- Add some basic pattern label options (`Offset` and `Outline`).
-
-- More features for copying information about selected elements:
-
-  - You can now select and copy text from the node/edge/pattern/path tables
-    ([#298](https://github.com/marbl/MetagenomeScope/issues/298)).
-  
-  - Because the above functionality can be clunky if you want to copy the
-    names of multiple selected nodes at once, without all of the other data
-    in the table: add a small UI element underneath the table of selected nodes
-    that you can use to copy the names of selected nodes to the clipboard
-    ([#481](https://github.com/marbl/MetagenomeScope/issues/481)).
-
 - Add the option
   `Show only nonredundant components, and decouple strand-tangled components?`
   to the treemap, component histogram, and length × coverage component scatterplot
@@ -95,6 +84,28 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
   - This makes these plots more useful in most cases, because it will just
     represent each pair of nodes {`X`, `-X`} once instead of twice. (Same for
     edges.)
+
+- Add the option `Show fancy math axis labels?` to the length × coverage
+  scatterplot.
+
+  - This is selected by default (matching the existing behavior); turning it
+    off will replace the fancy LaTeX axis label with a simpler plain-text
+    description.
+
+  - I mainly added this because some browsers / environments cut off part of
+    the fancy y-axis labels, but the simpler descriptions could also make the
+    plots more interpretable.
+
+- More features for copying information about selected elements:
+
+  - You can now select and copy text from the node/edge/pattern/path tables
+    ([#298](https://github.com/marbl/MetagenomeScope/issues/298)).
+
+  - Because the above functionality can be clunky if you want to copy the
+    names of multiple selected nodes at once, without all of the other data
+    in the table: add a small UI element underneath the table of selected nodes
+    that you can use to copy the names of selected nodes to the clipboard
+    ([#481](https://github.com/marbl/MetagenomeScope/issues/481)).
 
 - Add the `--dry` command-line option. If specified, this will quit before
   starting a server with Dash. (Useful for benchmarking.)
