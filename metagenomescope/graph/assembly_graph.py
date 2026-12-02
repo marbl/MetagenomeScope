@@ -980,15 +980,11 @@ class AssemblyGraph(object):
 
             for obj in id2obj.values():
                 self.possible_cov_ct += 1
-                if self.cov_field in obj.data:
-                    cov = obj.data[self.cov_field]
-                    if cov is not None:
-                        self.covs.append(cov)
-                        continue
-                # If this node/edge didn't have the cov field at all in its
-                # data dict - or if it had it, but the value was None - then
-                # ignore
-                self.missing_cov_ct += 1
+                has_cov, cov = self.get_cov_if_given(obj)
+                if has_cov:
+                    self.covs.append(cov)
+                else:
+                    self.missing_cov_ct += 1
             if len(self.covs) > 0:
                 self.has_covs = True
 
@@ -2720,20 +2716,26 @@ class AssemblyGraph(object):
         cc_sizes.insert(0, sum(cc_sizes))
         return cc_names, cc_parents, cc_sizes, cc_aggs
 
-    def get_covlen(self, obj):
+    def get_cov_if_given(self, obj):
         if self.cov_field in obj.data:
-            ocov = obj.data[self.cov_field]
-            if ocov is not None:
-                olen = obj.data[self.length_field]
-                if olen is None:
-                    # should never happen, since we already should have
-                    # verified that all nodes or all edges have lengths
-                    raise WeirdError(f"{obj} has no {self.length_field}")
-                if self.node_centric:
-                    key = obj.basename
-                else:
-                    key = obj.get_userspecified_id()
-                return (key, ocov, olen)
+            cov = obj.data[self.cov_field]
+            if cov is not None:
+                return (True, cov)
+        return (False, None)
+
+    def get_covlen(self, obj):
+        has_cov, ocov = self.get_cov_if_given(obj)
+        if has_cov:
+            olen = obj.data[self.length_field]
+            if olen is None:
+                # should never happen, since we already should have
+                # verified that all nodes or all edges have lengths
+                raise WeirdError(f"{obj} has no {self.length_field}")
+            if self.node_centric:
+                key = obj.basename
+            else:
+                key = obj.get_userspecified_id()
+            return (key, ocov, olen)
         return None
 
     def get_covs(self, nr_type):
@@ -2749,12 +2751,11 @@ class AssemblyGraph(object):
                     objfunc = cc.gen_real_edges
                 for obj in objfunc(nr_type):
                     possible_cov_ct += 1
-                    if self.cov_field in obj.data:
-                        cov = obj.data[self.cov_field]
-                        if cov is not None:
-                            covs.append(cov)
-                            continue
-                    missing_cov_ct += 1
+                    has_cov, cov = self.get_cov_if_given(obj)
+                    if has_cov:
+                        covs.append(cov)
+                    else:
+                        missing_cov_ct += 1
             # TODO what happens when there are covs, but none of the DC'd
             # ccs have covs? presumably just show an empty plot...
             return covs, missing_cov_ct, possible_cov_ct
