@@ -415,11 +415,20 @@ def test_gen_unique_nodes():
     }
 
 
-def test_gen_real_edges():
-    ag = AssemblyGraph("metagenomescope/tests/input/2bubbcyc.gfa")
+def test_gen_unique_nodes_decoupled():
+    ag = AssemblyGraph("metagenomescope/tests/input/simple-strand-tangled.gfa")
     cc = ag.components[0]
-    r = list(cc.gen_real_edges())
-    assert len(r) == 8
+
+    u = list(cc.gen_unique_nodes(nr_type=ui_config.CHART_DOUBLE))
+    assert len(u) == 6
+    assert set(n.basename for n in u) == {"-3", "-2", "-1", "1", "2", "3"}
+
+    u = list(cc.gen_unique_nodes(nr_type=ui_config.CHART_SINGLE))
+    assert len(u) == 3
+    assert set(n.basename for n in u) == {"-3", "1", "2"}
+
+
+def get_edge_tuples(ag, r):
     etups = []
     for e in r:
         etups.append(
@@ -428,7 +437,15 @@ def test_gen_real_edges():
                 ag.nodeid2obj[e.new_tgt_id].name,
             )
         )
-    assert set(etups) == {
+    return etups
+
+
+def test_gen_real_edges():
+    ag = AssemblyGraph("metagenomescope/tests/input/2bubbcyc.gfa")
+    cc = ag.components[0]
+    r = list(cc.gen_real_edges())
+    assert len(r) == 8
+    assert set(get_edge_tuples(ag, r)) == {
         ("39-R", "195"),
         ("39-R", "118"),
         ("195", "22-L"),
@@ -438,3 +455,29 @@ def test_gen_real_edges():
         ("21", "39-L"),
         ("251", "39-L"),
     }
+
+
+def test_gen_real_edges_decoupled():
+    ag = AssemblyGraph("metagenomescope/tests/input/simple-strand-tangled.gfa")
+    cc = ag.components[0]
+
+    r = list(cc.gen_real_edges(nr_type=ui_config.CHART_DOUBLE))
+    assert len(r) == 6
+    assert set(get_edge_tuples(ag, r)) == {
+        ("-3", "1"),
+        ("1", "2"),
+        ("1", "-2"),
+        ("2", "-1"),
+        ("-2", "-1"),
+        ("-1", "3"),
+    }
+
+    r = list(cc.gen_real_edges(nr_type=ui_config.CHART_SINGLE))
+    assert len(r) == 3
+    etups = get_edge_tuples(ag, r)
+    assert ("-3", "1") in etups
+    assert ("1", "2") in etups
+    # iirc decoupling should be deterministic, but let's allow either case
+    # here -- i don't really care which of the two edges gets shown so long
+    # as one of them is
+    assert ("1", "2") in etups or ("2", "1") in etups
