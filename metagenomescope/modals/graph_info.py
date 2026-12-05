@@ -45,7 +45,7 @@ def get_overview_tab_content(ag):
         ),
         html.P(
             "Note that, as of writing, these counts include "
-            "both + and - copies of nodes / edges / components."
+            "both + and \u2212 copies of nodes / edges / components."
         ),
         html.P(
             [
