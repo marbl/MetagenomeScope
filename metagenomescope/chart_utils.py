@@ -355,11 +355,14 @@ def get_treemap_options(ag):
     return get_nr_cc_option(ag, "ccTreemapNRType")
 
 
-def add_noncc_plot_nr_suffix(title, nr_type):
+def add_noncc_plot_nr_suffix(ag, title, nr_type):
     if nr_type == ui_config.CHART_SINGLE:
         suff = " (nonredundant and decoupled)"
     else:
-        suff = " (both + and \u2212 copies)"
+        if ag.orientation_in_name:
+            suff = " (both + and \u2212 copies)"
+        else:
+            suff = ""
     return f"{title}{suff}"
 
 

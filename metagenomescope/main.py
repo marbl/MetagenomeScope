@@ -1504,7 +1504,7 @@ def run(
         title = f"{ag.seq_noun.title()} sequence lengths"
         len_vals = ag.get_lengths(nr_type)
         lens, title = ui_utils.truncate_hist(len_vals, title, maxx)
-        title = chart_utils.add_noncc_plot_nr_suffix(title, nr_type)
+        title = chart_utils.add_noncc_plot_nr_suffix(ag, title, nr_type)
         fig = go.Figure()
         fig.add_trace(
             go.Histogram(
@@ -1574,7 +1574,7 @@ def run(
             )
             cov_vals, missing_cov_ct, possible_cov_ct = ag.get_covs(nr_type)
             covs, title = ui_utils.truncate_hist(cov_vals, title, maxx)
-            title = chart_utils.add_noncc_plot_nr_suffix(title, nr_type)
+            title = chart_utils.add_noncc_plot_nr_suffix(ag, title, nr_type)
             fig.add_trace(
                 go.Histogram(
                     x=covs,
@@ -1734,13 +1734,11 @@ def run(
         )
         def plot_covlen_ele_scatter(n_clicks, xscale, yscale, nr_type):
             fig = go.Figure()
-            title = chart_utils.add_noncc_plot_nr_suffix(
-                (
-                    f"{ag.cov_source.title()} lengths and "
-                    f"{ui_config.COVATTR2PLURAL[ag.cov_field]}"
-                ),
-                nr_type,
+            title = (
+                f"{ag.cov_source.title()} lengths and "
+                f"{ui_config.COVATTR2PLURAL[ag.cov_field]}"
             )
+            title = chart_utils.add_noncc_plot_nr_suffix(ag, title, nr_type)
             fancycovtitle = ui_config.COVATTR2TITLE[ag.cov_field]
             names, covs, lens, missing_info = ag.to_covlen_ele_scatter(nr_type)
             fig.add_trace(
