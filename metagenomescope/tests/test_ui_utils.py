@@ -703,6 +703,42 @@ def test_get_curr_drawn_text_nr_multiple():
     )
 
 
+def test_get_curr_drawn_text_nr_all_nr_ccs():
+    # this graph has two components, both of which are strand-tangled.
+    # so even if we draw the full thing, we still won't do any filtering!
+    ag = AssemblyGraph(
+        "metagenomescope/tests/input/strand-tangled-two-ccs.gfa"
+    )
+    assert (
+        uu.get_curr_drawn_text(
+            {
+                "draw_type": config.DRAW_NR,
+                "scope_settings": [ui_config.NR_CCS],
+            },
+            ag,
+        )
+        == "#1 \u2013 2"
+    )
+
+
+def test_get_curr_drawn_text_all_all_nr_ccs():
+    # this graph has two components, both of which are strand-tangled.
+    # so even if we draw the full thing, we still won't do any filtering!
+    ag = AssemblyGraph(
+        "metagenomescope/tests/input/strand-tangled-two-ccs.gfa"
+    )
+    assert (
+        uu.get_curr_drawn_text(
+            {
+                "draw_type": config.DRAW_ALL,
+                "scope_settings": [],
+            },
+            ag,
+        )
+        == "#1 \u2013 2"
+    )
+
+
 def test_get_curr_drawn_text_cc_nr_filtering_single():
     ag = AssemblyGraph("metagenomescope/tests/input/sample1.gfa")
     assert (
@@ -892,6 +928,24 @@ def test_get_curr_drawn_text_decoupling_all_ccs():
             {
                 "draw_type": config.DRAW_ALL,
                 "scope_settings": [ui_config.DECOUPLE],
+            },
+            ag,
+        )
+        == "#1 \u2013 2; all decoupled"
+    )
+
+
+def test_get_curr_drawn_text_decoupling_nr_all_ccs():
+    # shouldnt make a difference since all of the ccs in this
+    # graph are strand-tangled and thus nonredundant
+    ag = AssemblyGraph(
+        "metagenomescope/tests/input/strand-tangled-two-ccs.gfa"
+    )
+    assert (
+        uu.get_curr_drawn_text(
+            {
+                "draw_type": config.DRAW_NR,
+                "scope_settings": [ui_config.DECOUPLE, ui_config.NR_CCS],
             },
             ag,
         )

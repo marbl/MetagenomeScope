@@ -951,7 +951,8 @@ def get_curr_drawn_text(done_flushing, ag):
                 t = fmt_num_ranges(nr_cc_nums)
             else:
                 t = _get_range_text_from_bounds_only(1, len(ag.components))
-                t += f"; filtered to {pluralize(nrct, 'nonredundant component')}"
+                if len(ag.components) > nrct:
+                    t += f"; filtered to {pluralize(nrct, 'nonredundant component')}"
             if dc:
                 t = add_decoupled_info_text(t, nr_cc_nums & st_cc_nums, nrct)
 
