@@ -813,6 +813,76 @@ def test_get_curr_drawn_text_decoupling_1_cc():
     )
 
 
+def test_get_curr_drawn_text_decoupling_nr_no_strand_tangled():
+    ag = AssemblyGraph("metagenomescope/tests/input/sample1.gfa")
+    assert (
+        uu.get_curr_drawn_text(
+            {
+                "draw_type": config.DRAW_NR,
+                "scope_settings": [ui_config.DECOUPLE, ui_config.NR_CCS],
+            },
+            ag,
+        )
+        == "#1 \u2013 4; filtered to 2 nonredundant components"
+    )
+
+
+def test_get_curr_drawn_text_decoupling_no_strand_tangled():
+    ag = AssemblyGraph("metagenomescope/tests/input/sample1.gfa")
+    assert (
+        uu.get_curr_drawn_text(
+            {
+                "draw_type": config.DRAW_ALL,
+                "scope_settings": [ui_config.DECOUPLE],
+            },
+            ag,
+        )
+        == "#1 \u2013 4"
+    )
+
+
+def test_get_curr_drawn_text_nr_loop_gfa():
+    ag = AssemblyGraph("metagenomescope/tests/input/loop.gfa")
+    assert (
+        uu.get_curr_drawn_text(
+            {
+                "draw_type": config.DRAW_NR,
+                "scope_settings": [ui_config.NR_CCS],
+            },
+            ag,
+        )
+        == "#1 \u2013 6; filtered to 4 nonredundant components"
+    )
+
+
+def test_get_curr_drawn_text_decoupling_nr_loop_gfa():
+    ag = AssemblyGraph("metagenomescope/tests/input/loop.gfa")
+    assert (
+        uu.get_curr_drawn_text(
+            {
+                "draw_type": config.DRAW_NR,
+                "scope_settings": [ui_config.DECOUPLE, ui_config.NR_CCS],
+            },
+            ag,
+        )
+        == "#1 \u2013 6; filtered to 4 nonredundant components; decoupled #1 \u2013 2"
+    )
+
+
+def test_get_curr_drawn_text_decoupling_loop_gfa():
+    ag = AssemblyGraph("metagenomescope/tests/input/loop.gfa")
+    assert (
+        uu.get_curr_drawn_text(
+            {
+                "draw_type": config.DRAW_ALL,
+                "scope_settings": [ui_config.DECOUPLE],
+            },
+            ag,
+        )
+        == "#1 \u2013 6; decoupled #1 \u2013 2"
+    )
+
+
 def test_get_node_names():
     assert uu.get_node_names("1,2,3,node_5,  abc,,,3,node_6, node_5") == {
         "1",
