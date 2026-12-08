@@ -883,6 +883,22 @@ def test_get_curr_drawn_text_decoupling_loop_gfa():
     )
 
 
+def test_get_curr_drawn_text_decoupling_all_ccs():
+    ag = AssemblyGraph(
+        "metagenomescope/tests/input/strand-tangled-two-ccs.gfa"
+    )
+    assert (
+        uu.get_curr_drawn_text(
+            {
+                "draw_type": config.DRAW_ALL,
+                "scope_settings": [ui_config.DECOUPLE],
+            },
+            ag,
+        )
+        == "#1 \u2013 2; all decoupled"
+    )
+
+
 def test_get_node_names():
     assert uu.get_node_names("1,2,3,node_5,  abc,,,3,node_6, node_5") == {
         "1",
