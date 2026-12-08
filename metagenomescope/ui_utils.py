@@ -836,6 +836,34 @@ def fmt_num_ranges(nums, thousands_seps=True):
 
 
 def add_decoupled_info_text(cdt, drawn_dc_cc_nums, total_num_drawn_cc_nums):
+    """Adds information about decoupling to the currently drawn summary.
+
+    Parameters
+    ----------
+    cdt: str
+        Partial summary of what is currently drawn, to which we may add
+        information about any decoupling that was done.
+
+    drawn_dc_cc_nums: set of int
+        Component numbers of all strand-tangled components that are currently
+        drawn. You can think of this as representing an intersection of two
+        sets: all currently drawn components, and all strand-tangled
+        components.
+
+    total_num_drawn_cc_nums: int
+        The total number of components that are currently drawn.
+
+    Returns
+    -------
+    str
+        This will contain the input cdt parameter as a prefix.
+
+        If any of the currently-drawn components are strand-tangled, then
+        information about these strand-tangled (and thus decoupled) components
+        will be added to the end of this string.
+
+        (Otherwise, this will be equal to cdt.)
+    """
     suffix = ""
     if len(drawn_dc_cc_nums) > 0:
         if len(drawn_dc_cc_nums) == total_num_drawn_cc_nums:

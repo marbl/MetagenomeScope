@@ -899,6 +899,24 @@ def test_get_curr_drawn_text_decoupling_all_ccs():
     )
 
 
+def test_get_curr_drawn_text_decoupling_but_no_decoupled_ccs_drawn():
+    ag = AssemblyGraph(
+        "metagenomescope/tests/input/strand-tangled-with-other-ccs.gfa"
+    )
+    assert (
+        uu.get_curr_drawn_text(
+            {
+                "draw_type": config.DRAW_CCS,
+                "cc_nums": [2, 3, 4],
+                "orig_cc_nums": [],
+                "scope_settings": [ui_config.DECOUPLE],
+            },
+            ag,
+        )
+        == "#2 \u2013 4"
+    )
+
+
 def test_get_node_names():
     assert uu.get_node_names("1,2,3,node_5,  abc,,,3,node_6, node_5") == {
         "1",
