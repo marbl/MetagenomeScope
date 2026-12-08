@@ -327,13 +327,6 @@ class AssemblyGraph(object):
             f"{ui_utils.fmt_qty(self.n50, self.length_units)}."
         )
 
-        # Records the bounding boxes of each component in the graph. Indexed by
-        # component number (1-indexed). (... We could also store this as an
-        # array, but due to the whole component skipping stuff that sounds like
-        # asking for trouble. Plus it's not like this will take up a ton of
-        # memory, I think.)
-        self.cc_num_to_bb = {}
-
         # Each entry in these structures will be a Pattern (or subclass).
         self.bubbles = []
         self.chains = []
