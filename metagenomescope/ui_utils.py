@@ -815,7 +815,7 @@ def _get_range_text_from_bounds_only(low, high):
 
 def fmt_num_ranges(nums, thousands_seps=True):
     if len(nums) == 1:
-        return _get_fmt_num(nums[0], thousands_seps=thousands_seps)
+        return _get_fmt_num(list(nums)[0], thousands_seps=thousands_seps)
     nums = sorted(nums)
     i = 0
     curr_range = []
@@ -835,33 +835,50 @@ def fmt_num_ranges(nums, thousands_seps=True):
     return "; ".join(range_texts)
 
 
+def add_decoupled_info_text(cdt, drawn_dc_cc_nums, total_num_drawn_cc_nums):
+    suffix = ""
+    if len(drawn_dc_cc_nums) > 0:
+        if len(drawn_dc_cc_nums) == total_num_drawn_cc_nums:
+            if total_num_drawn_cc_nums == 1:
+                suffix = "; decoupled"
+            else:
+                suffix = "; all decoupled"
+        else:
+            suffix = f"; decoupled {fmt_num_ranges(drawn_dc_cc_nums)}"
+    return cdt + suffix
+
+
 def get_curr_drawn_text(done_flushing, ag):
+    """Returns a nice human-readable summary of what is currently drawn.
+
+    Parameters
+    ----------
+    done_flushing: dict
+        Describes how the graph was drawn, and what part(s) of the graph were
+        drawn.
+
+    ag: AssemblyGraph
+        The underlying AssemblyGraph object.
+
+    Returns
+    -------
+    str
+        Summary of what part(s) of the graph are currently drawn.
+
+    Notes
+    -----
+    - You should have already called nrfilter_draw_request() before calling
+      this, so done_flushing["draw_type"] may have been changed based on that.
+
+    - This will account for filtering to nonredundant components, as well as
+      decoupling strand-tangled components.
+    """
     draw_type = done_flushing["draw_type"]
 
-    if draw_type == config.DRAW_ALL:
-        t = _get_range_text_from_bounds_only(1, len(ag.components))
-
-    elif draw_type == config.DRAW_CCS:
-        if len(done_flushing["orig_cc_nums"]) > 0:
-            t = fmt_num_ranges(done_flushing["orig_cc_nums"])
-            drawn_cc_ct = len(done_flushing["cc_nums"])
-            t += (
-                "; filtered to "
-                f"{pluralize(drawn_cc_ct, 'nonredundant component')}"
-            )
-        else:
-            t = fmt_num_ranges(done_flushing["cc_nums"])
-
-    elif draw_type == config.DRAW_NR:
-        nrccs = list(ag.get_nr_cc_nums())
-        nrct = len(nrccs)
-        if nrct == 1:
-            t = fmt_num_ranges(nrccs)
-        else:
-            t = _get_range_text_from_bounds_only(1, len(ag.components))
-            t += f"; filtered to {pluralize(nrct, 'nonredundant component')}"
-
-    elif draw_type == config.DRAW_AROUND:
+    if draw_type == config.DRAW_AROUND:
+        # We don't yet support decoupling when drawing around nodes, so we
+        # don't bother checking if decoupling is set in scope settings
+        # https://github.com/marbl/MetagenomeScope/issues/459
         d = done_flushing["around_dist"]
         node_ids = done_flushing["around_node_ids"]
         node_names = name_utils.condense_splits(
@@ -871,7 +888,52 @@ def get_curr_drawn_text(done_flushing, ag):
         t = f'around {noun} {", ".join(sorted(node_names))} (distance {d:,})'
 
     else:
-        raise WeirdError(f"Unrecognized draw type: {draw_type}")
+        st_cc_nums = set()
+        dc = False
+        # in practice, scope_settings should always be given in done_flushing,
+        # but i don't want to break all of the tests that don't include it lol
+        if "scope_settings" in done_flushing and decouple(
+            done_flushing["scope_settings"]
+        ):
+            st_cc_nums = ag.get_st_cc_nums()
+            if len(st_cc_nums) > 0:
+                dc = True
+
+        if draw_type == config.DRAW_ALL:
+            t = _get_range_text_from_bounds_only(1, len(ag.components))
+            if dc:
+                t = add_decoupled_info_text(t, st_cc_nums, len(ag.components))
+
+        elif draw_type == config.DRAW_CCS:
+            drawn_cc_nums = done_flushing["cc_nums"]
+            if len(done_flushing["orig_cc_nums"]) > 0:
+                t = fmt_num_ranges(done_flushing["orig_cc_nums"])
+                drawn_cc_ct = len(drawn_cc_nums)
+                t += (
+                    "; filtered to "
+                    f"{pluralize(drawn_cc_ct, 'nonredundant component')}"
+                )
+            else:
+                t = fmt_num_ranges(drawn_cc_nums)
+            if dc:
+                t = add_decoupled_info_text(
+                    t, set(drawn_cc_nums) & st_cc_nums, len(drawn_cc_nums)
+                )
+
+        elif draw_type == config.DRAW_NR:
+            nr_cc_nums = ag.get_nr_cc_nums()
+            nrct = len(nr_cc_nums)
+            if nrct == 1:
+                t = fmt_num_ranges(nr_cc_nums)
+            else:
+                t = _get_range_text_from_bounds_only(1, len(ag.components))
+                t += f"; filtered to {pluralize(nrct, 'nonredundant component')}"
+            if dc:
+                t = add_decoupled_info_text(t, nr_cc_nums & st_cc_nums, nrct)
+
+        else:
+            raise WeirdError(f"Unrecognized draw type: {draw_type}")
+
     return t
 
 

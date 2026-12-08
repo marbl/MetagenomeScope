@@ -483,6 +483,9 @@ def test_fmt_num_ranges():
     assert uu.fmt_num_ranges(
         [1234, 3, 4, 5, 100, 1235, 1237, 999999], thousands_seps=False
     ) == ("#3 \u2013 5; #100; #1234 \u2013 1235; #1237; #999999")
+    # test that sets are ok
+    assert uu.fmt_num_ranges({1, 2, 3, 5, 1, 2}) == "#1 \u2013 3; #5"
+    assert uu.fmt_num_ranges({10}) == "#10"
 
 
 def test_nrfilter_draw_request_all():
@@ -719,6 +722,56 @@ def test_get_curr_drawn_text_bad_draw_type():
     with pytest.raises(WeirdError) as ei:
         uu.get_curr_drawn_text({"draw_type": "hullabaloo"}, ag)
     assert str(ei.value) == "Unrecognized draw type: hullabaloo"
+
+
+def test_get_curr_drawn_text_decoupling_all():
+    ag = AssemblyGraph(
+        "metagenomescope/tests/input/strand-tangled-with-other-ccs.gfa"
+    )
+    assert (
+        uu.get_curr_drawn_text(
+            {
+                "draw_type": config.DRAW_ALL,
+                "scope_settings": [ui_config.DECOUPLE],
+            },
+            ag,
+        )
+        == "#1 \u2013 5; decoupled #1"
+    )
+
+
+def test_get_curr_drawn_text_decoupling_all_nr():
+    ag = AssemblyGraph(
+        "metagenomescope/tests/input/strand-tangled-with-other-ccs.gfa"
+    )
+    assert (
+        uu.get_curr_drawn_text(
+            {
+                "draw_type": config.DRAW_NR,
+                "scope_settings": [ui_config.NR_CCS, ui_config.DECOUPLE],
+            },
+            ag,
+        )
+        == "#1 \u2013 5; filtered to 3 nonredundant components; decoupled #1"
+    )
+
+
+def test_get_curr_drawn_text_decoupling_1_cc():
+    ag = AssemblyGraph(
+        "metagenomescope/tests/input/strand-tangled-with-other-ccs.gfa"
+    )
+    assert (
+        uu.get_curr_drawn_text(
+            {
+                "draw_type": config.DRAW_CCS,
+                "cc_nums": [1],
+                "orig_cc_nums": [],
+                "scope_settings": [ui_config.DECOUPLE],
+            },
+            ag,
+        )
+        == "#1; decoupled"
+    )
 
 
 def test_get_node_names():

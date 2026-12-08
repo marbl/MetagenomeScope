@@ -2171,6 +2171,13 @@ class AssemblyGraph(object):
                 "reverse-complementary versions of things."
             )
 
+    def get_st_cc_nums(self):
+        """Returns the size ranks of all strand-tangled components."""
+        if self.st_cc_nums is not None:
+            return self.st_cc_nums
+        else:
+            raise WeirdError("Strand-tangled component information not set.")
+
     def __repr__(self):
         return (
             f"AssemblyGraph: {len(self.nodeid2obj):,} Node(s), "
