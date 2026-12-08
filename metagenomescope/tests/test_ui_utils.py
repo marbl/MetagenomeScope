@@ -593,21 +593,33 @@ def test_nrfilter_draw_request_bad_draw_type():
 def test_get_curr_drawn_text_all_multicc():
     ag = AssemblyGraph("metagenomescope/tests/input/sample1.gfa")
     assert (
-        uu.get_curr_drawn_text({"draw_type": config.DRAW_ALL}, ag)
+        uu.get_curr_drawn_text(
+            {"draw_type": config.DRAW_ALL, "scope_settings": []}, ag
+        )
         == "#1 \u2013 4"
     )
 
 
 def test_get_curr_drawn_text_all_1cc():
     ag = AssemblyGraph("metagenomescope/tests/input/one.gml")
-    assert uu.get_curr_drawn_text({"draw_type": config.DRAW_ALL}, ag) == "#1"
+    assert (
+        uu.get_curr_drawn_text(
+            {"draw_type": config.DRAW_ALL, "scope_settings": []}, ag
+        )
+        == "#1"
+    )
 
 
 def test_get_curr_drawn_text_cc_single():
     ag = AssemblyGraph("metagenomescope/tests/input/one.gml")
     assert (
         uu.get_curr_drawn_text(
-            {"draw_type": config.DRAW_CCS, "cc_nums": [1], "orig_cc_nums": []},
+            {
+                "draw_type": config.DRAW_CCS,
+                "cc_nums": [1],
+                "orig_cc_nums": [],
+                "scope_settings": [],
+            },
             ag,
         )
         == "#1"
@@ -620,6 +632,7 @@ def test_get_curr_drawn_text_cc_single():
                 "draw_type": config.DRAW_CCS,
                 "cc_nums": [3],
                 "orig_cc_nums": [],
+                "scope_settings": [],
             },
             ag,
         )
@@ -635,6 +648,7 @@ def test_get_curr_drawn_text_cc_multi():
                 "draw_type": config.DRAW_CCS,
                 "cc_nums": [3, 1, 4],
                 "orig_cc_nums": [],
+                "scope_settings": [],
             },
             ag,
         )
@@ -653,6 +667,7 @@ def test_get_curr_drawn_text_around():
                 "draw_type": config.DRAW_AROUND,
                 "around_node_ids": [0, 1],
                 "around_dist": 0,
+                "scope_settings": [],
             },
             ag,
         )
@@ -662,13 +677,28 @@ def test_get_curr_drawn_text_around():
 
 def test_get_curr_drawn_text_nr_single():
     ag = AssemblyGraph("metagenomescope/tests/input/2bubbcyc.gfa")
-    assert uu.get_curr_drawn_text({"draw_type": config.DRAW_NR}, ag) == "#1"
+    assert (
+        uu.get_curr_drawn_text(
+            {
+                "draw_type": config.DRAW_NR,
+                "scope_settings": [ui_config.NR_CCS],
+            },
+            ag,
+        )
+        == "#1"
+    )
 
 
 def test_get_curr_drawn_text_nr_multiple():
     ag = AssemblyGraph("metagenomescope/tests/input/sample1.gfa")
     assert (
-        uu.get_curr_drawn_text({"draw_type": config.DRAW_NR}, ag)
+        uu.get_curr_drawn_text(
+            {
+                "draw_type": config.DRAW_NR,
+                "scope_settings": [ui_config.NR_CCS],
+            },
+            ag,
+        )
         == "#1 \u2013 4; filtered to 2 nonredundant components"
     )
 
@@ -683,6 +713,7 @@ def test_get_curr_drawn_text_cc_nr_filtering_single():
                 # orig_cc_nums should be empty UNLESS it differs
                 # from cc_nums
                 "orig_cc_nums": [],
+                "scope_settings": [ui_config.NR_CCS],
             },
             ag,
         )
@@ -698,6 +729,7 @@ def test_get_curr_drawn_text_cc_nr_filtering_multiple():
                 "draw_type": config.DRAW_CCS,
                 "cc_nums": [3],
                 "orig_cc_nums": [3, 4],
+                "scope_settings": [ui_config.NR_CCS],
             },
             ag,
         )
@@ -710,6 +742,7 @@ def test_get_curr_drawn_text_cc_nr_filtering_multiple():
                 # order shouldn't matter...
                 "cc_nums": [3, 1],
                 "orig_cc_nums": [3, 1, 2, 4],
+                "scope_settings": [ui_config.NR_CCS],
             },
             ag,
         )
@@ -720,7 +753,13 @@ def test_get_curr_drawn_text_cc_nr_filtering_multiple():
 def test_get_curr_drawn_text_bad_draw_type():
     ag = AssemblyGraph("metagenomescope/tests/input/sample1.gfa")
     with pytest.raises(WeirdError) as ei:
-        uu.get_curr_drawn_text({"draw_type": "hullabaloo"}, ag)
+        uu.get_curr_drawn_text(
+            {
+                "draw_type": "hullabaloo",
+                "scope_settings": [],
+            },
+            ag,
+        )
     assert str(ei.value) == "Unrecognized draw type: hullabaloo"
 
 

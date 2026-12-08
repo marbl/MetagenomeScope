@@ -890,11 +890,7 @@ def get_curr_drawn_text(done_flushing, ag):
     else:
         st_cc_nums = set()
         dc = False
-        # in practice, scope_settings should always be given in done_flushing,
-        # but i don't want to break all of the tests that don't include it lol
-        if "scope_settings" in done_flushing and decouple(
-            done_flushing["scope_settings"]
-        ):
+        if decouple(done_flushing["scope_settings"]):
             st_cc_nums = ag.get_st_cc_nums()
             if len(st_cc_nums) > 0:
                 dc = True
