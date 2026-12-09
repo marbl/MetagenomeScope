@@ -5,6 +5,7 @@ import dash_bootstrap_components as dbc
 import wotplot as wp
 from io import BytesIO
 from statistics import mean
+from math import log, floor, ceil
 from dash import html
 from matplotlib import pyplot
 from . import ui_config, seq_utils
@@ -387,6 +388,99 @@ def get_covlen_cc_title(ag, nr_type):
     )
 
 
+def symlog(vals, linthresh=2):
+    """Applies the "symmetric logarithmic" scale to a set of values.
+
+    The reason for doing this ourselves (rather than using Plotly's built-in
+    log scale) is that Plotly's log scale doesn't support zero or negative
+    values, and it will just silently filter those out. I really don't like
+    that! So, we handle this ourselves, which lets us show *all* the data.
+
+    For now this always uses base 10 to make the implementation easier, but
+    if you really wanted you could use another base instead. (Um, but why would
+    you want that ...?)
+
+    Parameters
+    ----------
+    vals: list of float
+        Values to which this scale will be applied.
+
+    linthresh: float > 0
+        Values within the range (-linthresh, +linthresh) will not be
+        log-scaled.
+
+    References
+    ----------
+    Based on matplotlib's behavior:
+    https://matplotlib.org/stable/gallery/scales/symlog_demo.html
+
+    https://github.com/plotly/plotly.js/issues/221 for the 2016 issue asking
+    for this functionality in plotly (as of December 2026, this is still open)
+    """
+    if len(vals) < 1:
+        raise WeirdError("Empty list")
+    if linthresh <= 0:
+        raise WeirdError(f"linthresh is {linthresh}; must be > 0")
+    outs = []
+    min_val = None
+    max_val = None
+    for v in vals:
+        if v >= linthresh:
+            o = log(v, 10)
+        else:
+            a = abs(v)
+            if a >= linthresh:
+                o = -log(a, 10)
+            else:
+                o = v
+        outs.append(o)
+        if min_val is None or o < min_val:
+            min_val = o
+        if max_val is None or o > max_val:
+            max_val = o
+
+    tick_vals = list(range(floor(min_val), ceil(max_val) + 1))
+    tick_lbls = []
+    # this is me attempting to mimic what plotly does by default with
+    # log scales, at least as of writing
+    for t in tick_vals:
+        # Each tick label has three parts, and looks like (sign) (n) (f):
+        # 1. sign (- if negative, empty otherwise)
+        # 2. n (should be 0 or any power of 10)
+        # 3. f (a suffix indicating the order of magnitude: "", k, M, B)
+        a = abs(t)
+        if a < 4:
+            # +/- 0, 1, 10, 100, 1000
+            f = ""
+            n = 10**a
+        else:
+            if a < 6:
+                # +/- 10k, 100k
+                f = "k"
+                order_of_mag = 3
+            elif a < 9:
+                # +/- 1M, 10M, 100M
+                f = "M"
+                order_of_mag = 6
+            else:
+                # +/- 1B, 10B, 100B, ...
+                f = "B"
+                order_of_mag = 9
+            n = 10 ** (a - order_of_mag)
+        tick_lbls.append(f"{'-' if t < 0 else ''}{n}{f}")
+
+    return outs, tick_vals, tick_lbls
+
+
+def scale_data(vals, scale):
+    if scale == ui_config.SCALE_LINEAR:
+        return vals, None, None
+    elif scale == ui_config.SCALE_LOG:
+        return symlog(vals)
+    else:
+        raise WeirdError(f"Unexpected scale type: {scale}")
+
+
 def get_covlen_cc_fig(ag, xscale, yscale, nr_type, fancy_labels):
     fig = go.Figure()
     (
@@ -399,12 +493,20 @@ def get_covlen_cc_fig(ag, xscale, yscale, nr_type, fancy_labels):
         xlabel,
         ylabel,
     ) = ag.to_covlen_cc_scatter(nr_type, fancy_labels)
+    scaled_lens, xtickvals, xticktext = scale_data(cc_lens, xscale)
+    scaled_covs, ytickvals, yticktext = scale_data(cc_covs, yscale)
     fig.add_trace(
         go.Scattergl(
             text=cc_names,
-            x=cc_lens,
-            # y=[math.log(q, 10) if q > 0 else q for q in cc_covs],
-            y=cc_covs,
+            x=scaled_lens,
+            y=scaled_covs,
+            # Provide the "original" lens / covs so that they can be easily
+            # referenced in the hover templates.
+            #
+            # Maybe np.stack(..., -1) is the "easy" way to format these lists
+            # (see https://stackoverflow.com/a/69290485), but I don't wanna
+            # rely on numpy just for that
+            customdata=list(zip(cc_lens, cc_covs)),
             mode="markers",
             marker_size=cc_scaled_sizes,
             marker_color="#9c5717",
@@ -416,12 +518,12 @@ def get_covlen_cc_fig(ag, xscale, yscale, nr_type, fancy_labels):
                 "<b>Component #"
                 "%{text}</b><br>"
                 # Length
-                "<b>Total Length:</b> %{x:,} "
+                "<b>Total Length:</b> %{customdata[0]:,} "
                 f"{ag.length_units}<br>"
                 # Coverage
                 f"<b>{aggname} "
                 f"{ui_config.COVATTR2TITLE[ag.cov_field]}:</b> "
-                "%{y:,.2f}x"
+                "%{customdata[1]:,.2f}x"
             ),
             # hide "trace 0" msg
             name="",
@@ -432,16 +534,23 @@ def get_covlen_cc_fig(ag, xscale, yscale, nr_type, fancy_labels):
         title_text=title,
         xaxis_title_text=xlabel,
         yaxis_title_text=ylabel,
-        xaxis_type=xscale,
-        yaxis_type=yscale,
     )
-    # if yscale == ui_config.SCALE_LOG:
-    #     fig.update_layout(
-    #         yaxis=dict(
-    #             tickmode="array",
-    #             tickvals=[-1, 0, 1, 10, 100, 1000, 10000, 100000],
-    #         )
-    #     )
+    if xtickvals is not None:
+        fig.update_layout(
+            xaxis=dict(
+                tickmode="array",
+                tickvals=xtickvals,
+                ticktext=xticktext,
+            )
+        )
+    if ytickvals is not None:
+        fig.update_layout(
+            yaxis=dict(
+                tickmode="array",
+                tickvals=ytickvals,
+                ticktext=yticktext,
+            )
+        )
     # shift the y-axis title to the left:
     # https://stackoverflow.com/a/75098774
     fig.update_yaxes(title_standoff=40)
@@ -477,12 +586,15 @@ def get_covlen_ele_fig(ag, xscale, yscale, nr_type):
     title = add_noncc_plot_nr_suffix(ag, title, nr_type)
     fancycovtitle = ui_config.COVATTR2TITLE[ag.cov_field]
     names, covs, lens, missing_info = ag.to_covlen_ele_scatter(nr_type)
+    scaled_lens, xtickvals, xticktext = scale_data(lens, xscale)
+    scaled_covs, ytickvals, yticktext = scale_data(covs, yscale)
     fig.add_trace(
         # "whatever. go my scattergls"
         go.Scattergl(
             text=names,
-            x=lens,
-            y=covs,
+            x=scaled_lens,
+            y=scaled_covs,
+            customdata=list(zip(lens, covs)),
             mode="markers",
             marker_size=10,
             marker_color="#8843d9",
@@ -497,7 +609,7 @@ def get_covlen_ele_fig(ag, xscale, yscale, nr_type):
                 f"<b>{ag.cov_source.title()} "
                 "%{text}</b><br>"
                 # Length
-                "<b>Length:</b> %{x:,} "
+                "<b>Length:</b> %{customdata[0]:,} "
                 f"{ag.length_units}<br>"
                 # Coverage
                 f"<b>{fancycovtitle}:</b> "
@@ -506,7 +618,7 @@ def get_covlen_ele_fig(ag, xscale, yscale, nr_type):
                 # sure if there is a way to show them as ints if they
                 # are "close enough" to an int, at least within the
                 # confines of d3-format... so whatever
-                "%{y:,.2f}x"
+                "%{customdata[1]:,.2f}x"
             ),
             # Hide the "trace 0" message next to the popup -
             # https://community.plotly.com/t/remove-trace-0-next-to-hover/33731/2
@@ -517,9 +629,23 @@ def get_covlen_ele_fig(ag, xscale, yscale, nr_type):
         title_text=title,
         xaxis_title_text=f"Length ({ag.length_units})",
         yaxis_title_text=fancycovtitle,
-        xaxis_type=xscale,
-        yaxis_type=yscale,
     )
+    if xtickvals is not None:
+        fig.update_layout(
+            xaxis=dict(
+                tickmode="array",
+                tickvals=xtickvals,
+                ticktext=xticktext,
+            )
+        )
+    if ytickvals is not None:
+        fig.update_layout(
+            yaxis=dict(
+                tickmode="array",
+                tickvals=ytickvals,
+                ticktext=yticktext,
+            )
+        )
     prettify_go_fig(fig)
     return fig, missing_info
 
