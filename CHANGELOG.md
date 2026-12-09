@@ -57,22 +57,6 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
 
 - Add some basic pattern label options (`Offset` and `Outline`).
 
-- For the component length × coverage scatterplot: using Plotly's box / lasso
-  selection tools in this plot now shows a list of all selected components
-  ([#448](https://github.com/marbl/MetagenomeScope/issues/448)).
-
-  - This list can be copy-and-pasted directly into the controls for drawing
-    components.
-
-  - This makes some workflows noticeably easier. For example, the long and
-    high-coverage components in a graph could represent putative MAGs -- this
-    functionality simplifies the process of selecting and drawing these
-    components specifically.
-
-- Add the option to use logarithmic scales for the length × coverage
-  scatterplots
-  ([#474](https://github.com/marbl/MetagenomeScope/issues/474)).
-
 - Add the option
   `Show only nonredundant components, and decouple strand-tangled components?`
   to all plots in the `Graph info` dialog
@@ -86,8 +70,24 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
     represent each pair of nodes {`X`, `-X`} once instead of twice. (Same for
     edges.)
 
-- Add the option `Show fancy math axis labels?` to the length × coverage
-  scatterplot.
+- Add the option to use logarithmic scales for the length × coverage
+  scatterplots
+  ([#474](https://github.com/marbl/MetagenomeScope/issues/474)).
+
+- For the component length × coverage scatterplot: using Plotly's box / lasso
+  selection tools in this plot now shows a list of all selected components
+  ([#448](https://github.com/marbl/MetagenomeScope/issues/448)).
+
+  - This list can be copy-and-pasted directly into the controls for drawing
+    components.
+
+  - This makes some workflows noticeably easier. For example, the long and
+    high-coverage components in a graph could represent putative MAGs -- this
+    functionality simplifies the process of selecting and drawing these
+    components specifically.
+
+- Add the option `Show fancy math axis labels?` to the component
+  length × coverage scatterplot.
 
   - This is selected by default (matching the existing behavior); turning it
     off will replace the fancy LaTeX axis label with a simpler plain-text
