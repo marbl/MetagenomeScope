@@ -70,7 +70,8 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
     components specifically.
 
 - Add the option to use logarithmic scales for the length × coverage
-  scatterplots.
+  scatterplots
+  ([#474](https://github.com/marbl/MetagenomeScope/issues/474)).
 
 - Add the option
   `Show only nonredundant components, and decouple strand-tangled components?`
