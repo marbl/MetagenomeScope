@@ -409,6 +409,21 @@ def symlog(vals, linthresh=2):
         Values within the range (-linthresh, +linthresh) will not be
         log-scaled.
 
+    Returns
+    -------
+    out, tick_vals, tick_lbls: (list of float, list of int, list of str)
+
+        out is the scaled values, in the same order as they were in vals.
+
+        tick_vals is a sorted-in-ascending-order list of tick values for
+        Plotly. Each entry in this should be of the form 10^x (where x is a
+        nonnegative integer), or zero. (I guess zero isn't technically a power
+        of 10 but it's chill so it can stay.)
+
+        tick_lbls is a list of tick labels (it has the same dimensions and is
+        in the same order as tick_vals). These should mimic Plotly's log
+        scales, so big ticks will be formatted like ("10k", "100k", "1M", ...)
+
     References
     ----------
     Based on matplotlib's behavior:
