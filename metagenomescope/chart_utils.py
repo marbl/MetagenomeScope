@@ -1,5 +1,6 @@
 import base64
 import matplotlib
+import plotly.graph_objects as go
 import dash_bootstrap_components as dbc
 import wotplot as wp
 from io import BytesIO
@@ -384,6 +385,143 @@ def get_covlen_cc_title(ag, nr_type):
         f"Component lengths and {ag.cov_source} "
         f"{ui_config.COVATTR2PLURAL[ag.cov_field]}{nr_suffix}"
     )
+
+
+def get_covlen_cc_fig(ag, xscale, yscale, nr_type, fancy_labels):
+    fig = go.Figure()
+    (
+        cc_names,
+        cc_lens,
+        cc_covs,
+        cc_scaled_sizes,
+        missing_cc_ct,
+        aggname,
+        xlabel,
+        ylabel,
+    ) = ag.to_covlen_cc_scatter(nr_type, fancy_labels)
+    fig.add_trace(
+        go.Scattergl(
+            text=cc_names,
+            x=cc_lens,
+            # y=[math.log(q, 10) if q > 0 else q for q in cc_covs],
+            y=cc_covs,
+            mode="markers",
+            marker_size=cc_scaled_sizes,
+            marker_color="#9c5717",
+            marker_line_width=2,
+            marker_line_color="#301b06",
+            opacity=0.5,
+            hovertemplate=(
+                # Edge ID / node name
+                "<b>Component #"
+                "%{text}</b><br>"
+                # Length
+                "<b>Total Length:</b> %{x:,} "
+                f"{ag.length_units}<br>"
+                # Coverage
+                f"<b>{aggname} "
+                f"{ui_config.COVATTR2TITLE[ag.cov_field]}:</b> "
+                "%{y:,.2f}x"
+            ),
+            # hide "trace 0" msg
+            name="",
+        )
+    )
+    title = get_covlen_cc_title(ag, nr_type)
+    fig.update_layout(
+        title_text=title,
+        xaxis_title_text=xlabel,
+        yaxis_title_text=ylabel,
+        xaxis_type=xscale,
+        yaxis_type=yscale,
+    )
+    # if yscale == ui_config.SCALE_LOG:
+    #     fig.update_layout(
+    #         yaxis=dict(
+    #             tickmode="array",
+    #             tickvals=[-1, 0, 1, 10, 100, 1000, 10000, 100000],
+    #         )
+    #     )
+    # shift the y-axis title to the left:
+    # https://stackoverflow.com/a/75098774
+    fig.update_yaxes(title_standoff=40)
+    prettify_go_fig(fig)
+    missing_info = get_plot_missing_data_msg(
+        missing_cc_ct,
+        # TODO this is grossss move this logic to chart utils
+        (
+            len(ag.nr_cc_nums)
+            if nr_type == ui_config.CHART_SINGLE
+            else len(ag.components)
+        ),
+        "component",
+        (
+            "not having any coverage data and/or having a total "
+            "length of zero"
+        ),
+    )
+    minfosty = {}
+    if missing_info is not None:
+        # if this message gets shown, have a small margin between it
+        # and the list of selected cc nums
+        minfosty = {"margin-bottom": "0.3em"}
+    return fig, missing_info, minfosty
+
+
+def get_covlen_ele_fig(ag, xscale, yscale, nr_type):
+    fig = go.Figure()
+    title = (
+        f"{ag.cov_source.title()} lengths and "
+        f"{ui_config.COVATTR2PLURAL[ag.cov_field]}"
+    )
+    title = add_noncc_plot_nr_suffix(ag, title, nr_type)
+    fancycovtitle = ui_config.COVATTR2TITLE[ag.cov_field]
+    names, covs, lens, missing_info = ag.to_covlen_ele_scatter(nr_type)
+    fig.add_trace(
+        # "whatever. go my scattergls"
+        go.Scattergl(
+            text=names,
+            x=lens,
+            y=covs,
+            mode="markers",
+            marker_size=10,
+            marker_color="#8843d9",
+            marker_line_width=2,
+            marker_line_color="#250e40",
+            opacity=0.5,
+            # keep in mind that we are using f-strings to format stuff
+            # and also referring to variables using {}s. Hence why only
+            # some of these strings are f-strings
+            hovertemplate=(
+                # Edge ID / node name
+                f"<b>{ag.cov_source.title()} "
+                "%{text}</b><br>"
+                # Length
+                "<b>Length:</b> %{x:,} "
+                f"{ag.length_units}<br>"
+                # Coverage
+                f"<b>{fancycovtitle}:</b> "
+                # I don't LOVE this because even if covs are ints then
+                # this will show them with a ".00" suffix. I am not
+                # sure if there is a way to show them as ints if they
+                # are "close enough" to an int, at least within the
+                # confines of d3-format... so whatever
+                "%{y:,.2f}x"
+            ),
+            # Hide the "trace 0" message next to the popup -
+            # https://community.plotly.com/t/remove-trace-0-next-to-hover/33731/2
+            name="",
+        )
+    )
+    fig.update_layout(
+        title_text=title,
+        xaxis_title_text=f"Length ({ag.length_units})",
+        yaxis_title_text=fancycovtitle,
+        xaxis_type=xscale,
+        yaxis_type=yscale,
+    )
+    prettify_go_fig(fig)
+    return fig, missing_info
 
 
 def trim_seq_name(n, is_seq=False, cutoff=8):

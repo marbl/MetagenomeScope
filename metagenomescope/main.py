@@ -1615,76 +1615,9 @@ def run(
         def plot_covlen_cc_scatter(
             btn_nclicks, xscale, yscale, nr_type, fancy_labels
         ):
-            fig = go.Figure()
-            (
-                cc_names,
-                cc_lens,
-                cc_covs,
-                cc_scaled_sizes,
-                missing_cc_ct,
-                aggname,
-                xlabel,
-                ylabel,
-            ) = ag.to_covlen_cc_scatter(nr_type, fancy_labels)
-            fig.add_trace(
-                go.Scattergl(
-                    text=cc_names,
-                    x=cc_lens,
-                    y=cc_covs,
-                    mode="markers",
-                    marker_size=cc_scaled_sizes,
-                    marker_color="#9c5717",
-                    marker_line_width=2,
-                    marker_line_color="#301b06",
-                    opacity=0.5,
-                    hovertemplate=(
-                        # Edge ID / node name
-                        "<b>Component #"
-                        "%{text}</b><br>"
-                        # Length
-                        "<b>Total Length:</b> %{x:,} "
-                        f"{ag.length_units}<br>"
-                        # Coverage
-                        f"<b>{aggname} "
-                        f"{ui_config.COVATTR2TITLE[ag.cov_field]}:</b> "
-                        "%{y:,.2f}x"
-                    ),
-                    # hide "trace 0" msg
-                    name="",
-                )
+            return chart_utils.get_covlen_cc_fig(
+                ag, xscale, yscale, nr_type, fancy_labels
             )
-            title = chart_utils.get_covlen_cc_title(ag, nr_type)
-            fig.update_layout(
-                title_text=title,
-                xaxis_title_text=xlabel,
-                yaxis_title_text=ylabel,
-                xaxis_type=xscale,
-                yaxis_type=yscale,
-            )
-            # shift the y-axis title to the left:
-            # https://stackoverflow.com/a/75098774
-            fig.update_yaxes(title_standoff=40)
-            chart_utils.prettify_go_fig(fig)
-            missing_info = chart_utils.get_plot_missing_data_msg(
-                missing_cc_ct,
-                # TODO this is grossss move this logic to chart utils
-                (
-                    len(ag.nr_cc_nums)
-                    if nr_type == ui_config.CHART_SINGLE
-                    else len(ag.components)
-                ),
-                "component",
-                (
-                    "not having any coverage data and/or having a total "
-                    "length of zero"
-                ),
-            )
-            minfosty = {}
-            if missing_info is not None:
-                # if this message gets shown, have a small margin between it
-                # and the list of selected cc nums
-                minfosty = {"margin-bottom": "0.3em"}
-            return fig, missing_info, minfosty
 
         @callback(
             Output("covlenCCScatterGraph", "style"),
@@ -1733,58 +1666,9 @@ def run(
             prevent_initial_call=True,
         )
         def plot_covlen_ele_scatter(n_clicks, xscale, yscale, nr_type):
-            fig = go.Figure()
-            title = (
-                f"{ag.cov_source.title()} lengths and "
-                f"{ui_config.COVATTR2PLURAL[ag.cov_field]}"
+            fig, missing_info = chart_utils.get_covlen_ele_fig(
+                ag, xscale, yscale, nr_type
             )
-            title = chart_utils.add_noncc_plot_nr_suffix(ag, title, nr_type)
-            fancycovtitle = ui_config.COVATTR2TITLE[ag.cov_field]
-            names, covs, lens, missing_info = ag.to_covlen_ele_scatter(nr_type)
-            fig.add_trace(
-                # "whatever. go my scattergls"
-                go.Scattergl(
-                    text=names,
-                    x=lens,
-                    y=covs,
-                    mode="markers",
-                    marker_size=10,
-                    marker_color="#8843d9",
-                    marker_line_width=2,
-                    marker_line_color="#250e40",
-                    opacity=0.5,
-                    # keep in mind that we are using f-strings to format stuff
-                    # and also referring to variables using {}s. Hence why only
-                    # some of these strings are f-strings
-                    hovertemplate=(
-                        # Edge ID / node name
-                        f"<b>{ag.cov_source.title()} "
-                        "%{text}</b><br>"
-                        # Length
-                        "<b>Length:</b> %{x:,} "
-                        f"{ag.length_units}<br>"
-                        # Coverage
-                        f"<b>{fancycovtitle}:</b> "
-                        # I don't LOVE this because even if covs are ints then
-                        # this will show them with a ".00" suffix. I am not
-                        # sure if there is a way to show them as ints if they
-                        # are "close enough" to an int, at least within the
-                        # confines of d3-format... so whatever
-                        "%{y:,.2f}x"
-                    ),
-                    # Hide the "trace 0" message next to the popup -
-                    # https://community.plotly.com/t/remove-trace-0-next-to-hover/33731/2
-                    name="",
-                )
-            )
-            fig.update_layout(
-                title_text=title,
-                xaxis_title_text=f"Length ({ag.length_units})",
-                yaxis_title_text=fancycovtitle,
-                xaxis_type=xscale,
-                yaxis_type=yscale,
-            )
-            chart_utils.prettify_go_fig(fig)
             return dcc.Graph(figure=fig), missing_info
 
     @callback(
