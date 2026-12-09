@@ -405,9 +405,12 @@ def symlog(vals, linthresh=2):
     vals: list of float
         Values to which this scale will be applied.
 
-    linthresh: float > 0
+    linthresh: float > 1
         Values within the range (-linthresh, +linthresh) will not be
-        log-scaled.
+        log-scaled. In matplotlib, this can be anything > 0, but here we
+        require that it is > 1 so that we can do lazy linear interpolation
+        between -log(linthresh) and +log(linthresh). (Since log(1) is 0, this
+        approach does not work when linthresh = 1...)
 
     Returns
     -------
@@ -424,21 +427,31 @@ def symlog(vals, linthresh=2):
         in the same order as tick_vals). These should mimic Plotly's log
         scales, so big ticks will be formatted like ("10k", "100k", "1M", ...)
 
+    Notes
+    -----
+    This is kind of lazier than what matplotlib does because we are fixing the
+    base, linscale, etc. Probably there are better ways to achieve symmetric
+    log scales (e.g. arcsinh, as both matplotlib and plotly mention), but i
+    like the interpretability of sticking with a log(ish) plot.
+
     References
     ----------
     Based on matplotlib's behavior:
-    https://matplotlib.org/stable/gallery/scales/symlog_demo.html
+    https://matplotlib.org/stable/gallery/scales/symlog_demo.html and
+    https://github.com/matplotlib/matplotlib/blob/1510f6d5450c2f7666dd9264112fa76b95899d0f/lib/matplotlib/scale.py#L507-L520
 
     https://github.com/plotly/plotly.js/issues/221 for the 2016 issue asking
     for this functionality in plotly (as of December 2026, this is still open)
     """
     if len(vals) < 1:
         raise WeirdError("Empty list")
-    if linthresh <= 0:
-        raise WeirdError(f"linthresh is {linthresh}; must be > 0")
+    if linthresh <= 1:
+        raise WeirdError(f"linthresh is {linthresh}; must be > 1")
     outs = []
     min_val = None
     max_val = None
+    pos_to_neg_linthresh_dist = 2 * linthresh
+    log_linthresh = log(linthresh, 10)
     for v in vals:
         if v >= linthresh:
             o = log(v, 10)
@@ -447,14 +460,24 @@ def symlog(vals, linthresh=2):
             if a >= linthresh:
                 o = -log(a, 10)
             else:
-                o = v
+                # t is in the range [0, 1], such that -linthresh --> 0,
+                # 0 --> 0.5, and +linthresh --> 1
+                t = (v + linthresh) / pos_to_neg_linthresh_dist
+                # Given t, linearly interpolate it to be within the range
+                # [-log_linthresh, +log_linthresh].
+                #
+                # We can use this simplified version of the standard linear
+                # interpolation equation
+                # (https://en.wikipedia.org/wiki/Linear_interpolation) since
+                # we know v0 = -v1.
+                o = -log_linthresh + (2 * log_linthresh * t)
         outs.append(o)
         if min_val is None or o < min_val:
             min_val = o
         if max_val is None or o > max_val:
             max_val = o
 
-    tick_vals = list(range(floor(min_val), ceil(max_val) + 1))
+    tick_vals = list(range(floor(min_val) - 1, ceil(max_val) + 1))
     tick_lbls = []
     # this is me attempting to mimic what plotly does by default with
     # log scales, at least as of writing
@@ -464,9 +487,11 @@ def symlog(vals, linthresh=2):
         # 2. n (should be 0 or any power of 10)
         # 3. f (a suffix indicating the order of magnitude: "", k, M, B)
         a = abs(t)
-        if a < 4:
-            # +/- 0, 1, 10, 100, 1000
-            f = ""
+        f = ""
+        if a == 0:
+            n = 0
+        elif a < 4:
+            # +/- 1, 10, 100, 1000
             n = 10**a
         else:
             if a < 6:
