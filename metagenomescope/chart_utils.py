@@ -226,7 +226,9 @@ def get_max_x_option(val_id, btn_id):
     )
 
 
-def get_scale_options(html_obj_id, desc, default=ui_config.SCALE_LINEAR):
+def get_scale_options(
+    html_obj_id, desc, default=ui_config.SCALE_LINEAR, log_name="Logarithmic"
+):
     return dbc.InputGroup(
         [
             dbc.InputGroupText(
@@ -240,7 +242,7 @@ def get_scale_options(html_obj_id, desc, default=ui_config.SCALE_LINEAR):
                             "value": ui_config.SCALE_LINEAR,
                         },
                         {
-                            "label": "Logarithmic",
+                            "label": log_name,
                             "value": ui_config.SCALE_LOG,
                         },
                     ],
@@ -309,11 +311,17 @@ def get_scatterplot_options(x_scale_id, y_scale_id):
     return html.Div(
         [
             get_scale_options(
-                x_scale_id, "x-axis scale", default=ui_config.SCALE_LOG
+                x_scale_id,
+                "x-axis scale",
+                default=ui_config.SCALE_LOG,
+                log_name="Logarithmic (symlog)",
             ),
             ui_config.OPTIONS_SEP,
             get_scale_options(
-                y_scale_id, "y-axis scale", default=ui_config.SCALE_LOG
+                y_scale_id,
+                "y-axis scale",
+                default=ui_config.SCALE_LOG,
+                log_name="Logarithmic (symlog)",
             ),
             ui_config.OPTIONS_SEP,
         ]
