@@ -10,7 +10,7 @@ jobs:
         # Gotta specify 3.10 as a string to avoid it being converted to 3.1:
         # https://github.com/actions/setup-python/issues/160,
         # https://github.com/fedarko/pyfastg/blob/master/.github/workflows/main.yml
-        python-version: [3.8, 3.9, "3.10", "3.11", "3.12", "3.13", "3.14"]
+        python-version: [3.8, 3.9, "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
 
     # https://github.com/conda-incubator/setup-miniconda#use-a-default-shell
     # Use the same shell for all commands here, preserving the "context" of the
