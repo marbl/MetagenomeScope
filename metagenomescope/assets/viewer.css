@@ -243,11 +243,15 @@ h6 {
 /* This should ensure that even super tall toasts don't run off the screen
  * (at least, assuming there are no other visible toasts).
  * Note that position: relative is needed to make max-height: 100% work.
+ *
+ * Regarding overflow: auto, see https://kilianvalkhof.com/2021/css-html/you-want-overflow-auto-not-overflow-scroll/
+ * -- using overflow: scroll (at least on Mac) results in the scrollbars
+ * always appearing, which we don't want!
  */
 .toast {
     position: relative;
     max-height: 100%;
-    overflow: scroll;
+    overflow: auto;
 }
 
 .toast-title {
