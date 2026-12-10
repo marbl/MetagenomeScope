@@ -72,6 +72,7 @@ body {
 
 .floatingButton {
     z-index: 2;
+    opacity: 85%;
     /* roughly try to match border color from floating buttons in old MgSc
      * versions, using bootstrap 3.3. See
      * https://getbootstrap.com/docs/5.3/components/buttons/#sass-mixins

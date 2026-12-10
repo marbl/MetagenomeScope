@@ -280,6 +280,11 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
   ([#269](https://github.com/marbl/MetagenomeScope/issues/269),
   [#496](https://github.com/marbl/MetagenomeScope/issues/496)).
 
+- Make "floating buttons" (currently there are three, one for taking
+  screenshots and two for fitting the graph display) slightly semitransparent
+  in order to show the graph better when things are drawn underneath these
+  buttons.
+
 - Emit logging messages in the browser developer console when the "Draw"
   button is clicked, and when a Cytoscape.js rendering event happens.
   (Useful for benchmarking.)
