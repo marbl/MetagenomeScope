@@ -60,7 +60,8 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
 - Add the option
   `Show only nonredundant components, and decouple strand-tangled components?`
   to all plots in the `Graph info` dialog
-  ([#332](https://github.com/marbl/MetagenomeScope/issues/332)).
+  ([#332](https://github.com/marbl/MetagenomeScope/issues/332),
+  [#524](https://github.com/marbl/MetagenomeScope/issues/524)).
 
   - This is selected by default for all graphs where possible (currently, the
     only graphs where this is not selected by default are MetaCarvel GML and

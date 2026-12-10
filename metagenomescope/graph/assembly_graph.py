@@ -2957,9 +2957,17 @@ class AssemblyGraph(object):
                 # graphs so i'm happy w/ it for now
                 scaled_size = math.log(max(cc_cov_ct, 5), 10) * 15
                 cc_scaled_sizes.append(scaled_size)
-                nct = ui_utils.pluralize(cc.num_full_nodes, "node")
-                ect = ui_utils.pluralize(cc.num_real_edges, "edge")
-                cc_names.append(f"{cc.cc_num:,} ({nct}, {ect})")
+                if nr_type == ui_config.CHART_SINGLE and cc.decoupling_done:
+                    node_ct = cc.dc_shown_num_full_nodes
+                    edge_ct = cc.dc_drawn_num_real_edges
+                    dc = " (decoupled)"
+                else:
+                    node_ct = cc.num_full_nodes
+                    edge_ct = cc.num_real_edges
+                    dc = ""
+                nct = ui_utils.pluralize(node_ct, "node")
+                ect = ui_utils.pluralize(edge_ct, "edge")
+                cc_names.append(f"{cc.cc_num:,}{dc} ({nct}, {ect})")
 
         if self.has_covlens:
             aggname = "Weighted Average"
