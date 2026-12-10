@@ -468,11 +468,13 @@ def symlog(vals, linthresh=2):
             if a >= linthresh:
                 o = -log(a, 10)
             else:
-                # t is in the range [0, 1], such that -linthresh --> 0,
-                # 0 --> 0.5, and +linthresh --> 1
+                # Reaching here means that v is in the range
+                # (-linthresh, +linthresh). We will convert it to a value t in
+                # the range [0, 1], such that -linthresh --> 0, 0 --> 0.5, and
+                # +linthresh --> 1.
                 t = (v + linthresh) / pos_to_neg_linthresh_dist
                 # Given t, linearly interpolate it to be within the range
-                # [-log_linthresh, +log_linthresh].
+                # (-log_linthresh, +log_linthresh).
                 #
                 # We can use this simplified version of the standard linear
                 # interpolation equation
