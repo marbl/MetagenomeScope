@@ -1,5 +1,4 @@
 import pytest
-from pytest import approx
 from math import log
 from metagenomescope import chart_utils as cu
 from metagenomescope.errors import WeirdError
@@ -84,61 +83,57 @@ def test_get_plot_missing_data_msg_two():
     assert msg[1] == " are omitted from this plot due to being test cases :(."
 
 
-LOG2 = log(2, 10)
-
-
-def lerp_log2(x):
-    t = (x + 2) / 4
+def lerp_log(x, linthresh=2):
+    t = (x + linthresh) / 4
+    loglinthresh = log(linthresh, 10)
     # https://en.wikipedia.org/wiki/Linear_interpolation
-    return (-LOG2 * (1 - t)) + (LOG2 * t)
+    return (-loglinthresh * (1 - t)) + (loglinthresh * t)
 
 
 def test_symlog():
-    # The "inner" values (given linthresh = 2) are {-1.5, -0.5, 0, 0.1, 1}.
-    # These five values are linearly interpolated to within the range
-    # (-LOG2, +LOG2).
-    assert cu.symlog(
+    outs, tick_vals, tick_lbls = cu.symlog(
         [-2.5, -2, -1.5, -0.5, 0, 0.1, 1, 2, 3, 5, 10, 100, 1000, 1_000_001],
+        base=10,
         linthresh=2,
-    ) == (
-        approx(
-            [
-                -log(2.5, 10),
-                -LOG2,
-                lerp_log2(-1.5),
-                lerp_log2(-0.5),
-                0,
-                lerp_log2(0.1),
-                lerp_log2(1),
-                LOG2,
-                log(3, 10),
-                log(5, 10),
-                1,
-                2,
-                3,
-                log(1_000_001, 10),
-            ]
-        ),
-        [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7],
-        ["-100", "-10", "0", "10", "100", "1000", "10k", "100k", "1M", "10M"],
     )
+
+    # signs (+/-/0) should stay the same
+    for v in outs[:4]:
+        assert v < 0, v
+    assert outs[4] == 0
+    for v in outs[5:]:
+        assert v > 0, v
+
+    # order should stay the same (and the input was in ascending order, so
+    # that shouldn't change)
+    assert (sorted(outs) == outs).all()
+
+    assert len(tick_vals) == len(tick_lbls)
+    # the behavior of the tick functionality is up to matplotlib right now
+    # so i'm gonna kinda just defer to whatever they go with for this. 3 is
+    # a very low bound
+    assert len(tick_vals) > 3
+
+
+def test_symlog_all_inner():
+    outs, tick_vals, tick_lbls = cu.symlog(
+        [-100, -50, -25, 99, 0, 25, 10, 1],
+        base=10,
+        linthresh=1000,
+    )
+
+    for v in outs[:3]:
+        assert v < 0
+    assert outs[3] > 1
+    assert outs[4] == 0
+    for v in outs[5:]:
+        assert v > 0
+
+    assert (sorted(outs[:3]) == outs[:3]).all()
+    assert (sorted(outs[5:], reverse=True) == outs[5:]).all()
 
 
 def test_symlog_empty_vals():
     with pytest.raises(WeirdError) as ei:
         cu.symlog([])
-    assert str(ei.value) == "Empty list"
-
-
-def test_symlog_bad_linthresh():
-    with pytest.raises(WeirdError) as ei:
-        cu.symlog([1, 2, 3], linthresh=1)
-    assert str(ei.value) == "linthresh is 1; must be > 1"
-
-    with pytest.raises(WeirdError) as ei:
-        cu.symlog([1, 2, 3], linthresh=0)
-    assert str(ei.value) == "linthresh is 0; must be > 1"
-
-    with pytest.raises(WeirdError) as ei:
-        cu.symlog([1, 2, 3], linthresh=-100)
-    assert str(ei.value) == "linthresh is -100; must be > 1"
+    assert str(ei.value) == "No data given"

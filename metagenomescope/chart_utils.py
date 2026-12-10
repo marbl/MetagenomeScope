@@ -5,7 +5,6 @@ import dash_bootstrap_components as dbc
 import wotplot as wp
 from io import BytesIO
 from statistics import mean
-from math import log, floor, ceil
 from dash import html
 from matplotlib import pyplot
 from . import ui_config, seq_utils
@@ -396,29 +395,26 @@ def get_covlen_cc_title(ag, nr_type):
     )
 
 
-def symlog(vals, linthresh=2):
-    """Applies the "symmetric logarithmic" scale to a set of values.
+def symlog(vals, base=10, linthresh=2):
+    """Applies matplotlib's "symmetric logarithmic" scale to a set of values.
 
-    The reason for doing this ourselves (rather than using Plotly's built-in
+    The reason for doing this here (rather than using Plotly's built-in
     log scale) is that Plotly's log scale doesn't support zero or negative
     values, and it will just silently filter those out. I really don't like
-    that! So, we handle this ourselves, which lets us show *all* the data.
-
-    For now this always uses base 10 to make the implementation easier, but
-    if you really wanted you could use another base instead. (Um, but why would
-    you want that ...?)
+    that! So, we handle this outside of Plotly, which lets us show *all*
+    the data.
 
     Parameters
     ----------
     vals: list of float
         Values to which this scale will be applied.
 
-    linthresh: float > 1
-        Values within the range (-linthresh, +linthresh) will not be
-        log-scaled. In matplotlib, this can be anything > 0, but here we
-        require that it is > 1 so that we can do lazy linear interpolation
-        between -log(linthresh) and +log(linthresh). (Since log(1) is 0, this
-        approach does not work when linthresh = 1...)
+    base: int > 1
+        Logarithmic base.
+
+    linthresh: float > 0
+        Values within the range (-linthresh, +linthresh) will be scaled
+        linearly instead of logarithmically.
 
     Returns
     -------
@@ -427,99 +423,46 @@ def symlog(vals, linthresh=2):
         out is the scaled values, in the same order as they were in vals.
 
         tick_vals is a sorted-in-ascending-order list of tick values for
-        Plotly. Each entry in this should be of the form 10^x (where x is a
-        nonnegative integer), or zero. (I guess zero isn't technically a power
-        of 10 but it's chill so it can stay.)
+        Plotly.
 
         tick_lbls is a list of tick labels (it has the same dimensions and is
-        in the same order as tick_vals). These should mimic Plotly's log
-        scales, so big ticks will be formatted like ("10k", "100k", "1M", ...)
+        in the same order as tick_vals).
 
     Notes
     -----
-    This is kind of lazier than what matplotlib does because we are fixing the
-    base, linscale, etc. Probably there are better ways to achieve symmetric
-    log scales (e.g. arcsinh, as both matplotlib and plotly mention), but i
-    like the interpretability of sticking with a log(ish) plot.
+    At first I wrote this myself based on what matplotlib was doing, but then
+    accounting for big linthresh values and weird corner cases was enough for
+    me to just say "let's make matplotlib do all the hard stuff."
+
+    See https://github.com/marbl/MetagenomeScope/tree/8d104f3834902078d48ab996089bbe8bce99b139
+    for reference -- if nothing else, the logic that computes tick labels that
+    match Plotly's style ("10k", "1M", ...) might be nice to bring back.
 
     References
     ----------
-    Based on matplotlib's behavior:
-    https://matplotlib.org/stable/gallery/scales/symlog_demo.html and
-    https://github.com/matplotlib/matplotlib/blob/1510f6d5450c2f7666dd9264112fa76b95899d0f/lib/matplotlib/scale.py#L507-L520
+    https://matplotlib.org/stable/gallery/scales/symlog_demo.html
 
     https://github.com/plotly/plotly.js/issues/221 for the 2016 issue asking
     for this functionality in plotly (as of December 2026, this is still open)
     """
     if len(vals) < 1:
-        raise WeirdError("Empty list")
-    if linthresh <= 1:
-        raise WeirdError(f"linthresh is {linthresh}; must be > 1")
-    outs = []
-    min_val = None
-    max_val = None
-    pos_to_neg_linthresh_dist = 2 * linthresh
-    log_linthresh = log(linthresh, 10)
-    for v in vals:
-        if v >= linthresh:
-            o = log(v, 10)
-        else:
-            a = abs(v)
-            if a >= linthresh:
-                o = -log(a, 10)
-            else:
-                # Reaching here means that v is in the range
-                # (-linthresh, +linthresh). We will convert it to a value t in
-                # the range [0, 1], such that -linthresh --> 0, 0 --> 0.5, and
-                # +linthresh --> 1.
-                t = (v + linthresh) / pos_to_neg_linthresh_dist
-                # Given t, linearly interpolate it to be within the range
-                # (-log_linthresh, +log_linthresh).
-                #
-                # We can use this simplified version of the standard linear
-                # interpolation equation
-                # (https://en.wikipedia.org/wiki/Linear_interpolation) since
-                # we know v0 = -v1.
-                o = -log_linthresh + (2 * log_linthresh * t)
-        outs.append(o)
-        if min_val is None or o < min_val:
-            min_val = o
-        if max_val is None or o > max_val:
-            max_val = o
+        raise WeirdError("No data given")
 
-    tick_vals = list(range(floor(min_val) - 1, ceil(max_val) + 1))
-    tick_lbls = []
-    # this is me attempting to mimic what plotly does by default with
-    # log scales, at least as of writing
-    for t in tick_vals:
-        # Each tick label has three parts, and looks like (sign) (n) (f):
-        # 1. sign (- if negative, empty otherwise)
-        # 2. n (should be 0 or any power of 10)
-        # 3. f (a suffix indicating the order of magnitude: "", k, M, B)
-        a = abs(t)
-        f = ""
-        if a == 0:
-            n = 0
-        elif a < 4:
-            # +/- 1, 10, 100, 1000
-            n = 10**a
-        else:
-            if a < 6:
-                # +/- 10k, 100k
-                f = "k"
-                order_of_mag = 3
-            elif a < 9:
-                # +/- 1M, 10M, 100M
-                f = "M"
-                order_of_mag = 6
-            else:
-                # +/- 1B, 10B, 100B, ...
-                f = "B"
-                order_of_mag = 9
-            n = 10 ** (a - order_of_mag)
-        tick_lbls.append(f"{'-' if t < 0 else ''}{n}{f}")
+    # transform values to the symlog scale
+    xform = matplotlib.scale.SymmetricalLogTransform(base, linthresh, 1)
+    outs = xform.transform(vals)
 
-    return outs, tick_vals, tick_lbls
+    # figure out tick locations
+    sll = matplotlib.ticker.SymmetricalLogLocator(transform=xform)
+    # The sorted(set()) call is to avoid the silly case where matplotlib for
+    # some reason recommends two ticks that would round to the same value --
+    # using set() removes any duplicate ticks
+    tick_vals = sorted(
+        set([round(t) for t in sll.tick_values(min(vals), max(vals))])
+    )
+
+    tick_lbls = [f"{t:,}" for t in tick_vals]
+    return outs, xform.transform(tick_vals), tick_lbls
 
 
 def scale_data(vals, scale):
