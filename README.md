@@ -190,13 +190,13 @@ name of a node in the graph. See the test
 for examples of what this might look like.
 
 <details>
-  <summary><strong>What if my graph's sequences are stored in the GFA file?</strong></summary>
+  <summary><strong>What if my graph's sequences are stored in GFA format?</strong></summary>
 
 <hr/>
 
-If you have a GFA file with sequences, but not a FASTA file, you could
-use [AWK](https://en.wikipedia.org/wiki/AWK) to create a FASTA file
-from the GFA file:
+If you have a GFA file with sequences, but not a FASTA file for this graph,
+then you could use [AWK](https://en.wikipedia.org/wiki/AWK) to create a FASTA
+file from the GFA file:
 
 ```bash
 # slightly modified from https://www.biostars.org/p/169516/#169530
