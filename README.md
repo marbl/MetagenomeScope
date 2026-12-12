@@ -270,12 +270,11 @@ Bulges can typically be interpreted the same way as bubbles -- you generally see
 
 #### 3. Bipartites
 
-**Bipartites** are regions of the graph that can be partitioned into two layers of nodes (let's call them _Starts_ and _Ends_), such that all of the nodes in _Starts_ have outgoing edges to all of the nodes in _Ends_. We require that both _Starts_ and _Ends_ contain at least two nodes each. (Such a pattern is essentially a stricter version of a [complete bipartite graph](https://en.wikipedia.org/wiki/Complete_bipartite_graph).)
+**Bipartites** are regions of the graph that can be partitioned into two layers of nodes (let's call them _Starts_ and _Ends_), such that all of the nodes in _Starts_ have outgoing edges to all of the nodes in _Ends_. Among other things, we require that both _Starts_ and _Ends_ contain at least two nodes each. (Such a pattern is essentially a stricter version of a [complete bipartite graph](https://en.wikipedia.org/wiki/Complete_bipartite_graph).)
 
 Bipartites, like frayed ropes, can indicate the presence of repetitive sequences;
-generally speaking, in frayed ropes the "repeat unit" is the stuff in the middle region,
-while in bipartites bipartites the "repeat unit" is glued onto the ends of the start nodes
-and the starts of the end nodes.
+generally speaking, in frayed ropes the "repeat" is the stuff in the middle region,
+while in bipartites the "repeat" is glued onto the ends of the start nodes and the starts of the end nodes.
 See Figure 5 of [Li _et al._, 2012](https://academic.oup.com/bfg/article/11/1/25/191455) for
 an illustration of this.
 
