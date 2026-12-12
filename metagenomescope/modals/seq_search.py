@@ -88,6 +88,7 @@ def get_modal_body(ag, aligner=aln_config.MINIMAP2):
                         options=get_mm2_preset_options(),
                     ),
                 ],
+                size="sm",
             ),
             html.Div(
                 [
