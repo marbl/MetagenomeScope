@@ -638,8 +638,9 @@ The exact behavior of how we handle parallel edges is controlled by the
 ##### `--rmdup gfaonly`
 
 There are a lot of GFA files floating around out there that declare both
-`A -> B` and `-B -> -A` on separate lines. This describes a graph where every
-single edge has a duplicate parallel edge!
+`A -> B` and `-B -> -A` on separate lines. Because `A -> B` already implies
+`-B -> -A` (and vice versa), such files describe graphs where every single edge
+has a parallel edge!
 
 Bandage and Gfapy, among other tools, silently ignore these edges. To match
 this behavior, the default value of `--rmdup` (`gfaonly`) means that -- _for
@@ -678,14 +679,29 @@ is a big priority, but I guess
 
 <hr/>
 
-If you are visualizing output from LJA or Flye, you _may_ want to use a DOT file instead of a GFA / FASTG file as input.
+As of writing, LJA and Flye produce both GFA and DOT assembly graph files.
+MetagenomeScope supports both GFA and DOT inputs, so which should you use here?
 
-This is because GFA and FASTG [are not ideal](https://github.com/AntonBankevich/LJA/blob/main/docs/jumbodbg_manual.md#output-of-de-bruijn-graph-construction) for representing graphs in which sequences are stored on edges rather than nodes (i.e. de Bruijn / repeat graphs). The DOT files output by Flye and LJA should contain the _original_ structure of these graphs (in which edges and nodes in the visualization actually correspond to edges and nodes in the original graph, respectively); the GFA / FASTG files usually represent altered versions in which nodes and edges have been swapped, which is not always an ideal representation (especially if you are doing something where you really care about the structure of the original graph).
+It depends! In general, if you are using these tools just to do
+assembly, using the GFA file probably makes more sense. But if you are
+interested in looking at what these assemblers are doing under the hood, you
+may want to check out their output DOT files.
 
-That being said, please note that -- if you are using an assembler that outputs graphs in different
-filetypes -- these files may have additional differences beyond the usual filetype differences.
+This is because GFA [is not ideal](https://github.com/AntonBankevich/LJA/blob/main/docs/jumbodbg_manual.md#output-of-de-bruijn-graph-construction)
+for representing graphs in which sequences are stored on edges rather than
+nodes (i.e. de Bruijn / repeat graphs). Generally, the DOT files output
+by Flye and LJA should contain the _original_ structure of these graphs
+(in which edges and nodes in the visualization actually correspond to edges
+and nodes in the original graph, respectively); the output GFA files usually
+represent altered versions in which nodes and edges have been swapped, which is
+not always an ideal representation (especially if you are doing something where
+you really care about the structure of the original graph).
+
+That being said, please note that these files may have additional differences
+beyond the usual filetype differences.
 For example, [Flye's GFA and DOT files can have slightly different coverages](https://github.com/mikolmogorov/Flye/issues/597),
 since Flye produces them at different times in its pipeline.
+
 <hr/>
 </details>
 
