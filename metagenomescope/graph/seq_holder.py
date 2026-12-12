@@ -57,7 +57,12 @@ class SeqHolder(object):
                 return str(self.f[fwd_name].antisense)
         raise UIError(f'No sequence named "{seq_name}" in input FASTA.')
 
-    def run_search(self, in_fasta, aligner=aln_config.MINIMAP2):
+    def run_search(
+        self,
+        in_fasta,
+        mm2_preset=aln_config.MM2_PRESET_DEFAULT,
+        aligner=aln_config.MINIMAP2,
+    ):
         if in_fasta is None:
             # can happen if the textarea is empty
             raise UIError("No sequence(s) given.")
@@ -80,7 +85,7 @@ class SeqHolder(object):
                     [
                         "minimap2",
                         "-x",
-                        "sr",
+                        mm2_preset,
                         tfp,
                         self.fasta_fp,
                         "-o",

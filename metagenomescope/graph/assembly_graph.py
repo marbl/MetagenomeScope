@@ -3001,9 +3001,9 @@ class AssemblyGraph(object):
             ylabel,
         )
 
-    def run_seq_search(self, in_fasta):
+    def run_seq_search(self, in_fasta, mm2_preset):
         if self.seq_holder is not None:
-            return self.seq_holder.run_search(in_fasta)
+            return self.seq_holder.run_search(in_fasta, mm2_preset=mm2_preset)
         else:
             # if no seqs given, the UI elements for this should be hidden
             raise WeirdError("No sequences given")

@@ -29,6 +29,13 @@ def get_results_html(inseq2graphseqs):
     return paras
 
 
+def get_mm2_preset_options():
+    options = []
+    for p in aln_config.MM2_PRESETS:
+        options.append({"label": p, "value": p})
+    return options
+
+
 def get_modal_body(ag, aligner=aln_config.MINIMAP2):
     fspan = html.Span(ag.fasta_basename, className="font-monospace")
     return html.Div(
@@ -50,10 +57,37 @@ def get_modal_body(ag, aligner=aln_config.MINIMAP2):
             dbc.Textarea(
                 size="md",
                 placeholder="FASTA of sequence(s) to search for in the graph",
-                style={"min-height": "15em"},
+                style={"min-height": "13em"},
                 className="font-monospace",
                 spellcheck=False,
                 id="seqSearchInput",
+            ),
+            html.H5("Alignment parameters", style={"margin-top": "1em"}),
+            dbc.InputGroup(
+                [
+                    dbc.InputGroupText(
+                        html.Span(
+                            [
+                                html.A(
+                                    "minimap2 preset",
+                                    href="https://lh3.github.io/minimap2/minimap2.html",
+                                    target="_blank",
+                                ),
+                                " (",
+                                html.Span(
+                                    "-x",
+                                    className="font-monospace",
+                                ),
+                                ")",
+                            ]
+                        )
+                    ),
+                    dbc.Select(
+                        id="seqSearchMinimap2Preset",
+                        value=aln_config.MM2_PRESET_DEFAULT,
+                        options=get_mm2_preset_options(),
+                    ),
+                ],
             ),
             html.Div(
                 [
@@ -70,7 +104,7 @@ def get_modal_body(ag, aligner=aln_config.MINIMAP2):
                         [
                             html.I(className="bi bi-shuffle"),
                             html.Span(
-                                "Map graph sequences to these sequences",
+                                "Map graph sequences to the above input sequences",
                                 className="iconlbl",
                             ),
                         ],
@@ -91,6 +125,17 @@ def get_modal_body(ag, aligner=aln_config.MINIMAP2):
                     fspan,
                     " that mapped to them",
                 ],
+            ),
+            html.P(
+                f"These results indicate cases where {aligner} found at least "
+                "one alignment from a sequence in the graph to a sequence you "
+                "provided above."
+            ),
+            html.P(
+                "Note that this does not necessarily prove that these are "
+                '"meaningful" alignments! They could indicate relatively short '
+                "matches, for example. The dot plot functionality could be "
+                "helpful for investigating matches of interest."
             ),
             html.Div(
                 html.P(

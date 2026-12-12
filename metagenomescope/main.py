@@ -2746,16 +2746,17 @@ def run(
             State("toastHolder", "children"),
             Input("seqSearchRunButton", "n_clicks"),
             State("seqSearchInput", "value"),
+            State("seqSearchMinimap2Preset", "value"),
             prevent_initial_call=True,
             running=[
                 (Output("seqSearchStatus", "children"), "Running...", "Done."),
                 (Output("seqSearchRunButton", "disabled"), True, False),
             ],
         )
-        def run_seq_search(curr_toasts, nc, in_fasta):
+        def run_seq_search(curr_toasts, nc, in_fasta, mm2_preset):
             try:
                 logging.debug("Running sequence search...")
-                inseq2graphseqs = ag.run_seq_search(in_fasta)
+                inseq2graphseqs = ag.run_seq_search(in_fasta, mm2_preset)
             except UIError as err:
                 logging.debug("...Ran into an error.")
                 return (
