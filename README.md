@@ -683,7 +683,7 @@ As of writing, both [Flye](https://github.com/mikolmogorov/Flye) and
 [LJA](https://github.com/AntonBankevich/LJA) (or at least LJA's
 [jumboDBG](https://github.com/AntonBankevich/LJA/blob/main/docs/jumbodbg_manual.md)
 module) produce both GFA and DOT assembly graph files.
-MetagenomeScope supports both GFA and DOT inputs, so which should you use here?
+MetagenomeScope supports both GFA and DOT inputs, so which should you visualize?
 
 It depends! In general, if you are using these tools just to do
 assembly, using the GFA file probably makes more sense. But if you are
