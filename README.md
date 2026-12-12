@@ -679,18 +679,21 @@ is a big priority, but I guess
 
 <hr/>
 
-As of writing, LJA and Flye produce both GFA and DOT assembly graph files.
+As of writing, both [Flye](https://github.com/mikolmogorov/Flye) and
+[LJA](https://github.com/AntonBankevich/LJA) (or at least LJA's
+[jumboDBG](https://github.com/AntonBankevich/LJA/blob/main/docs/jumbodbg_manual.md)
+module) produce both GFA and DOT assembly graph files.
 MetagenomeScope supports both GFA and DOT inputs, so which should you use here?
 
 It depends! In general, if you are using these tools just to do
 assembly, using the GFA file probably makes more sense. But if you are
 interested in looking at what these assemblers are doing under the hood, you
-may want to check out their output DOT files.
+may want to look into their output DOT files.
 
 This is because GFA [is not ideal](https://github.com/AntonBankevich/LJA/blob/main/docs/jumbodbg_manual.md#output-of-de-bruijn-graph-construction)
 for representing graphs in which sequences are stored on edges rather than
 nodes (i.e. de Bruijn / repeat graphs). Generally, the DOT files output
-by Flye and LJA should contain the _original_ structure of these graphs
+by these tools should contain the _original_ structure of these graphs
 (in which edges and nodes in the visualization actually correspond to edges
 and nodes in the original graph, respectively); the output GFA files usually
 represent altered versions in which nodes and edges have been swapped, which is
