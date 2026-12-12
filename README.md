@@ -177,6 +177,39 @@ Options:
 Should you run into [additional](https://xkcd.com/927/) assembly graph filetypes you'd like us to
 support, feel free to open a GitHub issue.
 
+### Sequence information
+
+You can optionally provide a FASTA file of node sequences using the `-f`
+parameter; this will enable MetagenomeScope's "Search by sequence" and
+"Dot plots" functionalities.
+
+If a FASTA file is specified, each sequence within it should match the
+name of a node in the graph. See the test
+[`sample1.gfa`](https://github.com/marbl/MetagenomeScope/blob/main/metagenomescope/tests/input/sample1.gfa) and
+[`sample1.fa`](https://github.com/marbl/MetagenomeScope/blob/main/metagenomescope/tests/input/sample1.fa) files
+for examples of what this might look like.
+
+<details>
+  <summary><strong>What if my graph's sequences are stored in the GFA file?</strong></summary>
+
+<hr/>
+
+If you have a GFA file with sequences, but not a FASTA file, you could
+use [AWK](https://en.wikipedia.org/wiki/AWK) to create a FASTA file
+from the GFA file:
+
+```bash
+# slightly modified from https://www.biostars.org/p/169516/#169530
+awk '/^S/{print ">"$2"\n"$3}' graph.gfa > sequences.fa
+```
+
+Ideally this step wouldn't be necessary, but it didn't seem worth it to
+spend a bunch of time messing around with implementing random access on the
+sequences in a GFA file...
+
+<hr/>
+</details>
+
 ### Displaying paths on the graph
 
 Paths can optionally be specified through any of the following inputs:
