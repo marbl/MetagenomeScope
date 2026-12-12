@@ -97,19 +97,27 @@ mamba install -c bioconda -c conda-forge metagenomescope
 
 ### Using [pip](https://pip.pypa.io/)
 
-First, you need to make sure that [Graphviz](https://graphviz.org/)
-and [PyGraphviz](https://github.com/pygraphviz/pygraphviz) are installed
-properly (so that PyGraphviz knows where to find Graphviz).
+This requires a bit of extra work, since there are some dependencies that need
+to be installed first:
+
+- [Graphviz](https://graphviz.org/) and [PyGraphviz](https://github.com/pygraphviz/pygraphviz)
+- [minimap2](https://github.com/lh3/minimap2) (optional)
+
+#### Step 1: Dependencies
+
+First, install Graphviz and PyGraphviz.
 See PyGraphviz'
 [`INSTALL.txt`](https://github.com/pygraphviz/pygraphviz/blob/main/INSTALL.txt)
-for details.
+for details -- the main thing is making sure that PyGraphviz knows where to
+find Graphviz.
 
-(Probably the most consistent way to do this is just installing Graphviz and
-PyGraphviz from conda-forge, but at that point you might as
-well do the entire installation from within conda...)
+You may also want to install [minimap2](https://github.com/lh3/minimap2), which
+MetagenomeScope uses for its "Search by sequence" functionality. The main
+requirement is that `minimap2` is available in your `PATH`.
 
-Anyway, once Graphviz and PyGraphviz are installed, you should be able to just
-run:
+#### Step 2: MetagenomeScope
+
+Once at least Graphviz and PyGraphviz are installed, you should be able to run:
 
 ```bash
 pip install metagenomescope
@@ -139,6 +147,7 @@ Usage: mgsc [OPTIONS]
 
 Options:
   -g, --graph FILE          In GFA, FASTG, DOT, GML, or LastGraph format.  [required]
+  -f, --fasta FILE          FASTA file describing node sequences.
   -a, --agp FILE            AGP file describing paths.
   -t, --vtsv FILE           Verkko assembly.paths.tsv file describing paths.
   -i, --info FILE           Flye assembly_info.txt file describing contigs/scaffolds.
@@ -148,6 +157,8 @@ Options:
   --dcheck / --no-dcheck    Do post-decomposition sanity check.  [default: no-dcheck]
   --debug / --no-debug      Use Dash's debug mode.  [default: no-debug]
   --verbose / --no-verbose  Log extra details.  [default: no-verbose]
+  --quiet / --no-quiet      Only log warnings/errors/etc.  [default: no-quiet]
+  --dry / --no-dry          Quit before starting a server.  [default: no-dry]
   -v, --version             Show the version and exit.
   -h, --help                Show this message and exit.
 ```
