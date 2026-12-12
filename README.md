@@ -187,6 +187,7 @@ If a FASTA file is specified, each sequence within it should match the
 name of a node in the graph. See the test
 [`sample1.gfa`](https://github.com/marbl/MetagenomeScope/blob/main/metagenomescope/tests/input/sample1.gfa) and
 [`sample1.fa`](https://github.com/marbl/MetagenomeScope/blob/main/metagenomescope/tests/input/sample1.fa) files
+(from [`sjackman/gfalint`](https://github.com/sjackman/gfalint))
 for examples of what this might look like.
 
 <details>
