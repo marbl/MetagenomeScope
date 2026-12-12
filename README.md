@@ -18,11 +18,12 @@ These approaches help simplify the investigation of fine-grained
 structures within assembly graphs.
 
 Beyond this, MetagenomeScope contains various functionalities for visualizing assembly
-graphs at both large and small scales, including among other things
+graphs at both large and small scales -- including among other things
 drawing interactive summary plots,
 highlighting scaffold paths,
 searching by sequence,
-and drawing dot plots comparing nodes (or paths of nodes!).
+and drawing [dot plots](https://en.wikipedia.org/wiki/Dot_plot_(bioinformatics))
+comparing the sequences of nodes (or paths of nodes!).
 
 MetagenomeScope supports the outputs of most modern assemblers,
 can handle large graphs including hundreds of thousands of nodes,
