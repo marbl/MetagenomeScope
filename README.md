@@ -257,16 +257,21 @@ Bulges can typically be interpreted the same way as bubbles -- you generally see
 
 **Frayed ropes** ([Miller _et al._, 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2874646/)) follow a converge-diverge pattern; they have the opposite structure as bubbles. They generally indicate interspersed repeats in the middle region.
 
-#### 3 and 4. Chains and cyclic chains
+#### 3. Bipartites
+
+**Bipartites** are regions of the graph that can be partitioned into two layers of nodes (let's call them _Starts_ and _Ends_), such that all of the nodes in _Starts_ have outgoing edges to all of the nodes in _Ends_. We require that both _Starts_ and _Ends_ contain at least two nodes each. (Such a pattern is essentially a stricter version of a [complete bipartite graph](https://en.wikipedia.org/wiki/Complete_bipartite_graph).)
+
+Bipartites, like frayed ropes, can indicate the presence of repetitive sequences;
+generally speaking, in frayed ropes the "repeat unit" is the stuff in the middle region,
+while in bipartites bipartites the "repeat unit" is glued onto the ends of the start nodes
+and the starts of the end nodes.
+See Figure 5 of [Li _et al._, 2012](https://academic.oup.com/bfg/article/11/1/25/191455) for
+an illustration of this.
+
+#### 4 and 5. Chains and cyclic chains
 
 **Chains** are just non-branching paths of at least two nodes. **Cyclic chains** are chains where the end node has an outgoing edge to the start node.
 Cyclic chains represent a simpler form of what are known in edge-centric graphs as _whirl_ structures ([Pevzner _et al._, 2004](https://pmc.ncbi.nlm.nih.gov/articles/PMC515325/)).
-
-#### 5. Bipartites
-
-**Bipartites** are regions of the graph that can be partitioned into two layers of nodes (let's call them _Left_ and _Right_), such that all of the nodes in _Left_ have outgoing edges to all of the nodes in _Right_. We require that both _Left_ and _Right_ contain at least two nodes each. (Such a pattern is essentially a stricter version of a [complete bipartite graph](https://en.wikipedia.org/wiki/Complete_bipartite_graph).)
-
-Surprisingly, bipartites pop up a lot in certain assembly graphs! These are less well-documented in the literature than the above types of patterns, but our suspicion is that these are another indication (like frayed ropes) of repeats -- and that a lot of these patterns in succession might indicate things like strain heterogeneity. See Figure 5 of [Li _et al._, 2012](https://academic.oup.com/bfg/article/11/1/25/191455) for an example of how a bipartite (or, viewed another way, a frayed rope) could be caused by a repeat.
 
 ### Boundary node splitting
 
