@@ -14,15 +14,18 @@ highlights these as annotations on the graph. By default it lays out the graph
 [**hierarchically**](https://en.wikipedia.org/wiki/Layered_graph_drawing),
 using [Graphviz](https://graphviz.org/)'
 [_dot_](https://graphviz.org/docs/layouts/dot/) algorithm.
-These and other approaches help simplify the investigation of fine-grained
+These approaches help simplify the investigation of fine-grained
 structures within assembly graphs.
 
-MetagenomeScope also contains various functionalities for visualizing assembly
-graphs at larger scales -- for example, highlighting scaffold paths on the graph and
-drawing summary plots of the graph's structure.
+Beyond this, MetagenomeScope contains various functionalities for visualizing assembly
+graphs at both large and small scales, including among other things
+drawing interactive summary plots,
+highlighting scaffold paths,
+searching by sequence,
+and drawing dot plots comparing nodes (or paths of nodes!).
 
 MetagenomeScope supports the outputs of most modern assemblers,
-can handle large graphs including tens of thousands of nodes,
+can handle large graphs including hundreds of thousands of nodes,
 and is backed by over six hundred automatic software tests.
 
 The tool is under active development, so please let us know if you have any feedback!
