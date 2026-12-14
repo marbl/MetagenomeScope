@@ -177,36 +177,31 @@ Options:
 Should you run into [additional](https://xkcd.com/927/) assembly graph filetypes you'd like us to
 support, feel free to open a GitHub issue.
 
-### Sequence information
+### Sequence information (`-f`)
 
-You can optionally provide a FASTA file of node sequences using the `-f`
-parameter; this will enable MetagenomeScope's "Search by sequence" and
+You can optionally provide a FASTA file of node sequences;
+this will enable MetagenomeScope's "Search by sequence" and
 "Dot plots" functionalities.
 
-If a FASTA file is specified, each sequence within it should match the
-name of a node in the graph. See the test
+See the test
 [`sample1.gfa`](https://github.com/marbl/MetagenomeScope/blob/main/metagenomescope/tests/input/sample1.gfa) and
 [`sample1.fa`](https://github.com/marbl/MetagenomeScope/blob/main/metagenomescope/tests/input/sample1.fa) files
 (from [`sjackman/gfalint`](https://github.com/sjackman/gfalint))
-for examples of what this might look like.
+for examples of what this kind of FASTA file might look like.
 
 <details>
   <summary><strong>What if my graph's sequences are stored in GFA format?</strong></summary>
 
 <hr/>
 
-If you have a GFA file with sequences, but not a FASTA file for this graph,
-then you could use [AWK](https://en.wikipedia.org/wiki/AWK) to create a FASTA
-file from the GFA file:
+You could use [awk](https://en.wikipedia.org/wiki/AWK) to extract sequences
+from your GFA file, creating a FASTA file that could be used as the `-f` input
+for MetagenomeScope:
 
 ```bash
 # slightly modified from https://www.biostars.org/p/169516/#169530
 awk '/^S/{print ">"$2"\n"$3}' graph.gfa > sequences.fa
 ```
-
-Ideally this step wouldn't be necessary, but it didn't seem worth it to
-spend a bunch of time messing around with implementing random access on the
-sequences in a GFA file...
 
 <hr/>
 </details>
@@ -390,7 +385,7 @@ mgsc -g flye_yeast.gv -i flye_yeast_assembly_info.txt
 
 > [!NOTE]
 > #### Drawing edge-centric graphs
-> We draw DOT files from Flye and LJA using the typical conventions for drawing de Bruijn graphs -- with nodes represented as circles, and edges given labels with their length and coverage. This resembles the styles from various papers that show visualizations of these kinds of graphs, including [Pevzner _et al._, 2004](https://pmc.ncbi.nlm.nih.gov/articles/PMC515325/); [Mikheenko & Kolmogorov 2019](https://academic.oup.com/bioinformatics/article/35/18/3476/5306331); and the DOT outputs of [Flye](https://github.com/mikolmogorov/Flye) and [LJA](https://github.com/AntonBankevich/LJA).
+> We draw DOT files from Flye and LJA using the typical conventions for drawing de Bruijn graphs -- with nodes represented as circles, and edges given labels with their length and coverage. This resembles the styles from various papers that show visualizations of these kinds of graphs, including [Pevzner _et al._, 2004](https://pmc.ncbi.nlm.nih.gov/articles/PMC515325/); [Mikheenko & Kolmogorov 2019](https://academic.oup.com/bioinformatics/article/35/18/3476/5306331); as well as the styles of the DOT files output by [Flye](https://github.com/mikolmogorov/Flye) and [LJA](https://github.com/AntonBankevich/LJA).
 
 ### 2. Medium graph: Velvet (LastGraph file; 558 nodes; 664 edges) -- _E. coli_
 
