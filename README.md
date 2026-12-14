@@ -11,14 +11,14 @@ Interactive visualization tool for (meta)genome assembly graphs.
 
 MetagenomeScope decomposes the graph into **structural patterns** and
 highlights these as annotations on the graph. By default it lays out the graph
-[**hierarchically**](https://en.wikipedia.org/wiki/Layered_graph_drawing),
+**semilinearly**,
 using [Graphviz](https://graphviz.org/)'
 [_dot_](https://graphviz.org/docs/layouts/dot/) algorithm.
-These approaches help simplify the investigation of fine-grained
-structures within assembly graphs.
+These approaches help simplify the investigation of small-scale
+structures in assembly graphs.
 
 Beyond this, MetagenomeScope contains various functionalities for visualizing assembly
-graphs at both large and small scales -- including among other things
+graphs in various levels of detail -- including among other things
 drawing interactive summary plots,
 highlighting scaffold paths,
 searching by sequence,
