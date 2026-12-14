@@ -206,7 +206,7 @@ awk '/^S/{print ">"$2"\n"$3}' graph.gfa > sequences.fa
 <hr/>
 </details>
 
-### Displaying paths on the graph
+### Displaying paths on the graph (`-a`, `-t`, `-i`, `-g`)
 
 Paths can optionally be specified through any of the following inputs:
 
