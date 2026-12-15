@@ -1058,7 +1058,11 @@ in this way. (I mean, that wasn't really why we wrote this software in the first
 
 <hr/>
 
-We're still figuring that out. There are a couple steps that can be time-consuming for big graphs, including:
+It's kind of dependent on how fast your computer is, but in general -- MetagenomeScope should
+be able to load graphs with up to millions of nodes, and it should be able to draw up to
+hundreds of thousands of nodes at once.
+
+There are a couple steps that can be resource-consuming for big graphs, including:
 
 1. Processing the graph.
 
@@ -1072,7 +1076,7 @@ We're still figuring that out. There are a couple steps that can be time-consumi
 
     - When you get to the order of, say, thousands of nodes, laying out a connected component of the graph will probably become somewhat slow (_especially_ if you select the `Lay out patterns recursively` option in the draw options dialog).
 
-    - To my understanding, a big factor here is the ratio of nodes to edges: when there are many more edges than nodes in a component (indicating a very densely connected structure), Graphviz has to do a lot of work to position things properly. In such cases, using the sfdp layout algorithm will probably speed things up.
+    - To my understanding, a big factor here is the ratio of nodes to edges: when there are many more edges than nodes in a component (indicating a very densely connected structure), Graphviz has to do a lot of work to position things properly. In such cases, using the _sfdp_ layout algorithm in the "Drawing options" dialog will probably speed things up.
 
 4. Drawing the graph's elements in the browser.
 
@@ -1094,8 +1098,14 @@ Make sure to run `mgsc` with the `--verbose` flag. This will log pretty detailed
 the various steps MetagenomeScope is doing, and the times at which they take place (e.g. when each
 phase of pattern decomposition starts and ends, when laying out a region of the graph starts and ends, ...)
 
-Eventually I would like to show more of this information in the browser (and/or summarize it in an easy-to-parse
-text file?) -- if you have opinions about this, feel free to open an issue.
+For benchmarking how long MetagenomeScope takes to draw some or all of the graph, you can look in the
+browse's developer console -- it should log how long it takes to go from clicking the `Draw` button
+to actually seeing the visualization be rendered. (Note that clicking the `Draw` button again can trigger
+an additional rendering event due to clearing the previously drawn graph; in such cases, just use the
+second rendering event's time.)
+
+See [the benchmarking code from the paper](https://github.com/fedarko/MgScAnalyses/blob/main/Benchmarking.ipynb)
+for details.
 
 <hr/>
 </details>
