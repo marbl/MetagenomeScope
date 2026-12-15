@@ -551,8 +551,9 @@ to other drawn nodes:
 
 This is _mostly_ fine, but this approach makes certain edges impossible to
 draw. We can't draw `+1 -> -2` (since we are not drawing `-2`), and we can't
-draw this edge's reverse-complement of `+2 -> -1` (since we are not drawing
-`-1`). We refer to these "impossible" edges as **invalidated edges**.
+draw that edge's reverse-complement of `+2 -> -1` (since we are not drawing
+`-1`). We refer to these edges that are impossible to draw in either
+orientation as **invalidated edges**.
 
 A fundamental thing about invalidated edges is that they are between a drawn
 node and an undrawn node. Based on this, we can draw an invalidated edge as
@@ -561,6 +562,9 @@ and use a special style to indicate that this edge is incident on this node in
 the opposite way as usual:
 
 <img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/double_decoupled.png" alt="-3 -> +1 -> +2, with +1 -> -2 included." />
+
+(Notice how the `+1 -> -2` edge is represented here as entering the "opposite"
+side of `+2`.)
 
 By default, this is what MetagenomeScope does: when it identifies a
 strand-tangled component, it will fix node orientations and then draw
@@ -571,7 +575,18 @@ invalidated edges with a special style. We refer to this procedure as
 (See [this GitHub issue](https://github.com/marbl/MetagenomeScope/issues/449)
 for more details on this procedure.)
 
-### "Explicit" vs. "implicit" filetypes
+## FAQs
+
+### Reverse-complementary sequences
+
+<!-- use of <strong> here was stolen from strainflye's readme, which in turn is
+based on https://codedragontech.com/createwithcodedragon/how-to-style-html-details-and-summary-tags/ -->
+<details>
+  <summary><strong>FAQ: Do you always assume that there exist two copies of each node / edge?</strong></summary>
+
+<hr/>
+
+Not always! It depends on the graph filetype.
 
 When MetagenomeScope reads in FASTG, DOT, and GML files,
 it assumes that _these files explicitly describe all of the nodes and edges in the graph_.
@@ -596,21 +611,18 @@ the graph. In these files, each declaration of a node / edge
 So, let's say you give MetagenomeScope the following GFA file:
 
 ```gfa
-H	VN:Z:1.0
-S	1	*	LN:i:5
-S	2	*	LN:i:5
-L	1	+	2	+	2M
+H   VN:Z:1.0
+S   1   *   LN:i:5
+S   2   *   LN:i:5
+L   1   +   2   +   2M
 ```
 
 We will interpret this as a graph with **four nodes** (`1`, `-1`, `2`, `-2`)
 and **two edges** (`1 -> 2`, `-2 -> -1`).
 
-## FAQs
+<hr/>
+</details>
 
-### Reverse-complementary sequences
-
-<!-- use of <strong> here was stolen from strainflye's readme, which in turn is
-based on https://codedragontech.com/createwithcodedragon/how-to-style-html-details-and-summary-tags/ -->
 <details>
   <summary><strong>FAQ: Why does my graph have node <code>X</code> and <code>-X</code> in the same component?</strong></summary>
 
