@@ -18,7 +18,7 @@ These approaches help simplify the investigation of small-scale
 structures in assembly graphs.
 
 Beyond this, MetagenomeScope contains various functionalities for visualizing assembly
-graphs in various levels of detail -- including among other things
+graphs at both large and small scales -- including among other things
 drawing interactive summary plots,
 highlighting scaffold paths,
 searching by sequence,
@@ -42,7 +42,7 @@ The tool is under active development, so please let us know if you have any feed
       <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/aug1cc2.png" alt="Second-largest component in a metagenome scaffold graph, showing various identified structural patterns." /></td>
     </tr>
     <tr align="center">
-      <td><i>Data source: <a href="https://www.ncbi.nlm.nih.gov/bioproject/?term=SRS049959"><tt>SRS049959</tt></a></i></td>
+      <td><i>Data source: <a href="https://zenodo.org/records/18316065">Zenodo</a></i></td>
     </tr>
   </tbody>
 </table>
@@ -50,18 +50,18 @@ The tool is under active development, so please let us know if you have any feed
 <table>
   <thead>
     <tr>
-      <th>Human genome assembly (HG002, <a href="https://github.com/marbl/verkko">Verkko</a> v1.1)</th>
-      <th>Yeast genome assembly (<a href="https://github.com/mikolmogorov/Flye">Flye</a>)</th>
+      <th>Human genome assembly (HG002, <a href="https://github.com/marbl/verkko">Verkko</a>)</th>
+      <th>Chicken gut genome assembly (<a href="https://github.com/mikolmogorov/Flye">metaFlye</a>)</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/hg002.png" alt="Entire HG002 (human genome) assembly graph." /></td>
-      <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/flye_yeast.png" alt="Part of a yeast genome assembly graph, showing the visualization of a scaffold of edge sequences." /></td>
+      <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/cg_all.png" alt="Entire chicken gut assembly graph." /></td>
     </tr>
     <tr align="center">
-      <td><i>Data source: <a href="https://github.com/marbl/HG002#downloads">T2T Consortium</a></i></td>
-      <td><i>Data source: <a href="https://github.com/almiheenko/AGB/tree/master/test_data/flye_yeast">AGB</a></i></td>
+      <td><i>Data source: <a href="https://s3-us-west-2.amazonaws.com/human-pangenomics/index.html?prefix=submissions/6807247E-4F71-45D8-AECE-9E5813BA1D9F--verkko-v2.2.1-release2_asms/HG002/verkko-thic/analysis/">AWS</a> (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10172123/">Liao / Asri / Ebler et al., 2023</a>)</i></td>
+      <td><i>Data source: <a href="https://zenodo.org/records/6330282">Zenodo</a> (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9343089/">Feng et al., 2022</a>)</i></td>
     </tr>
   </tbody>
 </table>
@@ -70,16 +70,17 @@ The tool is under active development, so please let us know if you have any feed
   <thead>
     <tr>
       <th>Summarizing graph structure in a <a href="https://en.wikipedia.org/wiki/Treemapping">treemap</a></th>
-      <th>Interactive charts of graph statistics</th>
+      <th>Comparing sequence paths using <a href="https://en.wikipedia.org/wiki/Dot_plot_(bioinformatics)">dot plots</a></th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/aug1treemap.png" alt="Treemap of node counts per component." /></td>
-      <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/aug1_covlen.png" alt="Scatterplot comparing total node length with average edge bundle sizes in a scaffold graph." /></td>
+      <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/hg002_treemap.png" alt="Treemap of node counts per component." /></td>
+      <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/cg_dotplot.png" alt="Dot plot comparing two paths through a bubble." /></td>
     </tr>
     <tr align="center">
-      <td colspan="2"><i>Data source: <a href="https://www.ncbi.nlm.nih.gov/bioproject/?term=SRS049959"><tt>SRS049959</tt></a></i></td>
+      <td><i>Data source: <a href="https://s3-us-west-2.amazonaws.com/human-pangenomics/index.html?prefix=submissions/6807247E-4F71-45D8-AECE-9E5813BA1D9F--verkko-v2.2.1-release2_asms/HG002/verkko-thic/analysis/">AWS</a> (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10172123/">Liao / Asri / Ebler et al., 2023</a>)</i></td>
+      <td><i>Data source: <a href="https://zenodo.org/records/6330282">Zenodo</a> (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9343089/">Feng et al., 2022</a>)</i></td>
     </tr>
   </tbody>
 </table>
