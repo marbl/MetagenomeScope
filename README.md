@@ -1058,9 +1058,9 @@ in this way. (I mean, that wasn't really why we wrote this software in the first
 
 <hr/>
 
-It's kind of dependent on how fast your computer is, but in general -- MetagenomeScope should
-be able to load graphs with up to millions of nodes, and it should be able to draw up to
-hundreds of thousands of nodes at once.
+It's kind of dependent on how fast your computer is and how much memory you have, but in
+general -- MetagenomeScope should be able to load graphs with up to around a million nodes,
+and it should be able to draw over a hundred thousand nodes at once.
 
 There are a couple steps that can be resource-consuming for big graphs, including:
 
