@@ -269,75 +269,6 @@ _See [Flye's documentation](https://github.com/mikolmogorov/Flye/blob/flye/docs/
 <hr/>
 </details>
 
-## Structural patterns
-
-### Types of patterns
-
-MetagenomeScope hierarchically detects and highlights five types of structural patterns on the graph:
-
-<img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/patterns.png" alt="Screenshot of MetagenomeScope's interface showing examples of the patterns it supports." />
-
-#### 1. Bubbles (and bulges)
-
-**Bubbles** ([Miller _et al._, 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2874646/); [Nijkamp _et al._, 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3916741/)) follow a diverge-coverge pattern. They generally indicate variation -- either real (e.g. an alternate path is caused by a SNP) or erroneous (e.g. an alternate path is caused by a sequencing error). We identify bubbles using a modified version of the algorithm given in [Onodera _et al._, 2013](https://link.springer.com/chapter/10.1007/978-3-642-40453-5_26).
-
-Similarly, **bulges** ([Pevzner _et al._, 2004](https://pmc.ncbi.nlm.nih.gov/articles/PMC515325/); [Vasilinetc _et al._, 2015](https://academic.oup.com/bioinformatics/article/31/20/3262/195494)) are pairs of nodes where there exist multiple parallel edges from one node to another.
-
-Bulges can typically be interpreted the same way as bubbles -- you generally see bulges in "edge-centric" (e.g. de Bruijn) graphs, and bubbles in "node-centric" (e.g. overlap) graphs. So, we label both bubbles and bulges identically.
-
-#### 2. Frayed ropes
-
-**Frayed ropes** ([Miller _et al._, 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2874646/)) follow a converge-diverge pattern; they have the opposite structure as bubbles. They generally indicate interspersed repeats in the middle region.
-
-#### 3. Bipartites
-
-**Bipartites** are regions of the graph that can be partitioned into two layers of nodes (let's call them _Starts_ and _Ends_), such that all of the nodes in _Starts_ have outgoing edges to all of the nodes in _Ends_. Among other things, we require that both _Starts_ and _Ends_ contain at least two nodes each. (Such a pattern is essentially a stricter version of a [complete bipartite graph](https://en.wikipedia.org/wiki/Complete_bipartite_graph).)
-
-Bipartites, like frayed ropes, can indicate the presence of repetitive sequences;
-generally speaking, in frayed ropes the "repeat" is the stuff in the middle region,
-while in bipartites the "repeat" is glued onto the ends of the start nodes and the starts of the end nodes.
-See Figure 5 of [Li _et al._, 2012](https://academic.oup.com/bfg/article/11/1/25/191455) for
-an illustration of this.
-
-#### 4 and 5. Chains and cyclic chains
-
-**Chains** are just non-branching paths of at least two nodes. **Cyclic chains** are chains where the end node has an outgoing edge to the start node.
-Cyclic chains represent a simpler form of what are known in edge-centric graphs as _whirl_ structures ([Pevzner _et al._, 2004](https://pmc.ncbi.nlm.nih.gov/articles/PMC515325/)).
-
-### Boundary node splitting
-
-Sometimes, it is best to consider a node as the child of two patterns.
-A common example of this is a _bubble chain_ ([Dabbaghie  _et al._, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9438957/)), where multiple bubbles occur one after another.
-In a bubble chain, the "end node" of one bubble is also the "start node" of another bubble!
-
-To accommodate these kinds of cases, MetagenomeScope **splits the boundary nodes** of a pattern.
-Splitting a node `A` transforms it into two nodes: `A-L` and `A-R`, which are connected by a single "fake edge" `A-L -> A-R`.
-Because this allows a node to be in two patterns simultaneously, this makes it possible for us to identify a much richer set of patterns and describe the graph structure more accurately.
-
-"Split nodes" and "fake edges" are drawn with distinct visual styles, in order to make them clearer -- split nodes are drawn in a way that looks like the node has been split in half, and fake edges are drawn as thick dashed lines.
-
-<table>
-  <tbody>
-    <tr align="center">
-      <td><b>Split nodes in a node-centric graph</b><br/><a href="https://github.com/mikolmogorov/Flye">metaFlye</a> chicken gut metagenome assembly graph (the "large graph" shown below)</td>
-    </tr>
-    <tr>
-      <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/cg_splitnode.png" alt="Example split nodes in a metaFlye graph." /></td>
-    </tr>
-    <tr align="center">
-      <td><b>Split nodes in an edge-centric graph</b><br/><a href="https://github.com/AntonBankevich/LJA/">jumboDBG</a> de Bruijn graph of human chromosome 15 (available as <tt>chr15_full.gv</tt> in <a href="https://github.com/marbl/MetagenomeScope/tree/main/metagenomescope/tests/input"><tt>metagenome/tests/input/</tt></a>)</td>
-    </tr>
-    <tr>
-      <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/chr15_full_splitnode.png" alt="Example split nodes in a jumboDBG graph." /></td>
-    </tr>
-  </tbody>
-</table>
-
-Note that node splitting is not always necessary -- as the figures above show, sometimes a boundary node of a pattern doesn't need to be the
-boundary node of any other pattern.
-To limit the amount of split nodes we need to show in the visualization,
-we detect and remove unnecessary split nodes after finishing the decomposition procedure.
-
 ## Example datasets
 
 Here are three graphs of various sizes, each produced by a different assembly program.
@@ -463,24 +394,189 @@ mgsc -g august1.gml -a scaffolds_august1_fixed.agp --verbose
 See the [`metagenomescope/tests/input/`](https://github.com/marbl/MetagenomeScope/tree/main/metagenomescope/tests/input)
 directory.
 
-## FAQs
+## Structural patterns
 
-### Reverse-complementary sequences
+### Types of patterns
 
-<!-- use of <strong> here was stolen from strainflye's readme, which in turn is
-based on https://codedragontech.com/createwithcodedragon/how-to-style-html-details-and-summary-tags/ -->
-<details>
-  <summary><strong>FAQ: How do you handle reverse-complementary nodes/edges?</strong></summary>
+MetagenomeScope hierarchically detects and highlights five types of structural patterns on the graph:
 
-<hr/>
+<img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/patterns.png" alt="Screenshot of MetagenomeScope's interface showing examples of the patterns it supports." />
 
-The answer to this depends on the filetype of the graph you are using.
+#### 1. Bubbles (and bulges)
 
-##### "Explicit" graph filetypes (FASTG, DOT, GML)
+**Bubbles** ([Miller _et al._, 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2874646/); [Nijkamp _et al._, 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3916741/)) follow a diverge-coverge pattern. They generally indicate variation -- either real (e.g. an alternate path is caused by a SNP) or erroneous (e.g. an alternate path is caused by a sequencing error). We identify bubbles using a modified version of the algorithm given in [Onodera _et al._, 2013](https://link.springer.com/chapter/10.1007/978-3-642-40453-5_26).
+
+Similarly, **bulges** ([Pevzner _et al._, 2004](https://pmc.ncbi.nlm.nih.gov/articles/PMC515325/); [Vasilinetc _et al._, 2015](https://academic.oup.com/bioinformatics/article/31/20/3262/195494)) are pairs of nodes where there exist multiple parallel edges from one node to another.
+
+Bulges can typically be interpreted the same way as bubbles -- you generally see bulges in "edge-centric" (e.g. de Bruijn) graphs, and bubbles in "node-centric" (e.g. overlap) graphs. So, we label both bubbles and bulges identically.
+
+#### 2. Frayed ropes
+
+**Frayed ropes** ([Miller _et al._, 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2874646/)) follow a converge-diverge pattern; they have the opposite structure as bubbles. They generally indicate interspersed repeats in the middle region.
+
+#### 3. Bipartites
+
+**Bipartites** are regions of the graph that can be partitioned into two layers of nodes (let's call them _Starts_ and _Ends_), such that all of the nodes in _Starts_ have outgoing edges to all of the nodes in _Ends_. Among other things, we require that both _Starts_ and _Ends_ contain at least two nodes each. (Such a pattern is essentially a stricter version of a [complete bipartite graph](https://en.wikipedia.org/wiki/Complete_bipartite_graph).)
+
+Bipartites, like frayed ropes, can indicate the presence of repetitive sequences;
+generally speaking, in frayed ropes the "repeat" is the stuff in the middle region,
+while in bipartites the "repeat" is glued onto the ends of the start nodes and the starts of the end nodes.
+See Figure 5 of [Li _et al._, 2012](https://academic.oup.com/bfg/article/11/1/25/191455) for
+an illustration of this.
+
+#### 4 and 5. Chains and cyclic chains
+
+**Chains** are just non-branching paths of at least two nodes. **Cyclic chains** are chains where the end node has an outgoing edge to the start node.
+Cyclic chains represent a simpler form of what are known in edge-centric graphs as _whirl_ structures ([Pevzner _et al._, 2004](https://pmc.ncbi.nlm.nih.gov/articles/PMC515325/)).
+
+### Boundary node splitting
+
+Sometimes, it is best to consider a node as the child of two patterns.
+A common example of this is a _bubble chain_ ([Dabbaghie  _et al._, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9438957/)), where multiple bubbles occur one after another.
+In a bubble chain, the "end node" of one bubble is also the "start node" of another bubble!
+
+To accommodate these kinds of cases, MetagenomeScope **splits the boundary nodes** of a pattern.
+Splitting a node `A` transforms it into two nodes: `A-L` and `A-R`, which are connected by a single "fake edge" `A-L -> A-R`.
+Because this allows a node to be in two patterns simultaneously, this makes it possible for us to identify a much richer set of patterns and describe the graph structure more accurately.
+
+"Split nodes" and "fake edges" are drawn with distinct visual styles, in order to make them clearer -- split nodes are drawn in a way that looks like the node has been split in half, and fake edges are drawn as thick dashed lines.
+
+<table>
+  <tbody>
+    <tr align="center">
+      <td><b>Split nodes in a node-centric graph</b><br/><a href="https://github.com/mikolmogorov/Flye">metaFlye</a> chicken gut metagenome assembly graph (the "large graph" shown below)</td>
+    </tr>
+    <tr>
+      <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/cg_splitnode.png" alt="Example split nodes in a metaFlye graph." /></td>
+    </tr>
+    <tr align="center">
+      <td><b>Split nodes in an edge-centric graph</b><br/><a href="https://github.com/AntonBankevich/LJA/">jumboDBG</a> de Bruijn graph of human chromosome 15 (available as <tt>chr15_full.gv</tt> in <a href="https://github.com/marbl/MetagenomeScope/tree/main/metagenomescope/tests/input"><tt>metagenome/tests/input/</tt></a>)</td>
+    </tr>
+    <tr>
+      <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/chr15_full_splitnode.png" alt="Example split nodes in a jumboDBG graph." /></td>
+    </tr>
+  </tbody>
+</table>
+
+Note that node splitting is not always necessary -- as the figures above show, sometimes a boundary node of a pattern doesn't need to be the
+boundary node of any other pattern.
+To limit the amount of split nodes we need to show in the visualization,
+we detect and remove unnecessary split nodes after finishing the decomposition procedure.
+
+## How we handle reverse-complementary sequences
+
+### Positive and negative sequences
+
+DNA is double-stranded, so assembly graphs generally include two copies of
+every node and every edge. Often these are given an orientation that is
+"positive" or "negative" (+/-), such that node +X and node -X are
+reverse-complementary.
+
+Consider the following example GFA file:
+
+```gfa
+H	VN:Z:1.0
+S	1	*	LN:i:5
+S	2	*	LN:i:5
+S	3	*	LN:i:5
+L	3	-	1	+	2M
+L	1	+	2	+	2M
+```
+
+In GFA files, the presence of node `X`
+["implies"](https://github.com/bcgsc/abyss/wiki/ABySS-File-Formats#reverse-complement)
+the existence of the reverse complement node `-X`, and the presence of edge
+`X -> Y` "implies" the existence of the reverse complement edge `-Y -> -X`.
+
+We have a choice in how we draw this graph. We could interpret this as a
+graph with **six nodes** (`1`, `-1`, `2`, `-2`, `3`, `-3`) and **four edges**
+(`-3 -> 1`, `-1 -> 3`, `1 -> 2`, `-2 -> -1`), or we could interpret this as a
+graph with **three nodes** (`1`, `2`, `3`) and **two edges** (`3 -- 1`, `1 -- 2`).
+Bandage refers to these choices as
+["double" and "single" modes](https://github.com/rrwick/Bandage/wiki/Single-vs-double-node-style),
+respectively.
+
+<img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/double_v_single.png" alt="Double vs. single representations of this graph." />
+
+MetagenomeScope's pattern detection and layout algorithms rely on the graph
+being an ordinary directed graph (not an undirected graph, and not a bidirected
+graph), so we will be working with the "double" representation of the graph.
+But do we really need to show two copies of everything?
+
+As it turns out, no!
+
+### Only showing nonredundant components
+
+In the double graph example above, there are two "islands" (components) of the
+graph that are perfect mirror images of each other: `-2 -> -1 -> +3` and
+`-3 -> +1 -> +2`. We say that these two components are **redundant**: both of
+them convey the same information, so we don't really need to draw both of them.
+
+By default, MetagenomeScope will identify pairs of redundant components, and
+only show one component from each such pair. This behavior can be controlled
+by the `Just nonredundant components` option in the "Drawing options" dialog.
+
+### Decoupling strand-tangled components
+
+Let's add an extra edge to our example GFA file:
+
+```gfa
+H	VN:Z:1.0
+S	1	*	LN:i:5
+S	2	*	LN:i:5
+S	3	*	LN:i:5
+L	3	-	1	+	2M
+L	1	+	2	+	2M
+L	1	+	2	-	2M
+```
+
+<img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/double_v_single_st.png" alt="Double vs. single representations of this graph. In the double mode, the two redundant components are fused together." />
+
+In the double graph, the two redundant components have now been joined together
+into a single component! We refer to this component as **strand-tangled**
+([Zhang et al., 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13273997/)).
+
+How should we draw this component, then? We could just draw this entire thing,
+but that would be a letdown -- this component still contains a lot of
+"redundant" information (`-3 -> +1 -> +2` and `-2 -> -1 -> +3` are still
+perfect mirrors of each other).
+
+One solution is only drawing half of the nodes in this component. Because we
+don't need to draw both `+1` and `-1` (and so on), and we don't need to draw
+both `-3 -> +1` and `-1 -> +3` (and so on), we could go through and fix an
+orientation for each node, and then draw just these nodes and their edges
+to other drawn nodes:
+
+<img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/double_half.png" alt="Just -3 -> +1 -> +2." />
+
+This is _mostly_ fine, but this approach makes certain edges impossible to
+draw. We can't draw `+1 -> -2` (since we are not drawing `-2`), and we can't
+draw this edge's reverse-complement of `+2 -> -1` (since we are not drawing
+`-1`). We refer to these "impossible" edges as **invalidated edges**.
+
+A fundamental thing about invalidated edges is that they are between a drawn
+node and an undrawn node. Based on this, we can draw an invalidated edge as
+being incident on the reverse-complement of this undrawn node (which is drawn),
+and use a special style to indicate that this edge is incident on this node in
+the opposite way as usual:
+
+<img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/double_decoupled.png" alt="-3 -> +1 -> +2, with +1 -> -2 included." />
+
+By default, this is what MetagenomeScope does: when it identifies a
+strand-tangled component, it will fix node orientations and then draw
+invalidated edges with a special style. We refer to this procedure as
+**decoupling**. This behavior can be controlled by the
+`Decouple strand-tangled components` option in the "Drawing options" dialog.
+
+(See [this GitHub issue](https://github.com/marbl/MetagenomeScope/issues/449)
+for more details on this procedure.)
+
+### "Explicit" vs. "implicit" filetypes
 
 When MetagenomeScope reads in FASTG, DOT, and GML files,
 it assumes that _these files explicitly describe all of the nodes and edges in the graph_.
-So, let's say you give MetagenomeScope the following [LJA](https://github.com/AntonBankevich/LJA)-style DOT file:
+So, let's say you give MetagenomeScope the following
+[LJA](https://github.com/AntonBankevich/LJA)-style DOT file:
 
 ```dot
 digraph g {
@@ -488,10 +584,8 @@ digraph g {
 }
 ```
 
-We will interpret this as a graph with **two nodes** (`1`, `2`) and **one edge**
-(`1 -> 2`).
-
-##### "Implicit" graph filetypes (GFA, LastGraph)
+We will interpret this as a graph with **two nodes** (`1`, `2`) and
+**one edge** (`1 -> 2`).
 
 However, for GFA and LastGraph files, MetagenomeScope cannot make the
 assumption that these files explicitly describe all of the nodes and edges in
@@ -499,48 +593,37 @@ the graph. In these files, each declaration of a node / edge
 (in GFA parlance, "segment" / "link"; in LastGraph parlance, "node"
 / "arc") also declares this node / edge's reverse complement.
 
-So, let's say you give MetagenomeScope the following GFA file (based on
-[this example](https://github.com/sjackman/gfalint/blob/master/examples/sample1.gfa)):
+So, let's say you give MetagenomeScope the following GFA file:
 
 ```gfa
 H	VN:Z:1.0
-S	1	CGATGCAA
-S	2	TGCAAAGTAC
-L	1	+	2	+	5M
+S	1	*	LN:i:5
+S	2	*	LN:i:5
+L	1	+	2	+	2M
 ```
 
 We will interpret this as a graph with **four nodes** (`1`, `-1`, `2`, `-2`)
-and **two edges** (`1 -> 2`, `-2 -> -1`). The presence of node `X`
-["implies"](https://github.com/bcgsc/abyss/wiki/ABySS-File-Formats#reverse-complement)
-the existence of the reverse complement node `-X`, and the presence of edge
-`X -> Y` "implies" the existence of the reverse complement edge `-Y -> -X`.
-Interpreting the graph file in this way is analogous to
-[how "double mode" works in Bandage](https://github.com/rrwick/Bandage/wiki/Single-vs-double-node-style).
+and **two edges** (`1 -> 2`, `-2 -> -1`).
 
-##### Based on the FASTG specification, shouldn't FASTG be an "implicit" instead of an "explicit" filetype?
+## FAQs
 
-It's complicated. The way I interpret the FASTG specification, each declaration
-of an edge sequence implicitly also declares this edge sequence's reverse complement; however,
-this is not the case for "adjacencies" between edge sequences.
+### Reverse-complementary sequences
 
-In any case, the "dialect" of FASTG files produced by SPAdes and MEGAHIT lists edge sequences
-and their reverse complements (as well as adjacencies between edge sequences and their reverse complements)
-separately. Because of this, we consider FASTG to be an "explicit" filetype.
-(See [pyfastg's documentation](https://github.com/fedarko/pyfastg#about-reverse-complements)
-for details on how we handle reverse complements in FASTG files.)
-<hr/>
-</details>
-
+<!-- use of <strong> here was stolen from strainflye's readme, which in turn is
+based on https://codedragontech.com/createwithcodedragon/how-to-style-html-details-and-summary-tags/ -->
 <details>
   <summary><strong>FAQ: Why does my graph have node <code>X</code> and <code>-X</code> in the same component?</strong></summary>
 
 <hr/>
 
-One common reason this happens is the presence of [palindromic](https://en.wikipedia.org/wiki/Palindromic_sequence) sequences:
+One common reason this happens (giving you what are called "strand-tangled
+components" above) is the presence of
+[palindromic](https://en.wikipedia.org/wiki/Palindromic_sequence) sequences:
 these can cause both a sequence and its reverse-complement to be connected to
 each other.
 
-This often occurs with the big ("hairball") component in an assembly graph.
+You often see this occur with the big ("hairball") component in large enough
+assembly graphs.
 <hr/>
 </details>
 
@@ -549,10 +632,8 @@ This often occurs with the big ("hairball") component in an assembly graph.
 
 <hr/>
 
-(This assumes that you have read the FAQ above on "How do you handle reverse-complementary nodes/edges?")
-
-This can happen if an edge exists from `X -> -X` or from `-X -> X` in an
-"implicit" graph file (GFA / LastGraph). Consider
+This can happen if an edge exists from `X -> -X` or from `-X -> X` in a GFA
+or LastGraph file. Consider
 [this GFA file](https://github.com/sjackman/assembly-graph/blob/master/loop.gfa):
 
 ```gfa
