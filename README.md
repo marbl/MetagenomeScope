@@ -53,6 +53,9 @@ The tool is under active development, so please let us know if you have any feed
       <th>Human genome assembly (HG002, <a href="https://github.com/marbl/verkko">Verkko</a>)</th>
       <th>Chicken gut genome assembly (<a href="https://github.com/mikolmogorov/Flye">metaFlye</a>)</th>
     </tr>
+    <!-- for some reason this seems necessary to make the left & right images
+         the same size; see https://stackoverflow.com/q/38787198
+    -->
     <tr width="100%">
       <td width="50%"><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/hg002.png" alt="Entire HG002 (human genome) assembly graph." /></td>
       <td width="50%"><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/cg_all.png" alt="Entire chicken gut assembly graph." /></td>
@@ -316,10 +319,10 @@ Because this allows a node to be in two patterns simultaneously, this makes it p
 <table>
   <tbody>
     <tr align="center">
-      <td><b>Split nodes in a node-centric graph</b><br/><a href="https://github.com/marbl/MetaCarvel/">MetaCarvel</a> stool metagenome scaffold graph (the "large graph" shown below), component #17</td>
+      <td><b>Split nodes in a node-centric graph</b><br/><a href="https://github.com/mikolmogorov/Flye">metaFlye</a> chicken gut metagenome assembly graph (the "large graph" shown below)</td>
     </tr>
     <tr>
-      <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/aug1_splitnode_cc17.png" alt="Example split nodes in a MetaCarvel graph." /></td>
+      <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/cg_splitnode.png" alt="Example split nodes in a metaFlye graph." /></td>
     </tr>
     <tr align="center">
       <td><b>Split nodes in an edge-centric graph</b><br/><a href="https://github.com/AntonBankevich/LJA/">jumboDBG</a> de Bruijn graph of human chromosome 15 (available as <tt>chr15_full.gv</tt> in <a href="https://github.com/marbl/MetagenomeScope/tree/main/metagenomescope/tests/input"><tt>metagenome/tests/input/</tt></a>)</td>
