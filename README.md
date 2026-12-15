@@ -469,7 +469,7 @@ we detect and remove unnecessary split nodes after finishing the decomposition p
 
 DNA is double-stranded, so assembly graphs generally include two copies of
 every node and every edge. Often these are given an orientation that is
-"positive" or "negative" (+/-), such that node +X and node -X are
+"positive" or "negative" (+/-), such that node `+X` and node `-X` are
 reverse-complementary.
 
 Consider the following example GFA file:
