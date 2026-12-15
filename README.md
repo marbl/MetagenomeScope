@@ -36,7 +36,7 @@ The tool is under active development, so please let us know if you have any feed
 <table>
   <tbody>
     <tr align="center">
-      <th>Stool metagenome assembly (<a href="https://github.com/marbl/MetaCarvel">MetaCarvel</a>)</th>
+      <th>Stool metagenome assembly (SRS049959, <a href="https://github.com/marbl/MetaCarvel">MetaCarvel</a>)</th>
     </tr>
     <tr>
       <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/aug1cc2.png" alt="Second-largest component in a metagenome scaffold graph, showing various identified structural patterns." /></td>
@@ -425,7 +425,7 @@ mgsc -g august1.gml -a scaffolds_august1_fixed.agp --verbose
 <table>
   <tbody>
     <tr align="center">
-      <td><b>Entire graph</b><br/>(on my 2018 laptop this takes about 2.5 minutes to lay out and draw; see tip below)</td>
+      <td><b>Entire graph</b><br/>(on a 2024 MacBook Pro this takes about 9 seconds to lay out and draw; see tip below)</td>
     </tr>
     <tr>
       <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/aug1_all.png" alt="Entire stool metagenome scaffold graph." /></td>
