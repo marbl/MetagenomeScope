@@ -575,6 +575,21 @@ invalidated edges with a special style. We refer to this procedure as
 (See [this GitHub issue](https://github.com/marbl/MetagenomeScope/issues/449)
 for more details on this procedure.)
 
+### TLDR: default behavior
+
+For most graphs, MetagenomeScope will default to drawing only nonredundant
+components, and decoupling strand-tangled components. This gives us the best
+of both worlds -- we retain directionality in the graph, without needing to
+draw two copies of everything.
+
+Some notes:
+
+- Decoupling is not done for Flye DOT files. Although edges in these graphs
+  have orientations, nodes do not have orientations.
+
+- In MetaCarvel GML files, there is only one copy of each node and edge, so
+  we don't need to bother with any of this.
+
 ## FAQs
 
 ### Reverse-complementary sequences
@@ -678,6 +693,20 @@ explicitly define all of the nodes and edges in their graph, MetagenomeScope doe
 special for this case for these files. (If your DOT file describes one edge
 from `X -> -X`, then that's fine; if it describes two or more edges from `X -> -X`,
 then that's also fine, and we'll visualize all of them.)
+<hr/>
+</details>
+
+<details>
+  <summary><strong>FAQ: Is pattern detection symmetric?</strong></summary>
+
+<hr/>
+
+It is not currently guaranteed to be symmetric. (However, in my experience it
+ should usually end up being symmetric...)
+
+Actually guaranteeing this is
+[on my list](https://github.com/marbl/MetagenomeScope/issues/268).
+
 <hr/>
 </details>
 
