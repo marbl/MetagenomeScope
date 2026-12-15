@@ -372,7 +372,7 @@ mgsc -g flye_yeast.gv -i flye_yeast_assembly_info.txt
 
 > [!TIP]
 > #### Label styles
-> The "Labels" section of the interface has some settings that help make labels prettier. I produced the screenshot on the right above using the `Offset`, `Outline`, and `Rotate` edge label settings.
+> The "Labels" section of the interface has some settings that help make labels prettier. I produced the bottom screenshot above using the `Offset`, `Outline`, and `Rotate` edge label settings.
 
 > [!NOTE]
 > #### Drawing edge-centric graphs
@@ -392,40 +392,19 @@ mgsc -g E_coli_LastGraph
 <table>
   <tbody>
     <tr align="center">
-      <td><b>Hierarchical layout with <a href="https://graphviz.org/docs/layouts/dot/"><i>dot</i></a></b></td>
+      <td><b>Hierarchical layout with <a href="https://graphviz.org/docs/layouts/dot/"><i>dot</i></a> (default)</b></td>
     </tr>
     <tr>
       <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/ecoli_dot.png" alt="E. coli assembly graph drawn using a hierarchical layout algorithm, dot." /></td>
     </tr>
     <tr align="center">
-      <td><b>Force-directed layout with <a href="https://graphviz.org/docs/layouts/sfdp/"><i>sfdp</i></a></b><br/>(not showing patterns, and using an <a href="https://graphviz.org/docs/attrs/overlap_scaling/">overlap scaling factor</a> of <tt>-15</tt>)</td>
+      <td><b>Force-directed layout with <a href="https://graphviz.org/docs/layouts/sfdp/"><i>sfdp</i></a></b><br/>(not showing patterns, and using an <a href="https://graphviz.org/docs/attrs/overlap_scaling/">overlap scaling factor</a> of <tt>-20</tt>)</td>
     </tr>
     <tr>
-      <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/ecoli_sfdp_osfminus15.png" alt="E. coli assembly graph drawn using a force-directed layout algorithm, sfdp." /></td>
+      <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/ecoli_sfdp_osfminus20.png" alt="E. coli assembly graph drawn using a force-directed layout algorithm, sfdp." /></td>
     </tr>
   </tbody>
 </table>
-
-> [!NOTE]
-> #### Reverse-complementary nodes and edges
-> As discussed in the FAQs below on "Reverse-complementary sequences," we represent pairs of nodes {`X`, `-X`} and pairs of edges {`A -> B`, `-B -> -A`} separately in the graph. This makes it easier to lay out the graph nicely.
->
-> ##### Drawing "nonredundant" parts of the graph
-> In graphs where such pairs of nodes / edges exist, there will be an additional drawing option available (under the "Draw"
-> section of the UI) named **`Entire graph (nonredundant)`**.
->
-> This drawing option will detect "redundant" pairs of connected components that are perfectly
-> reverse-complementary to each other (e.g. one component looks like `A -> -B -> C` and the other looks like
-> `-C -> B -> -A`), and only draw one of these components (we select the component with more forward-orientation nodes or edges).
->
-> This drawing option will also draw components that have no perfect reverse-complement component -- for example, those that are "strand-mixed"
-> and contain both node `X` and `-X` (e.g. component #1 in the above screenshots).
->
-> You can think of this drawing method as kind of a mix of [the "single" and "double" modes](https://github.com/rrwick/Bandage/wiki/Single-vs-double-node-style)
-> in Bandage. For pairs of redundant components, we only need to draw one of them, and for all other components we draw the entire thing.
->
-> ##### Drawing the entire graph, including pairs of redundant components
-> If you want to see _everything_, just select the **`Entire graph (all components)`** drawing option!
 
 ### 3. Large graph: MetaCarvel (GML file; 28,064 nodes; 21,769 edges) -- stool metagenome
 
@@ -452,7 +431,7 @@ mgsc -g august1.gml -a scaffolds_august1_fixed.agp --verbose
       <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/aug1_all.png" alt="Entire stool metagenome scaffold graph." /></td>
     </tr>
     <tr align="center">
-      <td><b>Zoomed in on <tt>scaffold_1486</tt> in component #65</b></td>
+      <td><b>Zoomed in on <tt>scaffold_1195</tt> in component #2</b></td>
     </tr>
     <tr>
       <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/aug1_scaffold.png" alt="Stool metagenome scaffold graph, zoomed in on a scaffold path." /></td>
@@ -467,7 +446,7 @@ mgsc -g august1.gml -a scaffolds_august1_fixed.agp --verbose
 > ##### Understanding component sizes
 > You can get a sense for the sizes of this graph's connected components by clicking the "Graph info" button in the left sidebar, then examining the charts in the "Components" tab.
 >
-> Doing this for this example graph shows that the largest connected component in this graph (#1) contains over six thousand nodes. You can certainly draw this component in MetagenomeScope, but it will take a few seconds to lay out and draw. The resulting interface may also become a bit sluggish due to the amount of nodes and edges being drawn. (You could even draw the entire graph if you wanted to, as shown above! But it will be even more sluggish.)
+> Doing this for this example graph shows that the largest connected component in this graph (#1) contains over six thousand nodes. You can certainly draw this component in MetagenomeScope, but it may take a while (depending on your computer) to lay out and draw. The resulting interface may also become a bit sluggish due to the amount of nodes and edges being drawn. (You could even draw the entire graph if you wanted to, as shown above! But these problems will compound.)
 >
 > ##### Drawing smaller component(s)
 > Looking at the treemap tells us that component #2 has far fewer nodes -- just 156. So, if we would like to draw some part of this graph (but skip the big hairball that is component #1), then it might make sense to start with component #2.
