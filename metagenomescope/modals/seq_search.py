@@ -40,6 +40,11 @@ def get_modal_body(ag, aligner=aln_config.MINIMAP2):
     fspan = html.Span(ag.fasta_basename, className="font-monospace")
     return html.Div(
         [
+            html.Div(
+                "Note that this functionality requires that you have "
+                f"{aligner} installed and available in your PATH!",
+                className="modal-topnote",
+            ),
             html.H5("Input sequence(s)"),
             html.P(
                 [
@@ -50,10 +55,6 @@ def get_modal_body(ag, aligner=aln_config.MINIMAP2):
                 ],
             ),
             html.P("Your input here should be in FASTA format."),
-            html.P(
-                "Note that this functionality requires that you have "
-                f"{aligner} installed and available in your PATH!"
-            ),
             dbc.Textarea(
                 size="md",
                 placeholder="FASTA of sequence(s) to search for in the graph",
@@ -137,6 +138,18 @@ def get_modal_body(ag, aligner=aln_config.MINIMAP2):
                 '"meaningful" alignments! They could indicate relatively short '
                 "matches, for example. The dot plot functionality could be "
                 "helpful for investigating matches of interest."
+            ),
+            html.P(
+                [
+                    "And on the other hand, not seeing an alignment here does not "
+                    "necessarily that a sequence you searched for is missing from "
+                    "the graph; minimap2 does not work well with ",
+                    html.A(
+                        "very short sequences",
+                        href="https://bioinformatics.stackexchange.com/questions/4909/how-to-map-reads-shorter-than-32bp-with-minimap2",
+                    ),
+                    ", for example.",
+                ],
             ),
             html.Div(
                 html.P(
