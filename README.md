@@ -36,7 +36,7 @@ The tool is under active development, so please let us know if you have any feed
 <table>
   <tbody>
     <tr align="center">
-      <td><b>Stool metagenome assembly (<a href="https://github.com/marbl/MetaCarvel">MetaCarvel</a>)</b></td>
+      <th>Stool metagenome assembly (<a href="https://github.com/marbl/MetaCarvel">MetaCarvel</a>)</th>
     </tr>
     <tr>
       <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/aug1cc2.png" alt="Second-largest component in a metagenome scaffold graph, showing various identified structural patterns." /></td>
@@ -48,32 +48,19 @@ The tool is under active development, so please let us know if you have any feed
 </table>
 
 <table>
-  <thead>
-    <tr>
+  <tbody>
+    <tr align="center">
       <th>Human genome assembly (HG002, <a href="https://github.com/marbl/verkko">Verkko</a>)</th>
       <th>Chicken gut genome assembly (<a href="https://github.com/mikolmogorov/Flye">metaFlye</a>)</th>
     </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/hg002.png" alt="Entire HG002 (human genome) assembly graph." /></td>
-      <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/cg_all.png" alt="Entire chicken gut assembly graph." /></td>
+    <tr width="100%">
+      <td width="50%"><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/hg002.png" alt="Entire HG002 (human genome) assembly graph." /></td>
+      <td width="50%"><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/cg_all.png" alt="Entire chicken gut assembly graph." /></td>
     </tr>
     <tr align="center">
-      <td><i>Data source: <a href="https://s3-us-west-2.amazonaws.com/human-pangenomics/index.html?prefix=submissions/6807247E-4F71-45D8-AECE-9E5813BA1D9F--verkko-v2.2.1-release2_asms/HG002/verkko-thic/analysis/">AWS</a> (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10172123/">Liao / Asri / Ebler et al., 2023</a>)</i></td>
-      <td><i>Data source: <a href="https://zenodo.org/records/6330282">Zenodo</a> (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9343089/">Feng et al., 2022</a>)</i></td>
-    </tr>
-  </tbody>
-</table>
-
-<table>
-  <thead>
-    <tr>
       <th>Summarizing graph structure in a <a href="https://en.wikipedia.org/wiki/Treemapping">treemap</a></th>
       <th>Comparing sequence paths using <a href="https://en.wikipedia.org/wiki/Dot_plot_(bioinformatics)">dot plots</a></th>
     </tr>
-  </thead>
-  <tbody>
     <tr>
       <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/hg002_treemap.png" alt="Treemap of node counts per component." /></td>
       <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/cg_dotplot.png" alt="Dot plot comparing two paths through a bubble." /></td>
