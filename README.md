@@ -62,7 +62,7 @@ The tool is under active development, so please let us know if you have any feed
     </tr>
     <tr align="center">
       <th>Summarizing graph structure in a <a href="https://en.wikipedia.org/wiki/Treemapping">treemap</a></th>
-      <th>Comparing sequence paths using <a href="https://en.wikipedia.org/wiki/Dot_plot_(bioinformatics)">dot plots</a></th>
+      <th>Comparing paths of sequences using <a href="https://en.wikipedia.org/wiki/Dot_plot_(bioinformatics)">dot plots</a></th>
     </tr>
     <tr>
       <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/hg002_treemap.png" alt="Treemap of node counts per component." /></td>
