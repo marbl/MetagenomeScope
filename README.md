@@ -513,8 +513,10 @@ graph that are perfect mirror images of each other: `-2 -> -1 -> +3` and
 them convey the same information, so we don't really need to draw both of them.
 
 By default, MetagenomeScope will identify pairs of redundant components, and
-only show one component from each such pair. This behavior can be controlled
-by the `Just nonredundant components` option in the "Drawing options" dialog.
+only show one component from each such pair. (We show the component with more `+`
+nodes, so in the above example we'd only show `-3 -> +1 -> +2`.)
+This behavior can be controlled by the `Just nonredundant components` option in
+the "Drawing options" dialog.
 
 ### Decoupling strand-tangled components
 
