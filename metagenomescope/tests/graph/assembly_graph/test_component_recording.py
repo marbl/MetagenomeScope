@@ -179,3 +179,48 @@ def test_component_recording_metacarvel_gml():
 
     assert cc.pattern_stats == PatternStats(num_bubbles=3)
     assert not cc.decoupling_done
+
+
+def test_component_recording_metacarvel_gml_negative_node_names():
+    ag = AssemblyGraph("metagenomescope/tests/input/negative_node_names.gml")
+    wccs = ag.components
+    assert len(wccs) == 4
+    # "contig-100-3" > "contig-100", so it goes to an earlier component rank
+    cc2name = {
+        1: "contig-100-3",
+        2: "-contig-100-3",
+        3: "contig-100",
+        4: "-contig-100",
+    }
+    cc2orientationlessname = {
+        1: "contig-100-3",
+        2: "contig-100-3",
+        3: "contig-100",
+        4: "contig-100",
+    }
+    for cci, cc in enumerate(wccs, 1):
+        assert cc.cc_num == cci
+        assert cc.node_centric
+        assert cc.length_field == "length"
+        assert cc.total_length == 100
+        assert cc.record_node_names
+        assert cc.min_name_orientationless == cc2orientationlessname[cci]
+        assert cc.min_name == cc2name[cci]
+        assert not cc.count_positive_names
+        # Even though some nodes in this graph have names that start with "-",
+        # we shouldn't be counting positive names for MetaCarvel GML files
+        assert cc.num_positive_names == 0
+
+        assert not hasattr(cc, "seen_basenames")
+
+        assert cc.num_unsplit_nodes == 1
+        assert cc.num_split_nodes == 0
+        assert cc.num_total_nodes == 1
+        assert cc.num_full_nodes == 1
+
+        assert cc.num_real_edges == 0
+        assert cc.num_fake_edges == 0
+        assert cc.num_total_edges == 0
+
+        assert cc.pattern_stats == PatternStats()
+        assert not cc.decoupling_done
