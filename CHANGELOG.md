@@ -184,7 +184,8 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
   ([#378](https://github.com/marbl/MetagenomeScope/issues/378),
   [#418](https://github.com/marbl/MetagenomeScope/issues/418),
   [#451](https://github.com/marbl/MetagenomeScope/issues/451),
-  [#453](https://github.com/marbl/MetagenomeScope/issues/453)).
+  [#453](https://github.com/marbl/MetagenomeScope/issues/453),
+  [#518](https://github.com/marbl/MetagenomeScope/pull/518)).
 
   - Among other things, drawings including many single-node components should
     now be sorted nicely from long to short (similarly to how Bandage does

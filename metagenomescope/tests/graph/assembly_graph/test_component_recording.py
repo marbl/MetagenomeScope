@@ -144,3 +144,38 @@ def test_component_recording_same_positive_name_count_twins():
         assert wccs[i].length_field == "length"
         assert wccs[i].record_node_names
         assert wccs[i].count_positive_names
+
+
+def test_component_recording_metacarvel_gml():
+    ag = AssemblyGraph("metagenomescope/tests/input/marygold_fig2a.gml")
+    wccs = ag.components
+    assert len(wccs) == 1
+    cc = wccs[0]
+
+    assert cc.cc_num == 1
+    assert cc.node_centric
+    assert cc.length_field == "length"
+    assert cc.total_length == 1200
+    assert cc.record_node_names
+    assert cc.min_name_orientationless == "NODE_1"
+    assert cc.min_name == "NODE_1"
+    # https://github.com/marbl/MetagenomeScope/pull/518
+    assert not cc.count_positive_names
+    # should be left at zero for all components, since "positive names" don't
+    # mean anything for MetaCarvel GML files (where all node names shouldn't
+    # have orientations ...)
+    assert cc.num_positive_names == 0
+
+    assert not hasattr(cc, "seen_basenames")
+
+    assert cc.num_unsplit_nodes == 12
+    assert cc.num_split_nodes == 0
+    assert cc.num_total_nodes == 12
+    assert cc.num_full_nodes == 12
+
+    assert cc.num_real_edges == 16
+    assert cc.num_fake_edges == 0
+    assert cc.num_total_edges == 16
+
+    assert cc.pattern_stats == PatternStats(num_bubbles=3)
+    assert not cc.decoupling_done

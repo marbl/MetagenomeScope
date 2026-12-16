@@ -69,6 +69,10 @@ class Component(Subgraph):
             node_centric=node_centric,
             length_field=length_field,
             record_node_names=record_node_names,
+            # make sure to pass this on, to make sure that GML files / etc
+            # don't have unnecessary counting work done:
+            # https://github.com/marbl/MetagenomeScope/pull/518
+            count_positive_names=count_positive_names,
         )
 
     def set_cc_num(self, cc_num):
