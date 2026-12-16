@@ -36,7 +36,7 @@ The tool is under active development, so please let us know if you have any feed
 <table>
   <tbody>
     <tr align="center">
-      <th>Stool metagenome assembly (SRS049959, <a href="https://github.com/marbl/MetaCarvel">MetaCarvel</a>)</th>
+      <th>Second largest component of a stool metagenome assembly (SRS049959, <a href="https://github.com/marbl/MetaCarvel">MetaCarvel</a>)</th>
     </tr>
     <tr>
       <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/aug1cc2.png" alt="Second-largest component in a metagenome scaffold graph, showing various identified structural patterns." /></td>
@@ -342,7 +342,7 @@ mgsc -g E_coli_LastGraph
 This is a scaffold graph created by [MetaCarvel](https://github.com/marbl/MetaCarvel/).
 
 [Here is a Zenodo record for these files](https://zenodo.org/records/18316065);
-they are derived from [`SRS049959`](https://www.ncbi.nlm.nih.gov/bioproject/?term=SRS049959).
+they are derived from [SRS049959](https://www.ncbi.nlm.nih.gov/bioproject/?term=SRS049959).
 Note that this graph is fairly old (it dates back to August 2017!); MetaCarvel has been updated a decent amount since then.
 
 ```bash
