@@ -36,7 +36,7 @@ The tool is under active development, so please let us know if you have any feed
 <table>
   <tbody>
     <tr align="center">
-      <th>Second largest component of a stool metagenome assembly (SRS049959, <a href="https://github.com/marbl/MetaCarvel">MetaCarvel</a>)</th>
+      <td><b>Second largest component of a stool metagenome assembly (SRS049959, <a href="https://github.com/marbl/MetaCarvel">MetaCarvel</a>)</b></td>
     </tr>
     <tr>
       <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/aug1cc2.png" alt="Second-largest component in a metagenome scaffold graph, showing various identified structural patterns." /></td>
@@ -50,8 +50,8 @@ The tool is under active development, so please let us know if you have any feed
 <table>
   <tbody>
     <tr align="center">
-      <th>Human genome assembly (HG002, <a href="https://github.com/marbl/verkko">Verkko</a>)</th>
-      <th>Chicken gut genome assembly (<a href="https://github.com/mikolmogorov/Flye">metaFlye</a>)</th>
+      <td><b>Human genome assembly (HG002, <a href="https://github.com/marbl/verkko">Verkko</a>)</b></td>
+      <td><b>Chicken gut genome assembly (<a href="https://github.com/mikolmogorov/Flye">metaFlye</a>)</b></td>
     </tr>
     <!-- for some reason this seems necessary to make the left & right images
          the same size; see https://stackoverflow.com/q/38787198
@@ -61,8 +61,8 @@ The tool is under active development, so please let us know if you have any feed
       <td width="50%"><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/cg_all.png" alt="Entire chicken gut assembly graph." /></td>
     </tr>
     <tr align="center">
-      <th>Summarizing graph structure in a <a href="https://en.wikipedia.org/wiki/Treemapping">treemap</a></th>
-      <th>Comparing paths of sequences using <a href="https://en.wikipedia.org/wiki/Dot_plot_(bioinformatics)">dot plots</a></th>
+      <td><b>Summarizing graph structure in a <a href="https://en.wikipedia.org/wiki/Treemapping">treemap</a></b></td>
+      <td><b>Comparing paths of sequences using <a href="https://en.wikipedia.org/wiki/Dot_plot_(bioinformatics)">dot plots</a></b></td>
     </tr>
     <tr>
       <td><img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/hg002_treemap.png" alt="Treemap of node counts per component." /></td>
