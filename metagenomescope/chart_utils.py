@@ -645,7 +645,9 @@ def get_covlen_ele_fig(ag, xscale, yscale, nr_type):
 
 def trim_seq_name(n, is_seq=False, cutoff=8):
     add_ellipsis = False
-    if len(n) <= cutoff:
+    # don't add the ellipsis if it wouldn't actually save space (in terms of
+    # number of characters shown)
+    if len(n) <= cutoff + 3:
         t = n
     else:
         # note that names with a leading "-" due to representing negative

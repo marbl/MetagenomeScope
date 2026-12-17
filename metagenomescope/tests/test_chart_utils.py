@@ -137,3 +137,33 @@ def test_symlog_empty_vals():
     with pytest.raises(WeirdError) as ei:
         cu.symlog([])
     assert str(ei.value) == "No data given"
+
+
+def test_trim_seq_name():
+    # when name length is <= cutoff length, then we can easily show full thing
+    assert cu.trim_seq_name("123456", is_seq=False, cutoff=6) == "123456"
+    assert cu.trim_seq_name("123456", is_seq=False, cutoff=7) == "123456"
+    assert cu.trim_seq_name("123456", is_seq=False, cutoff=8) == "123456"
+
+    # assuming all characters take up equal space (they don't unless we're
+    # using a monospace font, but bear with me), then the ellipsis takes up 3
+    # characters -- so even if the cutoff length is 3, then we should still
+    # show the full name for names of length 6 or lower (since otherwise the
+    # ... would be unnecessary)
+    assert cu.trim_seq_name("123456", is_seq=False, cutoff=5) == "123456"
+    assert cu.trim_seq_name("123456", is_seq=False, cutoff=4) == "123456"
+    assert cu.trim_seq_name("123456", is_seq=False, cutoff=3) == "123456"
+
+    # but when the cutoff length is low enough that the ... would SAVE space,
+    # then we should start using it
+    assert cu.trim_seq_name("123456", is_seq=False, cutoff=2) == "12..."
+    assert cu.trim_seq_name("123456", is_seq=False, cutoff=1) == "1..."
+
+    # ok this should never happen but whatever it's a base case
+    assert cu.trim_seq_name("123456", is_seq=False, cutoff=0) == "..."
+
+
+def test_trim_seq_name_seq():
+    assert cu.trim_seq_name("ATCGAA", is_seq=True, cutoff=6) == "$ATCGAA$"
+    assert cu.trim_seq_name("ATCGAA", is_seq=True, cutoff=2) == "$AT$..."
+    assert cu.trim_seq_name("ATCGAA", is_seq=True, cutoff=1) == "$A$..."

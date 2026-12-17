@@ -8,6 +8,13 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
 ## [Unreleased]
 [Unreleased]: https://github.com/marbl/MetagenomeScope/compare/v1.4.0...HEAD
 
+### Changed
+
+- Clearer abbreviations of sequence names in dot plot labels
+  ([#511](https://github.com/marbl/MetagenomeScope/issues/511)).
+
+- Various improvements to the documentation.
+
 
 ## [v1.4.0] - 2026-12-16 - Sequences, decoupling, styles, speed
 [v1.4.0]: https://github.com/marbl/MetagenomeScope/releases/tag/v1.4.0
