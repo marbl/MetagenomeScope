@@ -573,7 +573,7 @@ reverse-complement `+1 -> -2` is drawn is arbitrary.)
 By default, this is what MetagenomeScope does: when it identifies a
 strand-tangled component, it will fix node orientations and then draw
 invalidated edges with this special direction and with a special style
-(currently, this is represented by the edges being slightly dashed).
+(currently, this is represented by the edges being slightly dashed, as shown above).
 We refer to this procedure as **decoupling**. This behavior can be controlled
 by the `Decouple strand-tangled components` option in the "Drawing options" dialog.
 
