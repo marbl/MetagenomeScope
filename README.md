@@ -561,19 +561,20 @@ orientation as **invalidated edges**.
 A fundamental thing about invalidated edges is that they are between a drawn
 node and an undrawn node. Based on this, we can draw an invalidated edge as
 being incident on the reverse-complement of this undrawn node (which is drawn),
-and use a special style to indicate that this edge is incident on this node in
-the opposite way as usual:
+and give this edge a special "direction" to indicate that it is really incident
+on this node in the opposite way as usual:
 
-<img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/double_decoupled.png" alt="-3 -> +1 -> +2, with +1 -> -2 included." />
+<img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/double_decoupled.png" alt="-3 -> +1 -> +2, with +2 -> -1 included." />
 
-(Notice how the `+1 -> -2` edge is represented here as entering the "opposite"
-side of `+2`.)
+(Notice how the `+2 -> -1` edge is represented here as entering the "opposite"
+side of `+1`.)
 
 By default, this is what MetagenomeScope does: when it identifies a
 strand-tangled component, it will fix node orientations and then draw
-invalidated edges with a special style. We refer to this procedure as
-**decoupling**. This behavior can be controlled by the
-`Decouple strand-tangled components` option in the "Drawing options" dialog.
+invalidated edges with this special direction and with a special style
+(currently, this is represented by the edges being slightly dashed).
+We refer to this procedure as **decoupling**. This behavior can be controlled
+by the `Decouple strand-tangled components` option in the "Drawing options" dialog.
 
 (See [this GitHub issue](https://github.com/marbl/MetagenomeScope/issues/449)
 for more details on this procedure.)
