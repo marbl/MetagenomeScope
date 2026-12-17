@@ -3,6 +3,7 @@
 <div align="center">
 <a href="https://github.com/marbl/MetagenomeScope/actions/workflows/main.yml"><img src="https://github.com/marbl/Metagenomescope/actions/workflows/main.yml/badge.svg" alt="CI" /></a>
 <a href="https://codecov.io/gh/marbl/MetagenomeScope"><img src="https://codecov.io/gh/marbl/MetagenomeScope/branch/main/graph/badge.svg" alt="Code Coverage" /></a>
+<a href="https://doi.org/10.5281/zenodo.25311368"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25311369.svg" alt="Zenodo DOI" /></a>
 <a href="https://pypi.org/project/metagenomescope"><img src="https://img.shields.io/pypi/v/metagenomescope?color=0073b7&labelColor=003d63" alt="PyPI" /></a>
 <a href="https://anaconda.org/bioconda/metagenomescope"><img src="https://img.shields.io/conda/vn/bioconda/metagenomescope.svg?color=3eb049&labelColor=005500" alt="bioconda" /></a>
 </div>
