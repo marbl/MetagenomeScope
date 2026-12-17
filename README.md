@@ -567,7 +567,8 @@ on this node in the opposite way as usual:
 <img src="https://raw.githubusercontent.com/marbl/MetagenomeScope/refs/heads/main/docs/res/screenshots/double_decoupled.png" alt="-3 -> +1 -> +2, with +2 -> -1 included." />
 
 (Notice how the `+2 -> -1` edge is represented here as entering the "opposite"
-side of `+1`.)
+side of `+1`. Note also that the choice of whether `+2 -> -1` or its
+reverse-complement `+1 -> -2` is drawn is arbitrary.)
 
 By default, this is what MetagenomeScope does: when it identifies a
 strand-tangled component, it will fix node orientations and then draw
