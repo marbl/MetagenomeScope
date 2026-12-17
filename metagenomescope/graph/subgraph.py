@@ -483,7 +483,6 @@ class Subgraph(object):
                 # is checked by that warning above).
 
             if inval_type is not None:
-                print("inval", e, graph_utils.edge2tuple(e, self.nodeid2obj))
                 # Exactly one of {src, tgt} is shown. This edge is invalidated.
 
                 # Invalidated edges should always be real, since the decision
