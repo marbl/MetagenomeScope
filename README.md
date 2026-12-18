@@ -104,7 +104,7 @@ find Graphviz.
 
 MetagenomeScope's "Search by sequence" functionality requires minimap2, so you
 will need to [install minimap2](https://github.com/lh3/minimap2) if you want to
-use this functionality.
+use that functionality.
 The main requirement is that `minimap2` is available in your `PATH`.
 
 Once at least Graphviz and PyGraphviz are installed, you should be able to run:
