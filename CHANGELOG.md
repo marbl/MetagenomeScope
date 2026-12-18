@@ -10,7 +10,7 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
 
 ### Changed
 
-- Clearer abbreviations of sequence names in dot plot labels
+- Better abbreviations of sequence names in dot plot labels
   ([#511](https://github.com/marbl/MetagenomeScope/issues/511)).
 
 - Use clearer default filenames when using the `Download plot` buttons for the
