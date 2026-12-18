@@ -134,6 +134,11 @@ def get_cc_covlen_tab(ag):
                         "height": "0",
                         "visibility": "hidden",
                     },
+                    config={
+                        "toImageButtonOptions": {
+                            "filename": "covlen_cc_scatter"
+                        }
+                    },
                 ),
                 id="covlenCCScatterContainer",
             ),

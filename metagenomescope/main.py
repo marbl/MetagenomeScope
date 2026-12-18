@@ -1405,7 +1405,12 @@ def run(
                 yaxis_type=yscale,
             )
             chart_utils.prettify_go_fig(fig)
-            return no_update, dcc.Graph(figure=fig)
+            return no_update, dcc.Graph(
+                figure=fig,
+                config={
+                    "toImageButtonOptions": {"filename": f"cc_hist_{ele_type}"}
+                },
+            )
 
         @callback(
             Output("ccTreemapContainer", "children"),
@@ -1462,7 +1467,12 @@ def run(
                 # plot don't get chopped off by the figure border
                 margin=dict(l=0, r=0, b=30, t=75),
             )
-            return dcc.Graph(figure=fig)
+            return dcc.Graph(
+                figure=fig,
+                config={
+                    "toImageButtonOptions": {"filename": "cc_treemap_nodes"}
+                },
+            )
 
     @callback(
         Output("toastHolder", "children", allow_duplicate=True),
@@ -1524,7 +1534,10 @@ def run(
             yaxis_type=yscale,
         )
         chart_utils.prettify_go_fig(fig)
-        return no_update, dcc.Graph(figure=fig)
+        return no_update, dcc.Graph(
+            figure=fig,
+            config={"toImageButtonOptions": {"filename": "len_hist"}},
+        )
 
     if ag.has_covs:
 
@@ -1597,7 +1610,14 @@ def run(
                 ag.cov_source,
                 "not having coverage data",
             )
-            return no_update, dcc.Graph(figure=fig), missing_info
+            return (
+                no_update,
+                dcc.Graph(
+                    figure=fig,
+                    config={"toImageButtonOptions": {"filename": "cov_hist"}},
+                ),
+                missing_info,
+            )
 
     if ag.has_covs and ag.multiple_ccs:
 
@@ -1669,7 +1689,17 @@ def run(
             fig, missing_info = chart_utils.get_covlen_ele_fig(
                 ag, xscale, yscale, nr_type
             )
-            return dcc.Graph(figure=fig), missing_info
+            return (
+                dcc.Graph(
+                    figure=fig,
+                    config={
+                        "toImageButtonOptions": {
+                            "filename": "covlen_ele_scatter"
+                        }
+                    },
+                ),
+                missing_info,
+            )
 
     @callback(
         Output("controls", "className"),
