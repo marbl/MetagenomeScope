@@ -78,7 +78,7 @@ The tool is under active development, so please let us know if you have any feed
 
 ## Installation
 
-### Using [conda](https://conda.io/) or [mamba](https://mamba.readthedocs.io/)
+### Option 1: Using [conda](https://conda.io/) or [mamba](https://mamba.readthedocs.io/)
 
 <!-- yeah yeah yeah in theory you shouldn't need to say "-c conda-forge" but i
 can't get this to work on my system without using that so i assume there is
@@ -88,15 +88,12 @@ some inherent jank that makes this occasionally required -->
 mamba install -c bioconda -c conda-forge metagenomescope
 ```
 
-### Using [pip](https://pip.pypa.io/)
+### Option 2: Using [pip](https://pip.pypa.io/)
 
 This requires a bit of extra work, since there are some dependencies that need
-to be installed first:
-
-- [Graphviz](https://graphviz.org/) and [PyGraphviz](https://github.com/pygraphviz/pygraphviz)
-- [minimap2](https://github.com/lh3/minimap2) (optional)
-
-#### Step 1: Dependencies
+to be installed first [Graphviz](https://graphviz.org/),
+[PyGraphviz](https://github.com/pygraphviz/pygraphviz),
+and (optionally) [minimap2](https://github.com/lh3/minimap2).
 
 First, install Graphviz and PyGraphviz.
 See PyGraphviz'
@@ -107,8 +104,6 @@ find Graphviz.
 You may also want to install [minimap2](https://github.com/lh3/minimap2), which
 MetagenomeScope uses for its "Search by sequence" functionality. The main
 requirement is that `minimap2` is available in your `PATH`.
-
-#### Step 2: MetagenomeScope
 
 Once at least Graphviz and PyGraphviz are installed, you should be able to run:
 
