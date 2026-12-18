@@ -102,9 +102,10 @@ See PyGraphviz'
 for details -- the main thing is making sure that PyGraphviz knows where to
 find Graphviz.
 
-You may also want to install [minimap2](https://github.com/lh3/minimap2), which
-MetagenomeScope uses for its "Search by sequence" functionality. The main
-requirement is that `minimap2` is available in your `PATH`.
+MetagenomeScope's "Search by sequence" functionality requires minimap2, so you
+will need to [install minimap2](https://github.com/lh3/minimap2) if you want to
+use this functionality.
+The main requirement is that `minimap2` is available in your `PATH`.
 
 Once at least Graphviz and PyGraphviz are installed, you should be able to run:
 
