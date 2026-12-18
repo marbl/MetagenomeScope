@@ -91,7 +91,8 @@ mamba install -c bioconda -c conda-forge metagenomescope
 ### Option 2: Using [pip](https://pip.pypa.io/)
 
 This requires a bit of extra work, since there are some dependencies that need
-to be installed first [Graphviz](https://graphviz.org/),
+to be installed first:
+[Graphviz](https://graphviz.org/),
 [PyGraphviz](https://github.com/pygraphviz/pygraphviz),
 and (optionally) [minimap2](https://github.com/lh3/minimap2).
 
