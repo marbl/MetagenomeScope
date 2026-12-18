@@ -17,7 +17,7 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
   plots in the `Graph info` dialog
   ([#377](https://github.com/marbl/MetagenomeScope/issues/377)).
 
-- Various improvements to the documentation.
+- Various improvements to the documentation and code.
 
 
 ## [v1.4.0] - 2026-12-16 - Sequences, decoupling, styles, speed

@@ -147,6 +147,7 @@ def get_modal_body(ag, aligner=aln_config.MINIMAP2):
                     html.A(
                         "very short sequences",
                         href="https://bioinformatics.stackexchange.com/questions/4909/how-to-map-reads-shorter-than-32bp-with-minimap2",
+                        target="_blank",
                     ),
                     ", for example.",
                 ],
