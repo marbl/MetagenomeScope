@@ -586,8 +586,14 @@ draw two copies of everything.
 
 Some notes:
 
-- Decoupling is not done for Flye DOT files. Although edges in these graphs
-  have orientations, nodes do not have orientations.
+- Decoupling is not currently done when the "Around certain nodes" drawing
+  option is selected ([#459](https://github.com/marbl/MetagenomeScope/issues/459)).
+
+- Decoupling is currently incompatible with recursive layout
+  ([#460](https://github.com/marbl/MetagenomeScope/issues/460)).
+
+- Decoupling is not done for Flye DOT files. (Although edges in these graphs
+  have orientations, nodes do not have orientations.)
 
 - In MetaCarvel GML files, there is only one copy of each node and edge, so
   we don't need to bother with any of this.
