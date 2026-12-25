@@ -1,5 +1,9 @@
 LB = "\n\n"
 
+###############################################################################
+# Control panel
+###############################################################################
+
 DRAW = (
     f"Tools for drawing the graph, or parts of it."
     f"{LB}"
@@ -72,4 +76,74 @@ SCREENSHOTS = (
     '"Scaling factor": scales up the screenshot by this much. If you want a '
     "really high quality screenshot, this can be useful (but making it too "
     "big can result in super large output image files, so be careful...)"
+)
+
+###############################################################################
+# Drawing options modal
+###############################################################################
+
+# scope settings
+
+NR = (
+    "If checked: when drawing multiple components at once, don't show "
+    '"redundant" components. That is, if two components are perfect mirror '
+    'images of each other (e.g. "-2 \u2192 -1 \u2192 3" and '
+    '"-3 \u2192 1 \u2192 2"), then '
+    "only draw one of them. (We draw the component with more + nodes.)"
+)
+
+DC = (
+    'If checked: when drawing "strand-tangled" components, i.e. components '
+    "that contain both a node X and its reverse-complementary node -X, "
+    "filter these components to only show one copy (+ or \u2212) of each node "
+    "and edge."
+    f"{LB}"
+    "This will make some edges (those that connect a shown and unshown node) "
+    'impossible to draw in either orientation: these "invalidated" edges '
+    "will be drawn as being incident on the reverse-complement of this "
+    'undrawn node (which is drawn), with a special "direction" and '
+    "slightly-dashed style."
+)
+
+PATTS = (
+    "If checked: show patterns. If unchecked: don't show patterns. Note that, "
+    "for now, we still show split nodes and fake edges even if we "
+    "are not showing patterns."
+)
+
+# modifier settings
+
+RECURSIVE = (
+    "If checked: lay out descendant patterns first, then use their layouts' "
+    "boundaries to fill in the layout of their ancestor patterns. This "
+    "prevents edges from being routed through the boundaries of unrelated "
+    "patterns, and can make the layout look more linear. This is at the cost "
+    "of making the layout generally take longer."
+)
+
+PORTS = (
+    "If checked: tell dot (the layout engine) to make edges enter nodes on "
+    "the left side, and exit nodes from the right side."
+)
+
+QUAD_BEZIER = (
+    "If checked: try to reduce cubic Bézier curves (defining the path taken "
+    "by edges) to quadratic Bézier curves. This should make the "
+    "visualization look a bit nicer, since dot produces edges that are "
+    "series of cubic Béziers but Cytoscape.js expects edges to be "
+    "series of quadratic Béziers."
+    f"{LB}"
+    "Note that we currently do this reduction in a lazy way (just averaging "
+    "the middle two points of each cubic Bézier). It seems to work "
+    "fine, though."
+)
+
+HCENTER = (
+    "If checked: when laying out multiple components at once, "
+    "horizontally center each row."
+)
+
+ANIMATE = (
+    "If checked: when using these client-side layout algorithms, "
+    "animate the layout / drawing process."
 )
