@@ -213,7 +213,9 @@ def run(
     if seqs_given:
         seq_html = [
             ctrl_sep,
-            html.H4("Sequences"),
+            html.H4(
+                [ui_config.get_tooltip(tt.SEQUENCES, mr=True), "Sequences"]
+            ),
             html.Button(
                 [
                     html.I(className="bi bi-filter-left"),
@@ -498,7 +500,12 @@ def run(
                             ],
                         ),
                         ctrl_sep,
-                        html.H4([ui_config.get_tooltip(tt.DRAW), "Draw"]),
+                        html.H4(
+                            [
+                                ui_config.get_tooltip(tt.DRAW, mr=True),
+                                "Draw",
+                            ]
+                        ),
                         # https://getbootstrap.com/docs/5.3/components/dropdowns/#single-button
                         html.Div(
                             [
@@ -722,7 +729,12 @@ def run(
                             style={"margin-top": "0.2em"},
                         ),
                         ctrl_sep,
-                        html.H4("Search"),
+                        html.H4(
+                            [
+                                ui_config.get_tooltip(tt.SEARCH, mr=True),
+                                "Search",
+                            ]
+                        ),
                         dbc.InputGroup(
                             [
                                 dbc.Input(
@@ -737,7 +749,12 @@ def run(
                             ]
                         ),
                         ctrl_sep,
-                        html.H4("Selected"),
+                        html.H4(
+                            [
+                                ui_config.get_tooltip(tt.SELECTED, mr=True),
+                                "Selected",
+                            ]
+                        ),
                         html.Div(
                             ui_utils.get_selected_node_html(
                                 ag.extra_node_attrs,
@@ -773,7 +790,10 @@ def run(
                         *path_html,
                         ctrl_sep,
                         html.H4(
-                            "Colors",
+                            [
+                                ui_config.get_tooltip(tt.COLORS, mr=True),
+                                "Colors",
+                            ],
                         ),
                         ctrl_sep_invis,
                         html.H5(
@@ -826,7 +846,10 @@ def run(
                         ),
                         ctrl_sep,
                         html.H4(
-                            "Labels",
+                            [
+                                ui_config.get_tooltip(tt.LABELS, mr=True),
+                                "Labels",
+                            ]
                         ),
                         html.Div(
                             [
@@ -988,7 +1011,14 @@ def run(
                         html.Div(
                             [
                                 ctrl_sep_invis,
-                                html.H5("Options"),
+                                html.H5(
+                                    [
+                                        ui_config.get_tooltip(
+                                            tt.LABEL_OPTIONS, mr=True
+                                        ),
+                                        "Options",
+                                    ]
+                                ),
                                 dbc.InputGroup(
                                     [
                                         dbc.InputGroupText(
@@ -1038,7 +1068,12 @@ def run(
                             ),
                         ),
                         ctrl_sep,
-                        html.H4("Screenshots"),
+                        html.H4(
+                            [
+                                ui_config.get_tooltip(tt.SCREENSHOTS, mr=True),
+                                "Screenshots",
+                            ]
+                        ),
                         html.Div(
                             [
                                 html.Div(

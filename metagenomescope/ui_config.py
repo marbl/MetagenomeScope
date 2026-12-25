@@ -213,14 +213,26 @@ BIGGER_SEP = html.Div(style={"margin-top": "1em"})
 ###############################################################################
 
 
-def get_tooltip(text):
+def get_tooltip(text, mr=False):
+    attrs = {
+        "data-bs-toggle": "tooltip",
+        "data-bs-title": text,
+    }
+    # Basically, if the tooltip text is super long, allow the tooltip to get
+    # wider than usual. But if the tooltip text is not that long then keep it
+    # as the default. This is obviously just a silly heuristic
+    if len(text) > 500:
+        attrs["data-bs-custom-class"] = "big-tooltip"
+    elif len(text) > 200:
+        attrs["data-bs-custom-class"] = "medium-tooltip"
+    if mr:
+        margin_right = "0.5em"
+    else:
+        margin_right = "0"
     return html.Span(
         className="bi bi-question-circle-fill",
-        style={"padding": "0", "margin-right": "0.5em"},
-        **{
-            "data-bs-toggle": "tooltip",
-            "data-bs-title": text,
-        },
+        style={"padding": "0", "margin-right": margin_right},
+        **attrs,
     )
 
 
