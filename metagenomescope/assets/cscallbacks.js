@@ -161,6 +161,17 @@ function logRenderTime() {
     }
 }
 
+function initTooltips() {
+    // Initialize all tooltips: from
+    // https://getbootstrap.com/docs/5.3/components/tooltips/#enable-tooltips
+    const tooltipTriggerList = document.querySelectorAll(
+        '[data-bs-toggle="tooltip"]'
+    );
+    const tooltipList = [...tooltipTriggerList].map(
+        tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl)
+    );
+}
+
 const WIPE_DONE_FLAG = "_mgscWipeDone";
 const FIT_PADDING_PX = 20;
 
@@ -279,6 +290,10 @@ window.dash_clientside = Object.assign({}, window.dash_clientside, {
             // Prep some things to make timing drawing easier
             document.getElementById("drawButton").addEventListener("click", logDrawTime);
             cy.on("render", logRenderTime);
+            // Not really Cytoscape.js related, but initialize the Bootstrap
+            // tooltips used throughout the application. We do this here, in a
+            // callback, so that this is done after the UI has been created
+            initTooltips();
         },
         changeEles: function (eles, layoutSettings) {
             let cy = getCy();

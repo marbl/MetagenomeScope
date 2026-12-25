@@ -127,7 +127,8 @@ def test_incr_size_rank_only1():
 def test_get_size_ranks_empty():
     exp_msg = (
         "No component size rank(s) specified. Each entry must be either a "
-        'single number (e.g. "1"), a range of numbers (e.g. "2 - 5"), or a '
+        'number (e.g. "1"), a list of numbers (e.g. "1, 2"), a range '
+        'of numbers (e.g. "2 - 5"), or a '
         'half-open range of numbers (e.g. "2 -").'
     )
     with pytest.raises(UIError) as ei:
@@ -299,8 +300,9 @@ def test_get_size_ranks_gibberish():
         uu.get_size_ranks("asodfiasodfijasdoifj adfpqow", 3)
     assert str(ei.value) == (
         'Invalid component size rank "asodfiasodfijasdoifj adfpqow" '
-        'specified. Must be either a single number (e.g. "1"), a range of '
-        'numbers (e.g. "2 - 3"), or a half-open range of numbers (e.g. "2 -").'
+        'specified. Must be either a number (e.g. "1"), a list of numbers '
+        '(e.g. "1, 2"), a range of numbers (e.g. "2 - 3"), or a half-open '
+        'range of numbers (e.g. "2 -").'
     )
 
 
@@ -318,17 +320,18 @@ def test_get_size_ranks_gibberish_uppercc_varieswithnumccs():
         uu.get_size_ranks("asodfiasodfijasdoifj adfpqow", 2)
     assert str(ei.value) == (
         'Invalid component size rank "asodfiasodfijasdoifj adfpqow" '
-        'specified. Must be either a single number (e.g. "1"), a range of '
-        'numbers (e.g. "1 - 2"), or a half-open range of numbers (e.g. "1 -").'
+        'specified. Must be either a number (e.g. "1"), a list of numbers '
+        '(e.g. "1, 2"), a range of numbers (e.g. "1 - 2"), or a half-open '
+        'range of numbers (e.g. "1 -").'
     )
 
     with pytest.raises(UIError) as ei:
         uu.get_size_ranks("asodfiasodfijasdoifj adfpqow", 20)
     assert str(ei.value) == (
         'Invalid component size rank "asodfiasodfijasdoifj adfpqow" '
-        'specified. Must be either a single number (e.g. "1"), a range of '
-        'numbers (e.g. "2 - 20"), or a half-open range of numbers '
-        '(e.g. "2 -").'
+        'specified. Must be either a number (e.g. "1"), a list of numbers '
+        '(e.g. "1, 2"), a range of numbers (e.g. "2 - 20"), or a half-open '
+        'range of numbers (e.g. "2 -").'
     )
 
 
@@ -436,8 +439,9 @@ def test_get_size_ranks_just_empty_entries_fails():
         uu.get_size_ranks(",,,,,, ,,,    ,,,, ", 11)
     assert str(ei.value) == (
         "No component size rank(s) specified. Each entry must be either a "
-        'single number (e.g. "1"), a range of numbers (e.g. "2 - 11"), or a '
-        'half-open range of numbers (e.g. "2 -").'
+        'number (e.g. "1"), a list of numbers (e.g. "1, 2"), a range of '
+        'numbers (e.g. "2 - 11"), or a half-open range of numbers '
+        '(e.g. "2 -").'
     )
 
 

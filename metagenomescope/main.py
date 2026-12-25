@@ -30,6 +30,7 @@ from . import (
     color_utils,
     path_utils,
     modals,
+    tooltips as tt,
 )
 from .graph import AssemblyGraph, graph_utils
 from .errors import UIError, WeirdError
@@ -497,7 +498,7 @@ def run(
                             ],
                         ),
                         ctrl_sep,
-                        html.H4("Draw"),
+                        html.H4([ui_config.get_tooltip(tt.DRAW), "Draw"]),
                         # https://getbootstrap.com/docs/5.3/components/dropdowns/#single-button
                         html.Div(
                             [

@@ -209,6 +209,22 @@ MEDIUM_SEP = html.Div(style={"margin-top": "0.7em"})
 BIGGER_SEP = html.Div(style={"margin-top": "1em"})
 
 ###############################################################################
+# Tooltips
+###############################################################################
+
+
+def get_tooltip(text):
+    return html.Span(
+        className="bi bi-question-circle-fill",
+        style={"padding": "0", "margin-right": "0.5em"},
+        **{
+            "data-bs-toggle": "tooltip",
+            "data-bs-title": text,
+        },
+    )
+
+
+###############################################################################
 # Charts in the info dialog
 ###############################################################################
 
