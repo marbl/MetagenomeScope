@@ -149,3 +149,16 @@ ANIMATE = (
     "If checked: when using these client-side layout algorithms, "
     "animate the layout / drawing process."
 )
+
+# layout parameters
+
+RANKSEP = (
+    'Distance between "ranks" of nodes. Higher values stretch the graph out '
+    "to the right."
+)
+
+K = "Spring constant. Higher values should increase edge length."
+
+OVERLAP_SCALING = (
+    "Scale layout by this much. Bigger magnitudes should increase scaling."
+)

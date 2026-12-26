@@ -2,7 +2,7 @@ import copy
 import dash_bootstrap_components as dbc
 from dash import html, dcc
 from . import modal_utils
-from .. import ui_utils, misc_utils, ui_config, css_config
+from .. import ui_utils, misc_utils, ui_config, css_config, tooltips as tt
 
 
 def get_layout_tab(ag, default_dot_alg_desc):
@@ -269,6 +269,9 @@ def get_layout_tab(ag, default_dot_alg_desc):
                             dbc.InputGroupText(
                                 html.Span(
                                     [
+                                        ui_config.get_tooltip(
+                                            tt.RANKSEP, mr=True
+                                        ),
                                         html.A(
                                             "Rank separation",
                                             href="https://graphviz.org/docs/attrs/ranksep/",
@@ -297,6 +300,7 @@ def get_layout_tab(ag, default_dot_alg_desc):
                             dbc.InputGroupText(
                                 html.Span(
                                     [
+                                        ui_config.get_tooltip(tt.K, mr=True),
                                         html.Span(
                                             "K",
                                             style={"font-style": "italic"},
@@ -326,6 +330,9 @@ def get_layout_tab(ag, default_dot_alg_desc):
                             dbc.InputGroupText(
                                 html.Span(
                                     [
+                                        ui_config.get_tooltip(
+                                            tt.OVERLAP_SCALING, mr=True
+                                        ),
                                         html.A(
                                             "Overlap scaling factor",
                                             href="https://graphviz.org/docs/attrs/overlap_scaling/",
