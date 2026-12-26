@@ -10,8 +10,8 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
 
 ### Added
 
-- Show tooltips throughout the application -- the little icons that look
-  like (?) -- that explain various parts of the interface
+- Show tooltips -- the little icons that look like (?) -- throughout the
+  application, in order to explain various parts of the interface
   ([#29](https://github.com/marbl/MetagenomeScope/issues/29)).
 
 ### Changed
