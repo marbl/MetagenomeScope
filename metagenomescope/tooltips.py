@@ -271,5 +271,27 @@ NR_CC = (
     '"Yes": Represents each pair of reverse-complementary nodes / edges / '
     "components once, instead of twice."
     f"{LB}"
-    '"No": Represents the full graph, including two copies of everything.'
+    '"No": Represents the full graph, even including reverse-complementary '
+    "copies of things."
+)
+
+NODES_OR_EDGES = "Controls whether the plot shows node counts or edge counts."
+
+MAX_BINS = (
+    "Number of bins to use in the histogram. Note that this is not guaranteed "
+    "to be followed perfectly; Plotly may choose a different number of bins."
+)
+
+MAX_X = "Truncate the x-axis of the histogram to be \u2264 this value."
+
+SCALE = "Controls whether this axis' scale is linear or logarithmic."
+
+SCALE_SYMLOG = (
+    f"{SCALE}{LB}The logarithmic scale used here is symmetric, so it "
+    "supports zero and negative values."
+)
+
+FANCY = (
+    "Controls whether or not the plot uses fancy LaTeX equations in the axis "
+    "labels."
 )
