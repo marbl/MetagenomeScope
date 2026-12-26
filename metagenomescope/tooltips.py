@@ -262,3 +262,14 @@ SPACE = (
     "This should be a value from 0 - 1, representing a fraction of the "
     "average plot width / height."
 )
+
+###############################################################################
+# Graph info modal
+###############################################################################
+
+NR_CC = (
+    '"Yes": Represents each pair of reverse-complementary nodes / edges / '
+    "components once, instead of twice."
+    f"{LB}"
+    '"No": Represents the full graph, including two copies of everything.'
+)

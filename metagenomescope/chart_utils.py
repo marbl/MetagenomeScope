@@ -7,7 +7,7 @@ from io import BytesIO
 from statistics import mean
 from dash import html
 from matplotlib import pyplot
-from . import ui_config, seq_utils
+from . import ui_config, seq_utils, tooltips as tt
 from .errors import WeirdError, UIError
 
 # turn off matplotlib warning: https://stackoverflow.com/a/74471578
@@ -165,7 +165,14 @@ def get_nr_cc_option(ag, html_obj_id):
     return dbc.InputGroup(
         [
             dbc.InputGroupText(
-                "Show only nonredundant components, and decouple strand-tangled components?",
+                [
+                    ui_config.get_tooltip(
+                        tt.NR_CC,
+                        mr=True,
+                    ),
+                    "Show only nonredundant components, and decouple "
+                    "strand-tangled components?",
+                ],
                 className="input-group-text-next-to-radio-button-group",
             ),
             html.Div(
