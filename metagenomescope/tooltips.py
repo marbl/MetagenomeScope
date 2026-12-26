@@ -120,7 +120,7 @@ RECURSIVE = (
     "patterns, and can make the layout look more linear. This is at the cost "
     "of making the layout generally take longer."
     f"{LB}"
-    "Note that this option is currently disabled if decoupling is checked."
+    "Note that, for now, this option is disabled if decoupling is checked."
 )
 
 PORTS = (
