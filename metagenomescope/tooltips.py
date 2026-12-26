@@ -214,6 +214,28 @@ ALN_RESULTS = (
 
 MM2_PRESET = (
     'Set a bunch of alignment parameters at once. The default, "sr", is '
-    "designed for aligning short input sequences. See minimap2's "
-    "documentation for a list of available presets."
+    "intended for aligning short input sequences. See minimap2's "
+    "documentation for info about the various available presets."
+)
+
+###############################################################################
+# Dot plot modal
+###############################################################################
+
+AUTOFILL_1_2 = (
+    'If 1 node is selected: show a "self dot plot" comparing this node\'s '
+    "sequence with itself."
+    f"{LB}"
+    "If 2 nodes are selected: show a dot plot comparing their sequences. By "
+    "default, the longer sequence goes on the x-axis."
+)
+
+AUTOFILL_BUBBLE = (
+    "If a bubble is selected: show a dot plot comparing the two longest paths "
+    "through this bubble. By default, the longest path goes on the x-axis, "
+    "and the second longest path goes on the y-axis."
+)
+
+AUTOFILL_PATH = (
+    "If a path of nodes is selected: put this path on the specified axis."
 )
