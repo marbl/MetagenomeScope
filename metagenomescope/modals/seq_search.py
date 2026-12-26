@@ -37,7 +37,6 @@ def get_mm2_preset_options():
 
 
 def get_modal_body(ag, aligner=aln_config.MINIMAP2):
-    fspan = html.Span(ag.fasta_basename, className="font-monospace")
     return html.Div(
         [
             html.Div(
