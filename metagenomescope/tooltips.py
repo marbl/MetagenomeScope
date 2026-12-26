@@ -33,10 +33,26 @@ SEARCH = (
 )
 
 SELECTED = (
-    "These tables show info about all selected nodes, edges, and " "patterns."
+    "These tables show info about all selected nodes, edges, and patterns."
 )
 
 SEQUENCES = "Tools for analyzing sequences in the graph."
+
+PATHS = (
+    'This table shows info about all "available" paths. '
+    'We say that a path is "available" if all nodes or edges in this path are '
+    "currently drawn."
+    f"{LB}"
+    "(Note that, for now, the reverse-complementary version of a node or "
+    'edge does not count as "available" for paths spanning that node or edge.)'
+)
+
+PATHS_ZOOM = "If checked: zoom to show the elements within the selected path."
+
+PATHS_TOAST = (
+    "If checked: show a dialog message with some details about the selected "
+    "path."
+)
 
 COLORS = (
     "These buttons change how nodes and edges are colored. "

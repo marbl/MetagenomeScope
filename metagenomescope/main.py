@@ -258,7 +258,9 @@ def run(
         ct_col = f"# {'nodes' if ag.node_centric else 'edges'}"
         path_html = [
             ctrl_sep,
-            html.H4("Paths"),
+            html.H4(
+                [ui_config.get_tooltip(tt.PATHS, mr=True), "Paths"],
+            ),
             html.Div(
                 [
                     html.Div(

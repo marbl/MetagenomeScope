@@ -228,11 +228,21 @@ PATH_SETTINGS_TOAST = "toast"
 
 PATH_SETTINGS_OPTIONS = [
     {
-        "label": "Zoom in on selected paths",
+        "label": html.Span(
+            [
+                get_tooltip(tt.PATHS_ZOOM),
+                "Zoom in on selected paths",
+            ]
+        ),
         "value": PATH_SETTINGS_ZOOM,
     },
     {
-        "label": "Show selected paths' details",
+        "label": html.Span(
+            [
+                get_tooltip(tt.PATHS_TOAST),
+                "Show selected paths' details",
+            ]
+        ),
         "value": PATH_SETTINGS_TOAST,
     },
 ]
