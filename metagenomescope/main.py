@@ -207,10 +207,9 @@ def run(
         CC_SELECTION_A_CLASSES_MULTIPLE_CCS += " disabled"
         CC_SELECTION_A_ATTRS_MULTIPLE_CCS = {"aria-disabled": "true"}
 
-    # If the user specified, show an interface for that
-    seqs_given = ag.seq_holder is not None
+    # If the user specified sequences, show tools for that
     seq_html = []
-    if seqs_given:
+    if ag.has_seqs:
         seq_html = [
             ctrl_sep,
             html.H4(
@@ -1011,18 +1010,16 @@ def run(
                         html.Div(
                             [
                                 ctrl_sep_invis,
-                                html.H5(
-                                    [
-                                        ui_config.get_tooltip(
-                                            tt.LABEL_OPTIONS, mr=True
-                                        ),
-                                        "Options",
-                                    ]
-                                ),
+                                html.H5("Options"),
                                 dbc.InputGroup(
                                     [
                                         dbc.InputGroupText(
-                                            "Font size",
+                                            [
+                                                ui_config.get_tooltip(
+                                                    tt.FONT_SIZE, mr=True
+                                                ),
+                                                "Font size",
+                                            ],
                                         ),
                                         dbc.Input(
                                             type="text",
@@ -1050,7 +1047,14 @@ def run(
                                     dcc.Checklist(
                                         options=[
                                             {
-                                                "label": "Expand patterns to fit labels",
+                                                "label": html.Span(
+                                                    [
+                                                        ui_config.get_tooltip(
+                                                            tt.EXPAND_PATTERNS
+                                                        ),
+                                                        "Expand patterns to fit labels",
+                                                    ]
+                                                ),
                                                 "value": ui_config.LABELS_EXPAND_PATTERNS,
                                             },
                                         ],
@@ -1129,7 +1133,12 @@ def run(
                                 dbc.InputGroup(
                                     [
                                         dbc.InputGroupText(
-                                            "Scaling factor",
+                                            [
+                                                ui_config.get_tooltip(
+                                                    tt.SCALING_FACTOR, mr=True
+                                                ),
+                                                "Scaling factor",
+                                            ],
                                         ),
                                         dbc.Input(
                                             type="text",
@@ -1253,8 +1262,8 @@ def run(
             # Modal dialogs
             modals.graph_info.get_modal(ag),
             modals.drawing_options.get_modal(ag, default_dot_alg_desc),
-            modals.seq_search.get_modal(ag),
-            modals.dot_plot.get_modal(),
+            modals.seq_search.get_modal(ag) if ag.has_seqs else None,
+            modals.dot_plot.get_modal() if ag.has_seqs else None,
             # toast messages will go here. you can change top-0 to bottom-0 to
             # position these in the bottom right of the window; see
             # https://getbootstrap.com/docs/5.3/components/toasts/#live-example
@@ -2804,7 +2813,7 @@ def run(
             {"requestGood": True, "nodesToSelect": drawn_node_ids},
         )
 
-    if seqs_given:
+    if ag.has_seqs:
 
         @callback(
             Output("toastHolder", "children", allow_duplicate=True),

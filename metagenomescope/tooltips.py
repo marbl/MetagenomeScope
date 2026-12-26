@@ -62,19 +62,20 @@ LABELS = (
     '"Rotate": edge labels will be rotated to try to match edge direction.'
 )
 
-LABEL_OPTIONS = (
-    '"Font size": adjusts how big labels are.'
-    f"{LB}"
-    '"Expand patterns to fit labels": if this is checked, patterns\' '
-    "boundaries will be expanded based on the sizes of their descendants' "
-    "labels."
+FONT_SIZE = "Adjusts how big labels are."
+
+EXPAND_PATTERNS = (
+    "If checked: patterns' boundaries will be expanded based on the sizes of "
+    "their descendants' labels."
 )
 
 SCREENSHOTS = (
     "Tools for configuring and taking screenshots of the graph. You can use "
     "the top buttons to select the output filetype."
-    f"{LB}"
-    '"Scaling factor": scales up the screenshot by this much. If you want a '
+)
+
+SCALING_FACTOR = (
+    "Scales up the screenshot by this much. If you want a "
     "really high quality screenshot, this can be useful (but making it too "
     "big can result in super large output image files, so be careful...)"
 )
