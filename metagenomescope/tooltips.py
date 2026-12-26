@@ -58,7 +58,7 @@ LABELS = (
     f"{LB}"
     '"Outline": labels will get an outline.'
     f"{LB}"
-    '"Rotate": edge labels will get rotated to try to match edge direction.'
+    '"Rotate": edge labels will be rotated to try to match edge direction.'
 )
 
 LABEL_OPTIONS = (
