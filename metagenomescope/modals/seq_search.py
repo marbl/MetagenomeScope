@@ -1,7 +1,7 @@
 import dash_bootstrap_components as dbc
 from dash import html
 from . import modal_utils
-from .. import aln_config
+from .. import aln_config, ui_config, tooltips as tt
 
 
 def get_results_html(inseq2graphseqs):
@@ -45,16 +45,15 @@ def get_modal_body(ag, aligner=aln_config.MINIMAP2):
                 f"{aligner} installed and available in your PATH!",
                 className="modal-topnote",
             ),
-            html.H5("Input sequence(s)"),
-            html.P(
+            html.H5(
                 [
-                    "Here, you can specify the sequence(s) to search for in ",
-                    "the graph (i.e. in the ",
-                    fspan,
-                    " file you provided).",
-                ],
+                    ui_config.get_tooltip(
+                        tt.IN_SEQS.replace(tt.PLACEHOLDER, ag.fasta_basename),
+                        mr=True,
+                    ),
+                    "Input sequence(s)",
+                ]
             ),
-            html.P("Your input here should be in FASTA format."),
             dbc.Textarea(
                 size="md",
                 placeholder="FASTA of sequence(s) to search for in the graph",
@@ -69,6 +68,7 @@ def get_modal_body(ag, aligner=aln_config.MINIMAP2):
                     dbc.InputGroupText(
                         html.Span(
                             [
+                                ui_config.get_tooltip(tt.MM2_PRESET, mr=True),
                                 html.A(
                                     "minimap2 preset",
                                     href="https://lh3.github.io/minimap2/minimap2.html",
@@ -123,33 +123,11 @@ def get_modal_body(ag, aligner=aln_config.MINIMAP2):
             ),
             html.H5(
                 [
-                    "Results: input sequences, and the sequences in ",
-                    fspan,
-                    " that mapped to them",
-                ],
-            ),
-            html.P(
-                f"These results indicate cases where {aligner} found at least "
-                "one alignment from a sequence in the graph to a sequence you "
-                "provided above."
-            ),
-            html.P(
-                "Note that this does not necessarily prove that these are "
-                '"meaningful" alignments! They could indicate relatively short '
-                "matches, for example. The dot plot functionality could be "
-                "helpful for investigating matches of interest."
-            ),
-            html.P(
-                [
-                    "And on the other hand, not seeing an alignment here does not "
-                    "necessarily that a sequence you searched for is missing from "
-                    "the graph; minimap2 does not work well with ",
-                    html.A(
-                        "very short sequences",
-                        href="https://bioinformatics.stackexchange.com/questions/4909/how-to-map-reads-shorter-than-32bp-with-minimap2",
-                        target="_blank",
+                    ui_config.get_tooltip(
+                        tt.ALN_RESULTS.replace(tt.PLACEHOLDER, aligner),
+                        mr=True,
                     ),
-                    ", for example.",
+                    "Results",
                 ],
             ),
             html.Div(

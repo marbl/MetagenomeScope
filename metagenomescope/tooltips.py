@@ -1,4 +1,5 @@
 LB = "\n\n"
+PLACEHOLDER = "$$$"
 
 ###############################################################################
 # Control panel
@@ -161,4 +162,41 @@ K = "Spring constant. Higher values should increase edge length."
 
 OVERLAP_SCALING = (
     "Scale layout by this much. Bigger magnitudes should increase scaling."
+)
+
+###############################################################################
+# Search by sequence modal
+###############################################################################
+
+# headers
+
+IN_SEQS = (
+    "Here, you can specify sequence(s) to search for in the graph (i.e. in "
+    f"the {PLACEHOLDER} file you provided)."
+    f"{LB}"
+    "Your input here should be in FASTA format."
+)
+
+ALN_RESULTS = (
+    f"These results indicate cases where {PLACEHOLDER} found at least "
+    "one alignment from a sequence in the graph to a sequence you "
+    "provided above."
+    f"{LB}"
+    "Note that this does not necessarily prove that these are "
+    '"meaningful" alignments! They could indicate relatively short '
+    "matches, for example. The dot plot functionality could be "
+    "helpful for investigating matches of interest."
+    f"{LB}"
+    "And on the other hand, not seeing an alignment here does not "
+    "necessarily that a sequence you searched for is missing from "
+    f"the graph; {PLACEHOLDER} does not work well with very short sequences, "
+    "for example."
+)
+
+# alignment parameters
+
+MM2_PRESET = (
+    'Set a bunch of alignment parameters at once. The default, "sr", is '
+    "designed for aligning short input sequences. See minimap2's "
+    "documentation for a list of available presets."
 )
