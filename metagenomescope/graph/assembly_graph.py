@@ -141,6 +141,7 @@ class AssemblyGraph(object):
         self.fasta_filename = fasta_fp
         self.fasta_basename = misc_utils.get_basename_if_fp(fasta_fp)
         self.seq_holder = None
+        self.has_seqs = False
         self.agp_filename = agp_fp
         self.agp_basename = misc_utils.get_basename_if_fp(agp_fp)
         self.verkko_tsv_filename = verkko_tsv_fp
@@ -446,6 +447,7 @@ class AssemblyGraph(object):
             self.seq_holder = SeqHolder(
                 self.fasta_filename, self.nodename2objs.keys()
             )
+            self.has_seqs = True
             logger.info(
                 "  ...Done. It contained "
                 f"{ui_utils.pluralize(len(self.seq_holder), 'sequence')}."
@@ -3002,7 +3004,7 @@ class AssemblyGraph(object):
         )
 
     def run_seq_search(self, in_fasta, mm2_preset):
-        if self.seq_holder is not None:
+        if self.has_seqs:
             return self.seq_holder.run_search(in_fasta, mm2_preset=mm2_preset)
         else:
             # if no seqs given, the UI elements for this should be hidden

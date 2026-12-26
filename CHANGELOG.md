@@ -8,6 +8,12 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
 ## [Unreleased]
 [Unreleased]: https://github.com/marbl/MetagenomeScope/compare/v1.4.0...HEAD
 
+### Added
+
+- Show tooltips throughout the application -- the little icons that look
+  like (?) -- that explain various parts of the interface
+  ([#29](https://github.com/marbl/MetagenomeScope/issues/29)).
+
 ### Changed
 
 - Better abbreviations of sequence names in dot plot labels

@@ -7,7 +7,7 @@ from io import BytesIO
 from statistics import mean
 from dash import html
 from matplotlib import pyplot
-from . import ui_config, seq_utils
+from . import ui_config, seq_utils, tooltips as tt
 from .errors import WeirdError, UIError
 
 # turn off matplotlib warning: https://stackoverflow.com/a/74471578
@@ -165,7 +165,14 @@ def get_nr_cc_option(ag, html_obj_id):
     return dbc.InputGroup(
         [
             dbc.InputGroupText(
-                "Show only nonredundant components, and decouple strand-tangled components?",
+                [
+                    ui_config.get_tooltip(
+                        tt.NR_CC,
+                        mr=True,
+                    ),
+                    "Show only nonredundant components, and decouple "
+                    "strand-tangled components?",
+                ],
                 className="input-group-text-next-to-radio-button-group",
             ),
             html.Div(
@@ -199,7 +206,10 @@ def get_num_bins_option(val_id, btn_id):
     return dbc.InputGroup(
         [
             dbc.InputGroupText(
-                "Desired maximum # bins",
+                [
+                    ui_config.get_tooltip(tt.MAX_BINS, mr=True),
+                    "Desired maximum # bins",
+                ],
             ),
             dbc.Input(
                 placeholder="# bins", id=val_id, className="long-num-input"
@@ -214,7 +224,10 @@ def get_max_x_option(val_id, btn_id):
     return dbc.InputGroup(
         [
             dbc.InputGroupText(
-                "Maximum x value",
+                [
+                    ui_config.get_tooltip(tt.MAX_X, mr=True),
+                    "Maximum x value",
+                ],
             ),
             dbc.Input(
                 placeholder="max x", id=val_id, className="long-num-input"
@@ -226,12 +239,17 @@ def get_max_x_option(val_id, btn_id):
 
 
 def get_scale_options(
-    html_obj_id, desc, default=ui_config.SCALE_LINEAR, log_name="Logarithmic"
+    html_obj_id,
+    desc,
+    default=ui_config.SCALE_LINEAR,
+    log_name="Logarithmic",
+    tooltip=tt.SCALE,
 ):
     return dbc.InputGroup(
         [
             dbc.InputGroupText(
-                desc, className="input-group-text-next-to-radio-button-group"
+                [ui_config.get_tooltip(tooltip, mr=True), desc],
+                className="input-group-text-next-to-radio-button-group",
             ),
             html.Div(
                 dbc.RadioItems(
@@ -277,7 +295,10 @@ def get_node_edge_toggle(html_obj_id):
     return dbc.InputGroup(
         [
             dbc.InputGroupText(
-                "Show nodes or edges?",
+                [
+                    ui_config.get_tooltip(tt.NODES_OR_EDGES, mr=True),
+                    "Show nodes or edges?",
+                ],
                 className="input-group-text-next-to-radio-button-group",
             ),
             html.Div(
@@ -313,14 +334,16 @@ def get_scatterplot_options(x_scale_id, y_scale_id):
                 x_scale_id,
                 "x-axis scale",
                 default=ui_config.SCALE_LOG,
-                log_name="Logarithmic (symlog)",
+                log_name="Logarithmic (symmetric)",
+                tooltip=tt.SCALE_SYMLOG,
             ),
             ui_config.OPTIONS_SEP,
             get_scale_options(
                 y_scale_id,
                 "y-axis scale",
                 default=ui_config.SCALE_LOG,
-                log_name="Logarithmic (symlog)",
+                log_name="Logarithmic (symmetric)",
+                tooltip=tt.SCALE_SYMLOG,
             ),
             ui_config.OPTIONS_SEP,
         ]
@@ -331,7 +354,10 @@ def get_fancy_label_option(html_obj_id):
     return dbc.InputGroup(
         [
             dbc.InputGroupText(
-                "Show fancy math axis labels?",
+                [
+                    ui_config.get_tooltip(tt.FANCY, mr=True),
+                    "Show fancy math axis labels?",
+                ],
                 className="input-group-text-next-to-radio-button-group",
             ),
             html.Div(

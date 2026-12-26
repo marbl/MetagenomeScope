@@ -811,3 +811,18 @@ input {
     --bs-btn-disabled-bg: var(--bubble-0) !important;
     --bs-btn-disabled-border-color: var(--bubble-0) !important;
 }
+
+.tooltip-inner {
+    /* Make newlines in the tooltip text work:
+     * https://stackoverflow.com/questions/13338780#comment76003480_14348943
+     */
+    white-space: pre-line;
+}
+
+.big-tooltip .tooltip-inner {
+    max-width: 400px !important;
+}
+
+.medium-tooltip .tooltip-inner {
+    max-width: 300px !important;
+}

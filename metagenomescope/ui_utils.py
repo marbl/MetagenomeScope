@@ -574,10 +574,10 @@ def say_gibberish_msg(maxcc, for_single_entry=True):
         examplerange = "1 - 2"
         examplehrange = "1 -"
     suffix = (
-        "be either a single number "
-        '(e.g. "1"), a range of numbers (e.g. '
-        f'"{examplerange}"), or a half-open range of '
-        f'numbers (e.g. "{examplehrange}").'
+        'be either a number (e.g. "1"), '
+        'a list of numbers (e.g. "1, 2"), '
+        f'a range of numbers (e.g. "{examplerange}"), or '
+        f'a half-open range of numbers (e.g. "{examplehrange}").'
     )
     if for_single_entry:
         return "Must " + suffix

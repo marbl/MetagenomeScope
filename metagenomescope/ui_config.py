@@ -1,4 +1,33 @@
 from dash import html
+from . import tooltips as tt
+
+################################################################################
+# Tooltips
+###############################################################################
+
+
+def get_tooltip(text, mr=False):
+    attrs = {
+        "data-bs-toggle": "tooltip",
+        "data-bs-title": text,
+    }
+    # Basically, if the tooltip text is super long, allow the tooltip to get
+    # wider than usual. But if the tooltip text is not that long then keep it
+    # as the default. This is obviously just a silly heuristic
+    if len(text) > 500:
+        attrs["data-bs-custom-class"] = "big-tooltip"
+    elif len(text) > 200:
+        attrs["data-bs-custom-class"] = "medium-tooltip"
+    if mr:
+        margin_right = "0.5em"
+    else:
+        margin_right = "0.3em"
+    return html.Span(
+        className="bi bi-question-circle-fill",
+        style={"padding": "0", "margin-right": margin_right},
+        **attrs,
+    )
+
 
 ###############################################################################
 # Default drawing settings
@@ -13,15 +42,19 @@ DOT_TEXT = html.Span("dot", style={"font-style": "italic"})
 
 SCOPE_SETTINGS_OPTIONS = [
     {
-        "label": "Just nonredundant components",
+        "label": html.Span(
+            [get_tooltip(tt.NR), "Just nonredundant components"]
+        ),
         "value": NR_CCS,
     },
     {
-        "label": "Decouple strand-tangled components",
+        "label": html.Span(
+            [get_tooltip(tt.DC), "Decouple strand-tangled components"]
+        ),
         "value": DECOUPLE,
     },
     {
-        "label": "Show patterns",
+        "label": html.Span([get_tooltip(tt.PATTS), "Show patterns"]),
         "value": SHOW_PATTERNS,
     },
 ]
@@ -36,6 +69,7 @@ MODIFIER_SETTINGS_OPTIONS = [
     {
         "label": html.Span(
             [
+                get_tooltip(tt.RECURSIVE),
                 "Lay out patterns recursively (",
                 DOT_TEXT,
                 " only)",
@@ -46,6 +80,7 @@ MODIFIER_SETTINGS_OPTIONS = [
     {
         "label": html.Span(
             [
+                get_tooltip(tt.PORTS),
                 "Fix edges' headports and tailports (",
                 DOT_TEXT,
                 " only)",
@@ -56,6 +91,7 @@ MODIFIER_SETTINGS_OPTIONS = [
     {
         "label": html.Span(
             [
+                get_tooltip(tt.QUAD_BEZIER),
                 "Reduce cubic Béziers to quadratic (",
                 DOT_TEXT,
                 " only)",
@@ -66,6 +102,7 @@ MODIFIER_SETTINGS_OPTIONS = [
     {
         "label": html.Span(
             [
+                get_tooltip(tt.HCENTER),
                 "Horizontally center rows (",
                 DOT_TEXT,
                 " & sfdp only)",
@@ -74,7 +111,9 @@ MODIFIER_SETTINGS_OPTIONS = [
         "value": HCENTER,
     },
     {
-        "label": "Animate layout (Dagre & fCoSE only)",
+        "label": html.Span(
+            [get_tooltip(tt.ANIMATE), "Animate layout (Dagre & fCoSE only)"]
+        ),
         "value": DO_LAYOUT_ANIMATION,
     },
 ]
@@ -189,11 +228,21 @@ PATH_SETTINGS_TOAST = "toast"
 
 PATH_SETTINGS_OPTIONS = [
     {
-        "label": "Zoom in on selected paths",
+        "label": html.Span(
+            [
+                get_tooltip(tt.PATHS_ZOOM),
+                "Zoom in on selected paths",
+            ]
+        ),
         "value": PATH_SETTINGS_ZOOM,
     },
     {
-        "label": "Show selected paths' details",
+        "label": html.Span(
+            [
+                get_tooltip(tt.PATHS_TOAST),
+                "Show selected paths' details",
+            ]
+        ),
         "value": PATH_SETTINGS_TOAST,
     },
 ]
