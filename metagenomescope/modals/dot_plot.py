@@ -50,7 +50,14 @@ def get_dot_plot_seq_ui(seq_num):
             html.Div(
                 dbc.InputGroup(
                     [
-                        dbc.InputGroupText("Node name(s)"),
+                        dbc.InputGroupText(
+                            [
+                                ui_config.get_tooltip(
+                                    tt.DP_NODE_NAMES, mr=True
+                                ),
+                                "Node name(s)",
+                            ]
+                        ),
                         dbc.Input(
                             type="text",
                             id=f"{idprefix}GraphSeq",
@@ -172,7 +179,15 @@ def get_modal_body():
                             dbc.InputGroup(
                                 [
                                     dbc.InputGroupText(
-                                        ui_config.KMER_TEXT,
+                                        html.Span(
+                                            [
+                                                ui_config.get_tooltip(
+                                                    tt.KMER_SIZE,
+                                                    mr=True,
+                                                ),
+                                                ui_config.KMER_TEXT,
+                                            ],
+                                        ),
                                         className="input-group-text-next-to-radio-button-group",
                                     ),
                                     html.Div(
@@ -222,7 +237,13 @@ def get_modal_body():
                             dbc.InputGroup(
                                 [
                                     dbc.InputGroupText(
-                                        "Marker size",
+                                        [
+                                            ui_config.get_tooltip(
+                                                tt.MARKER_SIZE,
+                                                mr=True,
+                                            ),
+                                            "Marker size",
+                                        ],
                                         className="input-group-text-next-to-radio-button-group",
                                     ),
                                     html.Div(
@@ -272,7 +293,13 @@ def get_modal_body():
                             dbc.InputGroup(
                                 [
                                     dbc.InputGroupText(
-                                        "Space between plots",
+                                        [
+                                            ui_config.get_tooltip(
+                                                tt.SPACE,
+                                                mr=True,
+                                            ),
+                                            "Space between plots",
+                                        ]
                                     ),
                                     dbc.Input(
                                         type="text",

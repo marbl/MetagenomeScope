@@ -239,3 +239,26 @@ AUTOFILL_BUBBLE = (
 AUTOFILL_PATH = (
     "If a path of nodes is selected: put this path on the specified axis."
 )
+
+DP_NODE_NAMES = (
+    'Node name (e.g. "6") or ordered list of node names (e.g. "6, 7").'
+)
+
+KMER_SIZE = (
+    "For each dot plot between two sequences, we'll show a dot for every pair "
+    "of matching substrings of this length."
+    f"{LB}"
+    "Smaller values can reveal more details, at the cost of showing more "
+    "random matches between the sequences (resulting in more memory being "
+    "needed)."
+)
+
+MARKER_SIZE = "Each dot (representing a match) will be drawn with this size."
+
+SPACE = (
+    "If showing multiple dot plots at once, we'll use this much space between "
+    "the plots."
+    f"{LB}"
+    "This should be a value from 0 - 1, representing a fraction of the "
+    "average plot width / height."
+)
