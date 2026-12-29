@@ -275,7 +275,7 @@ AUTOFILL_1_2 = (
 AUTOFILL_BUBBLE = (
     "If a bubble is selected: show a dot plot comparing the two longest paths "
     "through this bubble. By default, the longest path goes on the x-axis, "
-    "and the second longest path goes on the y-axis."
+    "and the second-longest path goes on the y-axis."
 )
 
 AUTOFILL_PATH = (
