@@ -287,8 +287,8 @@ DP_NODE_NAMES = (
 )
 
 KMER_SIZE = (
-    "For each dot plot between two sequences, we'll show a dot for every pair "
-    "of matching substrings of this length."
+    'We\'ll show a dot for every pair of matching substrings (aka "k-mers") '
+    "of this length."
     f"{LB}"
     "Smaller values can reveal more details, at the cost of showing more "
     "random matches between the sequences (resulting in more memory being "
@@ -297,8 +297,12 @@ KMER_SIZE = (
 
 MARKER_SIZE = (
     "Each dot (representing a match) will be drawn with this size."
+    "Bigger sizes make the dots more visually obvious, but big enough sizes "
+    "can result in dots overlapping each other."
     f"{LB}"
-    "Note that big enough sizes can result in dots overlapping each other."
+    "By default, the autoselection method here will try to pick the biggest "
+    "size possible that will not cause overlap. This size may be rounded up "
+    "if it is very small."
 )
 
 SPACE = (
