@@ -123,11 +123,14 @@ DC = (
     "filter these components to only show one copy (+ or \u2212) of each node "
     "and edge."
     f"{LB}"
-    "This will make some edges (those that connect a shown and unshown node) "
-    'impossible to draw in either orientation: these "invalidated" edges '
-    "will be drawn as being incident on the reverse-complement of their "
-    'unshown node (which *will* be shown), on the opposite side '
-    "(left or right) as usual and with a special slightly-dashed style."
+    "This will make some pairs of edges (those that connect a shown and "
+    "unshown node) "
+    "impossible to draw in either orientation: we refer to these edges as "
+    '"invalidated." For each pair of invalidated edges, we will pick one '
+    "copy of this edge and draw it as being connected to the "
+    "reverse-complement of its unshown node (which *will* be shown). This "
+    "edge will connect to that node on the opposite side (left or right) as "
+    "usual, and will be drawn with a special slightly-dashed style."
 )
 
 PATTS = (
@@ -186,6 +189,23 @@ K = "Spring constant. Higher values should increase edge length."
 
 OVERLAP_SCALING = (
     "Scale layout by this much. Bigger magnitudes should increase scaling."
+)
+
+# Style tab
+
+REAL_EDGES = (
+    'By "real edges," we mean the actual edges that were defined in your '
+    "graph file. This is in distinction to the fake edges that "
+    "MetagenomeScope creates between split boundary nodes (see below)."
+    f"{LB}"
+    'Note that "invalidated edges" caused by decoupling (see the tooltip for '
+    "that in the Layout tab of this dialog) are still real edges."
+)
+
+FAKE_EDGES = (
+    '"Fake edges" are created when a node X is split into two boundary nodes, '
+    '"X-L \u2192 X-R". By default these are drawn with a thick, '
+    "sparsely-dashed style."
 )
 
 ###############################################################################

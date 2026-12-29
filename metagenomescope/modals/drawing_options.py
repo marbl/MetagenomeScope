@@ -399,7 +399,7 @@ def get_style_tab(node_centric):
             html.Br(),
             html.H5("How thick should edges be?"),
             html.P("(These values are given in pixels.)"),
-            html.H6("Real edges"),
+            html.H6([ui_config.get_tooltip(tt.REAL_EDGES), "Real edges"]),
             dbc.InputGroup(
                 [
                     dbc.InputGroupText(html.Span("Default")),
@@ -424,7 +424,7 @@ def get_style_tab(node_centric):
                 size="sm",
                 style={"margin-bottom": "1em"},
             ),
-            html.H6("Fake edges"),
+            html.H6([ui_config.get_tooltip(tt.FAKE_EDGES), "Fake edges"]),
             dbc.InputGroup(
                 [
                     dbc.InputGroupText(html.Span("Default")),
