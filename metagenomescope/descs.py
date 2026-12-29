@@ -4,6 +4,10 @@ GRAPH = "In GFA, FASTG, DOT, GML, or LastGraph format."
 
 FASTA = "FASTA file describing node sequences."
 
+NODE_DATA = "CSV file describing node metadata."
+
+EDGE_DATA = "CSV file describing edge metadata."
+
 AGP = "AGP file describing paths."
 
 VERKKO_PATH_TSV = "Verkko assembly.paths.tsv file describing paths."
@@ -12,9 +16,9 @@ FLYE_ASM_INFO = "Flye assembly_info.txt file describing contigs/scaffolds."
 
 PORT = "Server port number."
 
-OUT_TSV = "If given, write a TSV file with some graph statistics."
-
 RMDUP = "Remove parallel edges."
+
+DATA_TSV = "Treat -n / -e as TSV instead of CSV."
 
 VERBOSE = "Log extra details."
 

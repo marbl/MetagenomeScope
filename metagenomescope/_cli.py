@@ -31,6 +31,22 @@ from . import __version__, defaults, descs, config
     help=descs.FASTA,
 )
 @click.option(
+    "-n",
+    "--node-data",
+    type=click.Path(exists=True, dir_okay=False, readable=True),
+    default=None,
+    required=False,
+    help=descs.NODE_DATA,
+)
+@click.option(
+    "-e",
+    "--edge-data",
+    type=click.Path(exists=True, dir_okay=False, readable=True),
+    default=None,
+    required=False,
+    help=descs.EDGE_DATA,
+)
+@click.option(
     "-a",
     "--agp",
     type=click.Path(exists=True, dir_okay=False, readable=True),
@@ -68,6 +84,13 @@ from . import __version__, defaults, descs, config
     default=defaults.RMDUP,
     show_default=True,
     help=descs.RMDUP,
+)
+@click.option(
+    "--dtsv/--no-dtsv",
+    is_flag=True,
+    default=defaults.DATA_TSV,
+    show_default=True,
+    help=descs.DATA_TSV,
 )
 @click.option(
     "--decomp/--no-decomp",
@@ -115,11 +138,14 @@ from . import __version__, defaults, descs, config
 def run_script(
     graph: str,
     fasta: str,
+    node_data: str,
+    edge_data: str,
     agp: str,
     vtsv: str,
     info: str,
     port: int,
     rmdup: str,
+    dtsv: bool,
     decomp: bool,
     dcheck: bool,
     debug: bool,
@@ -146,11 +172,14 @@ def run_script(
             "Settings:",
             f"Graph file: {graph}",
             f"FASTA file: {fasta}",
+            f"Node data file: {node_data}",
+            f"Edge data file: {edge_data}",
             f"AGP file: {agp}",
             f"Verkko paths TSV file: {vtsv}",
             f"Flye info file: {info}",
             f"Port: {port}",
             f"Remove parallel edges?: {config.RMDUP2HR[rmdup]}",
+            f"Treat data files as TSV?: {dtsv}",
             f"Decomp?: {decomp}",
             f"Post-decomp check?: {dcheck}",
             f"Debug mode?: {debug}",
