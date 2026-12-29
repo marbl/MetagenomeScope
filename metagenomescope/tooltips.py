@@ -280,6 +280,16 @@ AUTOFILL_BUBBLE = (
 
 AUTOFILL_PATH = (
     "If a path of nodes is selected: put this path on the specified axis."
+    f"{LB}"
+    '"But wait," you may be saying, "how do you determine if a path exists '
+    "between the nodes I've selected?\""
+    f"{LB}"
+    f"Great question! Basically, what we do (at least for now) is try to find "
+    "an Eulerian path of the "
+    "induced subgraph of your selected nodes. That is, we try to find "
+    "a path that visits each of the edges between these nodes once, "
+    "allowing our path to visit a node multiple times if needed. (Note that "
+    "we ignore loop edges, i.e. edges from a node to itself, when doing this.)"
 )
 
 DP_NODE_NAMES = (
