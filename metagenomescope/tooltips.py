@@ -295,7 +295,11 @@ KMER_SIZE = (
     "needed)."
 )
 
-MARKER_SIZE = "Each dot (representing a match) will be drawn with this size."
+MARKER_SIZE = (
+    "Each dot (representing a match) will be drawn with this size."
+    f"{LB}"
+    "Note that big enough sizes can result in dots overlapping each other."
+)
 
 SPACE = (
     "If showing multiple dot plots at once, we'll use this much space between "
