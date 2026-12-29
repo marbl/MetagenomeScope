@@ -456,7 +456,6 @@ def run(
                             ag.basename,
                             className="font-monospace",
                             style={
-                                "margin-top": "2em",
                                 # If the user passes in a graph with a really
                                 # long filename, split it over multiple lines.
                                 # There are multiple ways to do this in CSS but
@@ -1159,13 +1158,14 @@ def run(
                                 ),
                             ],
                         ),
-                        ctrl_sep,
                     ],
                     id="innerControlsDivForBorder",
                     style={
                         "border-right": f"{css_config.CONTROLS_BORDER_THICKNESS} solid {css_config.CONTROLS_BORDER_COLOR}",
                         "background-color": css_config.CONTROLS_BG_COLOR,
                         "width": "100%",
+                        "padding-bottom": "1.5em",
+                        "padding-top": "3em",
                     },
                 ),
                 id="controls",
