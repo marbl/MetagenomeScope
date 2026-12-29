@@ -3056,11 +3056,17 @@ class AssemblyGraph(object):
                 graph_seq, preserve_order=True
             )
             seqs = [self.seq_holder.get_seq(n) for n in untrimmed_names]
-            # Lazy way to remove split node suffixes
-            names = [
-                chart_utils.trim_seq_name(self.nodename2objs[n][0].basename)
-                for n in untrimmed_names
-            ]
+            multi_seqs = len(seqs) > 1
+            names = []
+            for un in untrimmed_names:
+                # Lazy way to remove split node suffixes
+                obj = self.nodename2objs[un][0]
+                n = chart_utils.trim_seq_name(obj.basename)
+                # show sequence lengths in grid plots (wotplot already takes
+                # care of this for single-sequence plots)
+                if multi_seqs and "length" in obj.data:
+                    n += f'\n({obj.data["length"]:,} nt)'
+                names.append(n)
         else:
             if other_seq is None:
                 raise UIError(f"{axis}-axis: No sequence given.")
