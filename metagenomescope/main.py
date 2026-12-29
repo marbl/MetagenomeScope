@@ -2886,6 +2886,7 @@ def run(
             State("dotPlotSpace", "value"),
             State("dotPlotMarkerSizeType", "value"),
             State("dotPlotMarkerSize", "value"),
+            State("dotPlotDPI", "value"),
             # if the user presses enter on any of these text inputs, update the
             # plot. this limits the need to manually click on stuff
             Input("dp1GraphSeq", "n_submit"),
@@ -2893,6 +2894,7 @@ def run(
             Input("dotPlotK", "n_submit"),
             Input("dotPlotSpace", "n_submit"),
             Input("dotPlotMarkerSize", "n_submit"),
+            Input("dotPlotDPI", "n_submit"),
             Input("dotPlotRunButton", "n_clicks"),
             prevent_initial_call=True,
             running=[
@@ -2917,11 +2919,13 @@ def run(
             space,
             mstype,
             ms,
+            dpi,
             nsg1,
             nsg2,
             nsk,
             nss,
             nsms,
+            nsdpi,
             nc,
         ):
             try:
@@ -2938,6 +2942,7 @@ def run(
                     space=space,
                     mstype=mstype,
                     ms=ms,
+                    dpi=dpi,
                 )
             except UIError as err:
                 logging.debug("...Ran into an error.")

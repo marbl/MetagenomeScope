@@ -310,6 +310,27 @@ def get_modal_body():
                                 ],
                                 size="sm",
                             ),
+                            ui_config.OPTIONS_SEP,
+                            dbc.InputGroup(
+                                [
+                                    dbc.InputGroupText(
+                                        [
+                                            ui_config.get_tooltip(
+                                                tt.DPI,
+                                                mr=True,
+                                            ),
+                                            "Resolution (DPI)",
+                                        ]
+                                    ),
+                                    dbc.Input(
+                                        type="text",
+                                        id="dotPlotDPI",
+                                        value=ui_config.DPI_DEFAULT,
+                                        className="short-num-input",
+                                    ),
+                                ],
+                                size="sm",
+                            ),
                             html.Div(
                                 id="dotPlotParameterNotes",
                                 style={"margin-top": "1em"},

@@ -3084,6 +3084,7 @@ class AssemblyGraph(object):
         space=ui_config.SPACE_DEFAULT,
         mstype=ui_config.MARKERSIZE_AUTO,
         ms=ui_config.MARKERSIZE_DEFAULT,
+        dpi=ui_config.DPI_DEFAULT,
     ):
         """Creates a dot plot of two sequences.
 
@@ -3119,6 +3120,9 @@ class AssemblyGraph(object):
 
         ms: str
             Value of the manual marker size input.
+
+        dpi: str
+            Value of the DPI input.
 
         Returns
         -------
@@ -3157,6 +3161,17 @@ class AssemblyGraph(object):
             max_incl=True,
         )
 
+        # this range is kinda arbitrary, can expand if needed
+        dpi = ui_utils.get_num(
+            dpi,
+            "DPI",
+            integer=False,
+            min_val=50,
+            min_incl=True,
+            max_val=500,
+            max_incl=True,
+        )
+
         if mstype == ui_config.MARKERSIZE_MANUAL:
             ms = ui_utils.get_num(
                 ms, "Marker size", integer=False, min_val=0, min_incl=False
@@ -3179,6 +3194,7 @@ class AssemblyGraph(object):
             ms=ms,
             autoselect_ms=autoselect_ms,
             space=space,
+            dpi=dpi,
         )
         logging.debug("  ...Done.")
         return fig_b64_s, param_html

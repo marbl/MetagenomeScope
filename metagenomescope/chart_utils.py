@@ -730,7 +730,15 @@ def get_dot_plot_axis(seq_num):
         )
 
 
-def compute_dot_plot_size(wcells, hcells, space):
+def lerp_weird_ppi_factor(dpi):
+    # https://en.wikipedia.org/wiki/Linear_interpolation#Linear_interpolation_between_two_known_points
+    # # interpolating between (100, 1.3125) and (500, 1.44)
+    # return ((1.3125 * (500 - dpi)) + (1.44 * (dpi - 100))) / 400
+    # interpolating between (100, 1.3125) and (200, 1.35)
+    return max(((1.3125 * (200 - dpi)) + (1.35 * (dpi - 100))) / 100, 1.3125)
+
+
+def compute_dot_plot_size(wcells, hcells, space, dpi_factor):
 
     wcelltotal = sum(wcells)
     hcelltotal = sum(hcells)
@@ -738,8 +746,7 @@ def compute_dot_plot_size(wcells, hcells, space):
     # Constrain the longest dimension of the plot to a fixed size, then
     # adjust the other dimension in such a way that keeps the aspect ratio
     # fixed. (Otherwise, the plot looks weird.)
-    # TODO: Eventually would be nice to allow the plot to get bigger as needed
-    long_dim_size = 7
+    long_dim_size = 7 / dpi_factor
     if wcelltotal > hcelltotal:
         width = long_dim_size
         height = long_dim_size * (hcelltotal / wcelltotal)
@@ -749,9 +756,13 @@ def compute_dot_plot_size(wcells, hcells, space):
         width = long_dim_size * (wcelltotal / hcelltotal)
         space_in_cells = compute_space_in_cells(hcells, space)
 
+    # when DPI = 500, ppi = 50 seems best (testing on sample1 using contig
+    # 1 vs. 2). When DPI = 100, ppi = 54.857 seems best.
+    ppi = 72 / lerp_weird_ppi_factor(dpi_factor * 100)
+    # ppi = 72 / 1.35
     # (Longest axis length) * (points per inch), divided by total # cells
     # along this axis.
-    markersize = (long_dim_size * ui_config.POINTS_PER_INCH_MATPLOTLIB) / (
+    markersize = (long_dim_size * ppi) / (
         space_in_cells + max(wcelltotal, hcelltotal)
     )
     # When the sequences get really big, these marks can become hard to see;
@@ -770,9 +781,10 @@ def create_dot_plot(
     names2,
     k=ui_config.K_DEFAULT,
     autoselect_k=True,
-    space=ui_config.SPACE_DEFAULT,
     ms=ui_config.MARKERSIZE_DEFAULT,
     autoselect_ms=True,
+    space=ui_config.SPACE_DEFAULT,
+    dpi=ui_config.DPI_DEFAULT,
 ):
 
     lens1 = [len(s) for s in seqs1]
@@ -788,6 +800,12 @@ def create_dot_plot(
         seq_utils.check_seq_lengths_wrt_k(lens2, names2, k)
 
     nonzero_space = space > 0
+
+    # how much we'll need to adjust the plot area and font sizes by in order
+    # to keep things roughly in the same space. note that if dpi < 100 this
+    # will result in us increasing things (e.g. if dpi = 50 then we'll be
+    # dividing by dpi_factor = 0.5, so multiplying stuff by 2x)
+    dpi_factor = dpi / 100
 
     # Figure out how much space, relatively, to allocate per sequence.
     # Especially for small sequences, we need to account for the trailing
@@ -814,7 +832,9 @@ def create_dot_plot(
         squeeze=False,
     )
 
-    w, h, automs, msclamped = compute_dot_plot_size(wcells, hcells, space)
+    w, h, automs, msclamped = compute_dot_plot_size(
+        wcells, hcells, space, dpi_factor
+    )
     fig.set_size_inches(w, h)
     if autoselect_ms:
         ms = automs
@@ -822,6 +842,9 @@ def create_dot_plot(
         # leave ms as what the user specified. this means that it can never be
         # automatically clamped, since um. it was not selected automatically
         msclamped = False
+
+    grid_label_fontsize = 8 / dpi_factor
+    solo_label_fontsize = 18 / dpi_factor
 
     try:
         for xi, xs in enumerate(seqs1):
@@ -849,6 +872,17 @@ def create_dot_plot(
                     markersize=ms,
                 )
 
+                # If this is the only plot getting shown (i.e. this is NOT a
+                # grid of dot plots), then make sure to adjust the label
+                # fontsizes to reflect the DPI.
+                if len(seqs1) == 1 and len(seqs2) == 1:
+                    ax.set_xlabel(
+                        ax.get_xlabel(), fontsize=solo_label_fontsize
+                    )
+                    ax.set_ylabel(
+                        ax.get_ylabel(), fontsize=solo_label_fontsize
+                    )
+
                 # Adjust labels, and hide / recolor certain plot boundaries
                 # (aka spines)
                 if xi == 0:
@@ -857,7 +891,7 @@ def create_dot_plot(
                         # https://stackoverflow.com/questions/27671748#comment72696121_42743706
                         ax.set_ylabel(
                             names2[yi],
-                            fontsize=8,
+                            fontsize=grid_label_fontsize,
                             rotation=0,
                             ha="right",
                             va="center",
@@ -878,7 +912,7 @@ def create_dot_plot(
                         # the subplot: https://stackoverflow.com/a/67459618
                         ax.set_xlabel(
                             names1[xi],
-                            fontsize=8,
+                            fontsize=grid_label_fontsize,
                             rotation=45,
                             ha="right",
                             rotation_mode="anchor",
@@ -901,7 +935,7 @@ def create_dot_plot(
     # Convert matplotlib output to a base 64 string so that it can be used
     # as the source of an img tag: https://plotly.com/blog/dash-matplotlib/
     buf = BytesIO()
-    fig.savefig(buf, format="png", bbox_inches="tight")
+    fig.savefig(buf, format="png", bbox_inches="tight", dpi=100 * dpi_factor)
     fig_b64 = base64.b64encode(buf.getbuffer()).decode("ascii")
     fig_b64_s = f"data:image/png;base64,{fig_b64}"
     # Prevent matplotlib from keeping old stuff in memory (if we don't do
@@ -943,6 +977,16 @@ def create_dot_plot(
                             style={"font-weight": "bold"},
                         ),
                         f" {space:.4f}",
+                    ]
+                ),
+                ui_config.OPTIONS_SEP,
+                html.Span(
+                    [
+                        html.Span(
+                            "Resolution (DPI):",
+                            style={"font-weight": "bold"},
+                        ),
+                        f" {dpi:.4f}",
                     ]
                 ),
             ],
