@@ -193,6 +193,20 @@ OVERLAP_SCALING = (
 
 # Style tab
 
+NODE_SELECTED = (
+    "These options control what visual changes, if any, are given to the "
+    "node(s) that you select."
+    f"{LB}"
+    "If you want selected nodes to stand out even more, it may be helpful to "
+    'set node colors to "Uniform".'
+)
+
+EDGE_THICKNESS = (
+    "These options control the thicknesses of various types of edges."
+    f"{LB}"
+    "These values are given in pixels."
+)
+
 REAL_EDGES = (
     'By "real edges," we mean the actual edges that were defined in your '
     "graph file. This is in distinction to the fake edges that "
@@ -204,8 +218,9 @@ REAL_EDGES = (
 
 FAKE_EDGES = (
     '"Fake edges" are created when a node X is split into two boundary nodes, '
-    '"X-L \u2192 X-R". By default these are drawn with a thick, '
-    "sparsely-dashed style."
+    '"X-L \u2192 X-R".'
+    f"{LB}"
+    "By default these are drawn with a thick, sparsely-dashed style."
 )
 
 ###############################################################################

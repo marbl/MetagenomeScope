@@ -374,7 +374,12 @@ def get_style_tab(node_centric):
                 ],
                 className="modal-topnote drawing-option-topnote",
             ),
-            html.H5("When a node is selected..."),
+            html.H5(
+                [
+                    ui_config.get_tooltip(tt.NODE_SELECTED, mr=True),
+                    "When a node is selected...",
+                ]
+            ),
             html.Div(
                 dcc.Checklist(
                     options=[
@@ -397,9 +402,16 @@ def get_style_tab(node_centric):
                 className="form-check fancyChecklistInDialog",
             ),
             html.Br(),
-            html.H5("How thick should edges be?"),
+            html.H5(
+                [
+                    ui_config.get_tooltip(tt.EDGE_THICKNESS, mr=True),
+                    "How thick should edges be?",
+                ]
+            ),
             html.P("(These values are given in pixels.)"),
-            html.H6([ui_config.get_tooltip(tt.REAL_EDGES), "Real edges"]),
+            html.H6(
+                [ui_config.get_tooltip(tt.REAL_EDGES, mr=True), "Real edges"]
+            ),
             dbc.InputGroup(
                 [
                     dbc.InputGroupText(html.Span("Default")),
@@ -424,7 +436,9 @@ def get_style_tab(node_centric):
                 size="sm",
                 style={"margin-bottom": "1em"},
             ),
-            html.H6([ui_config.get_tooltip(tt.FAKE_EDGES), "Fake edges"]),
+            html.H6(
+                [ui_config.get_tooltip(tt.FAKE_EDGES, mr=True), "Fake edges"]
+            ),
             dbc.InputGroup(
                 [
                     dbc.InputGroupText(html.Span("Default")),
