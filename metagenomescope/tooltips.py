@@ -50,11 +50,13 @@ PATHS = (
     "options turned off, should result in all paths being available.)"
 )
 
-PATHS_ZOOM = "If checked: zoom to show the elements within the selected path."
+PATHS_ZOOM = (
+    "If checked: when a path is selected, zoom to show the elements within it."
+)
 
 PATHS_TOAST = (
-    "If checked: show a dialog message with some details about the selected "
-    "path."
+    "If checked: when a path is selected, show a dialog message with some "
+    "details about it."
 )
 
 COLORS = (
