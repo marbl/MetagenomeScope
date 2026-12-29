@@ -11,8 +11,9 @@ DRAW = (
     '"Component(s), by size rank": specify a number (e.g. "1"), '
     'a list (e.g. "1, 2"), a range (e.g. "2 - 4"), or a half-open range '
     '(e.g. "2 -") to draw these components. (Components are sorted from '
-    "biggest to smallest, based on node count and breaking ties by edge "
-    f"count and total sequence length; #1 is the biggest.)"
+    "biggest to smallest [before decoupling], based on node count and "
+    "breaking ties by edge count and total sequence length; #1 is the "
+    "biggest.)"
     f"{LB}"
     '"Component(s), by node name": specify a node name or list of node '
     f"names to draw the components containing these nodes."
@@ -44,7 +45,9 @@ PATHS = (
     "currently drawn."
     f"{LB}"
     "(Note that, for now, the reverse-complementary version of a node or "
-    'edge does not count as "available" for paths spanning that node or edge.)'
+    'edge does not count as "available" for paths spanning that node or edge. '
+    'Drawing all components, with the "just nonredundant" and "decoupling" '
+    "options turned off, should result in all paths being available.)"
 )
 
 PATHS_ZOOM = "If checked: zoom to show the elements within the selected path."
@@ -56,10 +59,14 @@ PATHS_TOAST = (
 
 COLORS = (
     "These buttons change how nodes and edges are colored. "
-    '"Random" means we use random colors (making sure to keep '
-    "reverse-complementary nodes the same color -- same for "
-    'reverse-complementary edges), and "Uniform" '
-    "means we use the same colors for each. "
+    f"{LB}"
+    '"Random": we will use random colors (making sure to keep '
+    "reverse-complementary nodes X and -X the same color; we'll do the "
+    "same thing for reverse-complementary edges)."
+    f"{LB}"
+    '"Uniform": we will use the same colors for each node, and '
+    "the same colors for each edge."
+    f"{LB}"
     "We'll probably add more options here later..."
 )
 
@@ -82,7 +89,7 @@ FONT_SIZE = "Adjusts how big labels are."
 
 EXPAND_PATTERNS = (
     "If checked: patterns' boundaries will be expanded based on the sizes of "
-    "their descendants' labels."
+    "their descendant nodes' or patterns' labels."
 )
 
 SCREENSHOTS = (
@@ -118,9 +125,9 @@ DC = (
     f"{LB}"
     "This will make some edges (those that connect a shown and unshown node) "
     'impossible to draw in either orientation: these "invalidated" edges '
-    "will be drawn as being incident on the reverse-complement of this "
-    'undrawn node (which is drawn), with a special "direction" and '
-    "slightly-dashed style."
+    "will be drawn as being incident on the reverse-complement of their "
+    'unshown node (which *will* be shown), on the opposite side '
+    "(left or right) as usual and with a special slightly-dashed style."
 )
 
 PATTS = (
