@@ -1146,7 +1146,8 @@ MetagenomeScope is licensed under the
 [GNU GPL, version 3](https://www.gnu.org/copyleft/gpl.html).
 
 MetagenomeScope's code is distributed with
-[Bootstrap](https://getbootstrap.com/),
+[Bootstrap](https://getbootstrap.com/)
+(including [Popper.js](https://github.com/floating-ui/floating-ui/tree/v2.x)),
 [Bootstrap Icons](https://icons.getbootstrap.com/),
 [Cytoscape.js](https://js.cytoscape.org/),
 [layout-base](https://github.com/iVis-at-Bilkent/layout-base),
