@@ -408,7 +408,6 @@ def get_style_tab(node_centric):
                     "How thick should edges be?",
                 ]
             ),
-            html.P("(These values are given in pixels.)"),
             html.H6(
                 [ui_config.get_tooltip(tt.REAL_EDGES, mr=True), "Real edges"]
             ),
