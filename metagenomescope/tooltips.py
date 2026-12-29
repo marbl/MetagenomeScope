@@ -342,7 +342,12 @@ MAX_BINS = (
     "to be followed perfectly; Plotly may choose a different number of bins."
 )
 
-MAX_X = "Truncate the x-axis of the histogram to be \u2264 this value."
+MAX_X = (
+    "Truncates the x-axis of the histogram to "
+    "contain only values that are less than or equal to this value."
+    f"{LB}"
+    "This can be useful if there are big outlier(s) that you want to ignore."
+)
 
 SCALE = "Controls whether this axis' scale is linear or logarithmic."
 
