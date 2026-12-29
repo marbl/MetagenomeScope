@@ -218,7 +218,7 @@ REAL_EDGES = (
 
 FAKE_EDGES = (
     '"Fake edges" are created when a node X is split into two boundary nodes, '
-    '"X-L \u2192 X-R".'
+    '"X-L \u21e2 X-R".'
     f"{LB}"
     "By default these are drawn with a thick, sparsely-dashed style."
 )
