@@ -324,7 +324,7 @@ MARKER_SIZE = (
     "If the dot plot matrix between two sequences is very big, then this "
     "autoselected marker size may be small enough that matplotlib will not "
     "be able to show it. To avoid such cases, we round up the autoselected "
-    f"marker size to {PLACEHOLDER} (even if this may cause some overlap)."
+    f"marker size to {PLACEHOLDER}."
 )
 
 SPACE = (
