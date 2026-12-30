@@ -3084,8 +3084,14 @@ class AssemblyGraph(object):
                 raise UIError(f"{axis}-axis: No sequence given.")
             # lazy hack to remove whitespace:
             # https://stackoverflow.com/a/8270146
-            seqs = ["".join(other_seq.split())]
-            names = [chart_utils.trim_seq_name(seqs[0], is_seq=True)]
+            s = "".join(other_seq.split())
+            if len(s) == 0:
+                raise UIError(f"{axis}-axis: No sequence given.")
+            seqs = [s]
+            n = chart_utils.trim_seq_name(seqs[0], is_seq=True)
+            if showlens:
+                n += f" ({len(seqs[0]):,} nt)"
+            names = [n]
 
         return seqs, names
 
