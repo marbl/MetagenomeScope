@@ -3082,8 +3082,7 @@ class AssemblyGraph(object):
         else:
             if other_seq is None:
                 raise UIError(f"{axis}-axis: No sequence given.")
-            # lazy hack to remove whitespace:
-            # https://stackoverflow.com/a/8270146
+            # remove whitespace: https://stackoverflow.com/a/8270146
             s = "".join(other_seq.split())
             if len(s) == 0:
                 raise UIError(f"{axis}-axis: No sequence given.")
