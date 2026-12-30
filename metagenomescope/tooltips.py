@@ -303,16 +303,22 @@ KMER_SIZE = (
     "Smaller values can reveal more details, at the cost of showing more "
     "random matches between the sequences (resulting in more memory being "
     "needed)."
+    f"{LB}"
+    '"Autoselect" means that we will try to select a reasonable k-mer size '
+    "based on the lengths of your input sequences."
 )
 
 MARKER_SIZE = (
-    "Each dot (representing a match) will be drawn with this size."
+    "Each dot (representing a match) will be drawn with this size. "
     "Bigger sizes make the dots more visually obvious, but big enough sizes "
-    "can result in dots overlapping each other."
+    "can cause dots to overlap with each other."
     f"{LB}"
-    "By default, the autoselection method here will try to pick the biggest "
-    "size possible that will not cause overlap. This size may be rounded up "
-    "if it is very small."
+    '"Autoselect" means that we will try to pick the biggest '
+    "size possible that will not cause overlap. However! "
+    "If the dot plot matrix between two sequences is very big, then this "
+    "autoselected marker size may be small enough that matplotlib will not "
+    "be able to show it. To avoid such cases, we round up the autoselected "
+    f"marker size to {PLACEHOLDER} (even if this may cause some overlap)."
 )
 
 SPACE = (
@@ -321,6 +327,11 @@ SPACE = (
     f"{LB}"
     "This should be a value from 0 - 1, representing a fraction of the "
     "average plot width / height."
+)
+
+SHOW_LENGTHS = (
+    "Controls whether or not sequence lengths are shown in the plot's "
+    "axis labels."
 )
 
 ###############################################################################

@@ -14,6 +14,13 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
   application, in order to explain various parts of the interface
   ([#29](https://github.com/marbl/MetagenomeScope/issues/29)).
 
+- Add the option `Show lengths in axis labels?` to the dot plots dialog
+  ([#529](https://github.com/marbl/MetagenomeScope/issues/529)).
+
+  - Previously, sequence lengths were not shown when there were multiple
+    sequences drawn along an axis; now, they are shown by default (but you
+    can toggle this behavior as desired).
+
 ### Changed
 
 - Better abbreviations of sequence names in dot plot labels

@@ -7,7 +7,7 @@ from io import BytesIO
 from statistics import mean
 from dash import html
 from matplotlib import pyplot
-from . import ui_config, seq_utils, tooltips as tt
+from . import ui_utils, ui_config, seq_utils, tooltips as tt
 from .errors import WeirdError, UIError
 
 # turn off matplotlib warning: https://stackoverflow.com/a/74471578
@@ -773,6 +773,7 @@ def create_dot_plot(
     space=ui_config.SPACE_DEFAULT,
     ms=ui_config.MARKERSIZE_DEFAULT,
     autoselect_ms=True,
+    showlens=True,
 ):
 
     lens1 = [len(s) for s in seqs1]
@@ -841,26 +842,24 @@ def create_dot_plot(
                 # the top row, we have to take this into account in how we
                 # access the Axes object for this plot.
                 ax = axes[len(seqs2) - 1 - yi, xi]
-                wp.viz_spy(
-                    m,
-                    ax=ax,
-                    s1_name=names1[xi],
-                    s2_name=names2[yi],
-                    markersize=ms,
-                )
+                wp.viz_spy(m, ax=ax, markersize=ms)
 
                 # Adjust labels, and hide / recolor certain plot boundaries
                 # (aka spines)
                 if xi == 0:
-                    # Get rid of length & arrow in dot plot grids, for now
                     if len(seqs2) > 1:
                         # https://stackoverflow.com/questions/27671748#comment72696121_42743706
                         ax.set_ylabel(
                             names2[yi],
-                            fontsize=8,
+                            fontsize=ui_config.LABEL_FONTSIZE_GRID,
                             rotation=0,
                             ha="right",
                             va="center",
+                        )
+                    else:
+                        ax.set_ylabel(
+                            f"{names2[yi]} \u2192",
+                            fontsize=ui_config.LABEL_FONTSIZE_SOLO,
                         )
                 else:
                     ax.set_ylabel("")
@@ -874,14 +873,20 @@ def create_dot_plot(
 
                 if yi == 0:
                     if len(seqs1) > 1:
+                        # rotate the x-axis labels if there are multiple
                         # Align the endpoint of the label with the center of
                         # the subplot: https://stackoverflow.com/a/67459618
                         ax.set_xlabel(
                             names1[xi],
-                            fontsize=8,
+                            fontsize=ui_config.LABEL_FONTSIZE_GRID,
                             rotation=45,
                             ha="right",
                             rotation_mode="anchor",
+                        )
+                    else:
+                        ax.set_xlabel(
+                            f"{names1[xi]} \u2192",
+                            fontsize=ui_config.LABEL_FONTSIZE_SOLO,
                         )
                 else:
                     ax.set_xlabel("")
@@ -943,6 +948,16 @@ def create_dot_plot(
                             style={"font-weight": "bold"},
                         ),
                         f" {space:.4f}",
+                    ]
+                ),
+                ui_config.OPTIONS_SEP,
+                html.Span(
+                    [
+                        html.Span(
+                            "Show lengths?:",
+                            style={"font-weight": "bold"},
+                        ),
+                        f" {ui_utils.b2y(showlens)}",
                     ]
                 ),
             ],
