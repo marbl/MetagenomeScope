@@ -30,6 +30,9 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
   plots in the `Graph info` dialog
   ([#377](https://github.com/marbl/MetagenomeScope/issues/377)).
 
+- Slightly smaller font size for axis labels in the dot plots (for axes that
+  have only one sequence).
+
 - Since it is included in the Bootstrap JS bundle, link to Popper.js from the
   README and add its license to `metagenomescope/assets/vendor/licenses/`.
 
