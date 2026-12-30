@@ -768,6 +768,8 @@ def create_dot_plot(
     seqs2,
     names1,
     names2,
+    colors1,
+    colors2,
     k=ui_config.K_DEFAULT,
     autoselect_k=True,
     space=ui_config.SPACE_DEFAULT,
@@ -855,11 +857,13 @@ def create_dot_plot(
                             rotation=0,
                             ha="right",
                             va="center",
+                            color=colors2[yi],
                         )
                     else:
                         ax.set_ylabel(
                             f"{names2[yi]} \u2192",
                             fontsize=ui_config.LABEL_FONTSIZE_SOLO,
+                            color=colors2[yi],
                         )
                 else:
                     ax.set_ylabel("")
@@ -882,11 +886,13 @@ def create_dot_plot(
                             rotation=45,
                             ha="right",
                             rotation_mode="anchor",
+                            color=colors1[xi],
                         )
                     else:
                         ax.set_xlabel(
                             f"{names1[xi]} \u2192",
                             fontsize=ui_config.LABEL_FONTSIZE_SOLO,
+                            color=colors1[xi],
                         )
                 else:
                     ax.set_xlabel("")

@@ -3066,6 +3066,7 @@ class AssemblyGraph(object):
             else:
                 len_whitespace = " "
             names = []
+            colors = []
             for un in untrimmed_names:
                 # Lazy way to remove split node suffixes
                 obj = self.nodename2objs[un][0]
@@ -3079,6 +3080,7 @@ class AssemblyGraph(object):
                         t = "???"
                     n += f"{len_whitespace}({t} nt)"
                 names.append(n)
+                colors.append(cy_config.RANDOM_COLORS[obj.rand_idx])
         else:
             if other_seq is None:
                 raise UIError(f"{axis}-axis: No sequence given.")
@@ -3091,8 +3093,9 @@ class AssemblyGraph(object):
                 n += f" ({len(s):,} nt)"
             seqs = [s]
             names = [n]
+            colors = ["#000000"]
 
-        return seqs, names
+        return seqs, names, colors
 
     def create_dot_plot(
         self,
@@ -3196,10 +3199,10 @@ class AssemblyGraph(object):
         showlens = True if showlens == ui_config.SHOW_LENGTHS_YES else False
         logging.debug("  ...Done. Getting sequences...")
 
-        seqs1, names1 = self._get_seqs(
+        seqs1, names1, colors1 = self._get_seqs(
             type1, graphseq1, otherseq1, 1, showlens=showlens
         )
-        seqs2, names2 = self._get_seqs(
+        seqs2, names2, colors2 = self._get_seqs(
             type2, graphseq2, otherseq2, 2, showlens=showlens
         )
         logging.debug("  ...Done. Creating and drawing plot(s)...")
@@ -3209,6 +3212,8 @@ class AssemblyGraph(object):
             seqs2,
             names1,
             names2,
+            colors1,
+            colors2,
             k=k,
             autoselect_k=autoselect_k,
             ms=ms,
