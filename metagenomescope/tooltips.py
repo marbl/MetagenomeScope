@@ -342,7 +342,7 @@ SHOW_LENGTHS = (
 
 COLORCODE = (
     "Controls whether or not node names / lengths in the axis labels are "
-    "given their assigned random color."
+    "color-coded by their assigned random color in the graph visualization."
     f"{LB}"
     "(The goal of this is to make it easier to see at a glance which nodes "
     "are which, but if you don't like how that looks then you can turn this "
