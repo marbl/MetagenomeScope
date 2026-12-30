@@ -978,7 +978,8 @@ def create_dot_plot(
                     ]
                 ),
             ],
-            className="font-monospace small",
+            className="font-monospace",
+            style={"font-size": "0.8em"},
         ),
     ]
 
