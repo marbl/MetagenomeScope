@@ -33,7 +33,7 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
 - Slightly smaller font size for axis labels in the dot plots (for axes that
   have only one sequence).
 
-- When starting MetagenomeScope's command-line execution, refer to flag values
+- When starting MetagenomeScope's command-line program, refer to flag values
   using `Yes`/`No` instead of `True`/`False`.
 
 - Since it is included in the Bootstrap JS bundle, link to Popper.js from the
