@@ -1,7 +1,7 @@
 import pytest
 from metagenomescope.errors import UIError
 from metagenomescope.graph import AssemblyGraph
-from metagenomescope import ui_config
+from metagenomescope import ui_config, cy_config
 
 
 def test_init():
@@ -15,14 +15,20 @@ def test_init():
     assert ag.has_seqs
 
 
+def color(ag, n):
+    # given asm graph & node name, find random color
+    return cy_config.RANDOM_COLORS[ag.get_only_node(n).rand_idx]
+
+
 def test_get_seqs_graph_seq_just_one():
     ag = AssemblyGraph(
         "metagenomescope/tests/input/sample1.gfa",
         fasta_fp="metagenomescope/tests/input/sample1.fa",
     )
-    assert ag._get_seqs(ui_config.GRAPH_SEQ, "1", None, 1, True) == (
+    assert ag._get_seqs(ui_config.GRAPH_SEQ, "1", None, 1, True, True) == (
         ["CGATGCAA"],
         ["1 (8 nt)"],
+        [color(ag, "1")],
     )
 
 
@@ -34,7 +40,10 @@ def test_get_seqs_graph_seq_multi():
     assert ag._get_seqs(ui_config.GRAPH_SEQ, "1, -1,2", None, 1, True) == (
         ["CGATGCAA", "TTGCATCG", "TGCAAAGTAC"],
         ["1\n(8 nt)", "-1\n(8 nt)", "2\n(10 nt)"],
+        [color(ag, "1"), color(ag, "-1"), color(ag, "2")],
     )
+    # while we're at it...
+    assert color(ag, "1") == color(ag, "-1")
 
 
 def test_get_seqs_graph_seq_multi_no_lengths():
@@ -45,6 +54,7 @@ def test_get_seqs_graph_seq_multi_no_lengths():
     assert ag._get_seqs(ui_config.GRAPH_SEQ, "1, -1,2", None, 1, False) == (
         ["CGATGCAA", "TTGCATCG", "TGCAAAGTAC"],
         ["1", "-1", "2"],
+        [color(ag, "1"), color(ag, "-1"), color(ag, "2")],
     )
 
 
@@ -56,6 +66,7 @@ def test_get_seqs_other_seq_just_one():
     assert ag._get_seqs(ui_config.OTHER_SEQ, None, "ACGT", 1, True) == (
         ["ACGT"],
         ["$ACGT$ (4 nt)"],
+        [ui_config.DEFAULT_LABEL_COLOR],
     )
 
 
@@ -69,6 +80,7 @@ def test_get_seqs_other_seq_just_one_name_trimmed():
     ) == (
         ["ACGTACGTACGTACGT"],
         ["$ACGTACGT$... (16 nt)"],
+        [ui_config.DEFAULT_LABEL_COLOR],
     )
 
 
@@ -82,6 +94,7 @@ def test_get_seqs_other_seq_just_one_name_trimmed_no_lengths():
     ) == (
         ["ACGTACGTACGTACGT"],
         ["$ACGTACGT$..."],
+        [ui_config.DEFAULT_LABEL_COLOR],
     )
 
 

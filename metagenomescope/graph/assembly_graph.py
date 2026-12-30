@@ -3011,7 +3011,13 @@ class AssemblyGraph(object):
             raise WeirdError("No sequences given")
 
     def _get_seqs(
-        self, seq_type, graph_seq, other_seq, seq_num, showlens, colorcode
+        self,
+        seq_type,
+        graph_seq,
+        other_seq,
+        seq_num,
+        showlens=True,
+        colorcode=True,
     ):
         """Returns sequences for a dot plot.
 
