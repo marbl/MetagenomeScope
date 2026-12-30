@@ -776,6 +776,7 @@ def create_dot_plot(
     ms=ui_config.MARKERSIZE_DEFAULT,
     autoselect_ms=True,
     showlens=True,
+    colorcode=True,
 ):
 
     lens1 = [len(s) for s in seqs1]
@@ -966,8 +967,18 @@ def create_dot_plot(
                         f" {ui_utils.b2y(showlens)}",
                     ]
                 ),
+                ui_config.OPTIONS_SEP,
+                html.Span(
+                    [
+                        html.Span(
+                            "Color-code node names?:",
+                            style={"font-weight": "bold"},
+                        ),
+                        f" {ui_utils.b2y(colorcode)}",
+                    ]
+                ),
             ],
-            className="font-monospace",
+            className="font-monospace small",
         ),
     ]
 

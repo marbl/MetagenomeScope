@@ -328,11 +328,17 @@ MARKERSIZE_MANUAL = "manual"
 SHOW_LENGTHS_YES = "yes"
 SHOW_LENGTHS_NO = "no"
 
-# set to a reasonable approximation of nine plus ten
+# whether or not to colorcode node labels in the dot plot
+COLORCODE_YES = "yes"
+COLORCODE_NO = "no"
+# used when colorcoding is off, or for "other" sequences
+DEFAULT_LABEL_COLOR = "#000000"
+
 K_DEFAULT = 21
 MARKERSIZE_DEFAULT = 0.1
 SPACE_DEFAULT = 0
 SHOW_LENGTHS_DEFAULT = SHOW_LENGTHS_YES
+COLORCODE_DEFAULT = COLORCODE_YES
 
 # There is some witchcraft associated with this; see the commit message for
 # https://github.com/marbl/MetagenomeScope/commit/89678c470b58facb8ac69a9824a8654730128dcb

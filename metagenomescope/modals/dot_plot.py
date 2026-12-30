@@ -352,6 +352,43 @@ def get_modal_body():
                                 ],
                                 size="sm",
                             ),
+                            ui_config.OPTIONS_SEP,
+                            dbc.InputGroup(
+                                [
+                                    dbc.InputGroupText(
+                                        [
+                                            ui_config.get_tooltip(
+                                                tt.COLORCODE,
+                                                mr=True,
+                                            ),
+                                            "Color-code node names?",
+                                        ],
+                                        className="input-group-text-next-to-radio-button-group",
+                                    ),
+                                    html.Div(
+                                        dbc.RadioItems(
+                                            options=[
+                                                {
+                                                    "label": "Yes",
+                                                    "value": ui_config.COLORCODE_YES,
+                                                },
+                                                {
+                                                    "label": "No",
+                                                    "value": ui_config.COLORCODE_NO,
+                                                },
+                                            ],
+                                            value=ui_config.COLORCODE_DEFAULT,
+                                            className="btn-group",
+                                            inputClassName="btn-check",
+                                            labelClassName="btn btn-sm btn-outline-dark",
+                                            labelCheckedClassName="active",
+                                            id="dotPlotColorcode",
+                                        ),
+                                        className="btn-opt-group",
+                                    ),
+                                ],
+                                size="sm",
+                            ),
                             html.Div(
                                 id="dotPlotParameterNotes",
                                 style={"margin-top": "1em"},
