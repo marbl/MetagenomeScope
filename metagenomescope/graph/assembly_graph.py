@@ -3087,10 +3087,10 @@ class AssemblyGraph(object):
             s = "".join(other_seq.split())
             if len(s) == 0:
                 raise UIError(f"{axis}-axis: No sequence given.")
-            seqs = [s]
-            n = chart_utils.trim_seq_name(seqs[0], is_seq=True)
+            n = chart_utils.trim_seq_name(s, is_seq=True)
             if showlens:
-                n += f" ({len(seqs[0]):,} nt)"
+                n += f" ({len(s):,} nt)"
+            seqs = [s]
             names = [n]
 
         return seqs, names
