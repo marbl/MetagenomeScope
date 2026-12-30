@@ -31,6 +31,9 @@ DRAW = (
 SEARCH = (
     'Specify a node name (e.g. "6") or list of node names (e.g. "6, 7") to '
     "search for these nodes."
+    f"{LB}"
+    "This is an exact search; you need to specify the node name(s) as they "
+    "were given in your input graph."
 )
 
 SELECTED = (
