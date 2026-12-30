@@ -319,7 +319,8 @@ MARKER_SIZE = (
     "can cause dots to overlap with each other."
     f"{LB}"
     '"Autoselect" means that we will try to pick the biggest '
-    "size possible that will not cause overlap. However! "
+    "size possible that will not cause overlap. (There might still be some "
+    "overlap.) "
     "If the dot plot matrix between two sequences is very big, then this "
     "autoselected marker size may be small enough that matplotlib will not "
     "be able to show it. To avoid such cases, we round up the autoselected "
