@@ -239,7 +239,12 @@ def get_modal_body():
                                     dbc.InputGroupText(
                                         [
                                             ui_config.get_tooltip(
-                                                tt.MARKER_SIZE,
+                                                tt.MARKER_SIZE.replace(
+                                                    tt.PLACEHOLDER,
+                                                    str(
+                                                        ui_config.MIN_MARKERSIZE
+                                                    ),
+                                                ),
                                                 mr=True,
                                             ),
                                             "Marker size",
@@ -306,6 +311,43 @@ def get_modal_body():
                                         id="dotPlotSpace",
                                         value=ui_config.SPACE_DEFAULT,
                                         className="short-num-input",
+                                    ),
+                                ],
+                                size="sm",
+                            ),
+                            ui_config.OPTIONS_SEP,
+                            dbc.InputGroup(
+                                [
+                                    dbc.InputGroupText(
+                                        [
+                                            ui_config.get_tooltip(
+                                                tt.SHOW_LENGTHS,
+                                                mr=True,
+                                            ),
+                                            "Show lengths in axis labels?",
+                                        ],
+                                        className="input-group-text-next-to-radio-button-group",
+                                    ),
+                                    html.Div(
+                                        dbc.RadioItems(
+                                            options=[
+                                                {
+                                                    "label": "Yes",
+                                                    "value": ui_config.SHOW_LENGTHS_YES,
+                                                },
+                                                {
+                                                    "label": "No",
+                                                    "value": ui_config.SHOW_LENGTHS_NO,
+                                                },
+                                            ],
+                                            value=ui_config.SHOW_LENGTHS_DEFAULT,
+                                            className="btn-group",
+                                            inputClassName="btn-check",
+                                            labelClassName="btn btn-sm btn-outline-dark",
+                                            labelCheckedClassName="active",
+                                            id="dotPlotShowLengths",
+                                        ),
+                                        className="btn-opt-group",
                                     ),
                                 ],
                                 size="sm",

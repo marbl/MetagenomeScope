@@ -3010,7 +3010,7 @@ class AssemblyGraph(object):
             # if no seqs given, the UI elements for this should be hidden
             raise WeirdError("No sequences given")
 
-    def _get_seqs(self, seq_type, graph_seq, other_seq, seq_num):
+    def _get_seqs(self, seq_type, graph_seq, other_seq, seq_num, showlens):
         """Returns sequences for a dot plot.
 
         Parameters
@@ -3030,6 +3030,9 @@ class AssemblyGraph(object):
 
         seq_num: int
             1 (x-axis) or 2 (y-axis). Currently just used for error messages.
+
+        showlens: bool
+            If True, include lengths in sequence names; if False, don't.
 
         Returns
         -------
@@ -3056,18 +3059,38 @@ class AssemblyGraph(object):
                 graph_seq, preserve_order=True
             )
             seqs = [self.seq_holder.get_seq(n) for n in untrimmed_names]
-            # Lazy way to remove split node suffixes
-            names = [
-                chart_utils.trim_seq_name(self.nodename2objs[n][0].basename)
-                for n in untrimmed_names
-            ]
+            # if there are multiple seqs along this axis of the plot, lengths
+            # are separated by a newline. if just one seq, use a normal space
+            if len(seqs) > 1:
+                len_whitespace = "\n"
+            else:
+                len_whitespace = " "
+            names = []
+            for un in untrimmed_names:
+                # Lazy way to remove split node suffixes
+                obj = self.nodename2objs[un][0]
+                n = chart_utils.trim_seq_name(obj.basename)
+                # show sequence lengths if asked for
+                if showlens:
+                    if "length" in obj.data:
+                        t = f'{obj.data["length"]:,}'
+                    else:
+                        # shouldn't happen, but...
+                        t = "???"
+                    n += f"{len_whitespace}({t} nt)"
+                names.append(n)
         else:
             if other_seq is None:
                 raise UIError(f"{axis}-axis: No sequence given.")
-            # lazy hack to remove whitespace:
-            # https://stackoverflow.com/a/8270146
-            seqs = ["".join(other_seq.split())]
-            names = [chart_utils.trim_seq_name(seqs[0], is_seq=True)]
+            # remove whitespace: https://stackoverflow.com/a/8270146
+            s = "".join(other_seq.split())
+            if len(s) == 0:
+                raise UIError(f"{axis}-axis: No sequence given.")
+            n = chart_utils.trim_seq_name(s, is_seq=True)
+            if showlens:
+                n += f" ({len(s):,} nt)"
+            seqs = [s]
+            names = [n]
 
         return seqs, names
 
@@ -3084,6 +3107,7 @@ class AssemblyGraph(object):
         space=ui_config.SPACE_DEFAULT,
         mstype=ui_config.MARKERSIZE_AUTO,
         ms=ui_config.MARKERSIZE_DEFAULT,
+        showlens=ui_config.SHOW_LENGTHS_DEFAULT,
     ):
         """Creates a dot plot of two sequences.
 
@@ -3119,6 +3143,10 @@ class AssemblyGraph(object):
 
         ms: str
             Value of the manual marker size input.
+
+        showlens: str
+            Indicates whether or not to show sequence lengths in the axis
+            labels. Should be one of {SHOW_LENGTHS_YES, SHOW_LENGTHS_NO}.
 
         Returns
         -------
@@ -3163,10 +3191,17 @@ class AssemblyGraph(object):
             )
         else:
             autoselect_ms = True
+
+        # just turn the YES / NO thing into a bool
+        showlens = True if showlens == ui_config.SHOW_LENGTHS_YES else False
         logging.debug("  ...Done. Getting sequences...")
 
-        seqs1, names1 = self._get_seqs(type1, graphseq1, otherseq1, 1)
-        seqs2, names2 = self._get_seqs(type2, graphseq2, otherseq2, 2)
+        seqs1, names1 = self._get_seqs(
+            type1, graphseq1, otherseq1, 1, showlens=showlens
+        )
+        seqs2, names2 = self._get_seqs(
+            type2, graphseq2, otherseq2, 2, showlens=showlens
+        )
         logging.debug("  ...Done. Creating and drawing plot(s)...")
 
         fig_b64_s, param_html = chart_utils.create_dot_plot(
@@ -3179,6 +3214,7 @@ class AssemblyGraph(object):
             ms=ms,
             autoselect_ms=autoselect_ms,
             space=space,
+            showlens=showlens,
         )
         logging.debug("  ...Done.")
         return fig_b64_s, param_html

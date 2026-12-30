@@ -324,10 +324,15 @@ K_MANUAL = "manual"
 MARKERSIZE_AUTO = "auto"
 MARKERSIZE_MANUAL = "manual"
 
+# whether or not to show seq lengths in the axis labels of the dot plot
+SHOW_LENGTHS_YES = "yes"
+SHOW_LENGTHS_NO = "no"
+
 # set to a reasonable approximation of nine plus ten
 K_DEFAULT = 21
-SPACE_DEFAULT = 0
 MARKERSIZE_DEFAULT = 0.1
+SPACE_DEFAULT = 0
+SHOW_LENGTHS_DEFAULT = SHOW_LENGTHS_YES
 
 # There is some witchcraft associated with this; see the commit message for
 # https://github.com/marbl/MetagenomeScope/commit/89678c470b58facb8ac69a9824a8654730128dcb
@@ -347,6 +352,10 @@ INTERNAL_SPINE_COLOR = "#bbb"
 # writing matplotlib reports the z-order of the outer spines as 2.5, so this
 # value seems to work well.
 INTERNAL_SPINE_ZORDER = 2.2
+
+# font sizes of axis labels
+LABEL_FONTSIZE_GRID = 8
+LABEL_FONTSIZE_SOLO = 15
 
 ###############################################################################
 # Component size rank selection
