@@ -961,7 +961,7 @@ def create_dot_plot(
                 html.Span(
                     [
                         html.Span(
-                            "Show lengths?:",
+                            "Show lengths in axis labels?:",
                             style={"font-weight": "bold"},
                         ),
                         f" {ui_utils.b2y(showlens)}",
