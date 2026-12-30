@@ -36,7 +36,8 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
   ([#377](https://github.com/marbl/MetagenomeScope/issues/377)).
 
 - Slightly smaller font size for axis labels in the dot plots (for axes that
-  have only one sequence).
+  have only one sequence), and smaller font size for the
+  `Parameters used for this plot` values.
 
 - When starting MetagenomeScope's command-line program, refer to flag values
   using `Yes`/`No` instead of `True`/`False`.
