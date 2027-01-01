@@ -253,6 +253,7 @@ DEFAULT_PATH_SETTINGS = [PATH_SETTINGS_ZOOM, PATH_SETTINGS_TOAST]
 # HTML separators
 ###############################################################################
 
+PARAM_LIST_SEP = html.Span(" / ")
 OPTIONS_SEP = html.Div(style={"margin-top": "0.3em"})
 MEDIUM_SEP = html.Div(style={"margin-top": "0.7em"})
 BIGGER_SEP = html.Div(style={"margin-top": "1em"})
@@ -306,9 +307,8 @@ NO_COMPONENTS_SELECTED_MSG = html.Span(
 
 # html used to represent this parameter, because of course i gotta italicize
 # the "k" who do you think i am
-KMER_TEXT = html.Span(
-    [html.Span("k", style={"font-style": "italic"}), "-mer size"]
-)
+K_TEXT = html.Span("k", style={"font-style": "italic"})
+KMER_TEXT = html.Span([K_TEXT, "-mer size"])
 
 # Is the user specifying a sequence name in the FASTA file, or giving an
 # arbitrary sequence?

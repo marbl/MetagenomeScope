@@ -932,13 +932,13 @@ def create_dot_plot(
                 html.Span(
                     [
                         html.Span(
-                            [ui_config.KMER_TEXT, ":"],
+                            [ui_config.K_TEXT, ":"],
                             style={"font-weight": "bold"},
                         ),
                         f" {k:,}",
                     ]
                 ),
-                ui_config.OPTIONS_SEP,
+                ui_config.PARAM_LIST_SEP,
                 html.Span(
                     [
                         html.Span(
@@ -947,31 +947,31 @@ def create_dot_plot(
                         f" {ms:.4f}",
                     ]
                 ),
-                ui_config.OPTIONS_SEP,
+                ui_config.PARAM_LIST_SEP,
                 html.Span(
                     [
                         html.Span(
-                            "Space between plots:",
+                            "Spacing:",
                             style={"font-weight": "bold"},
                         ),
                         f" {space:.4f}",
                     ]
                 ),
-                ui_config.OPTIONS_SEP,
+                ui_config.PARAM_LIST_SEP,
                 html.Span(
                     [
                         html.Span(
-                            "Show lengths in axis labels?:",
+                            "Show lengths?:",
                             style={"font-weight": "bold"},
                         ),
                         f" {ui_utils.b2y(showlens)}",
                     ]
                 ),
-                ui_config.OPTIONS_SEP,
+                ui_config.PARAM_LIST_SEP,
                 html.Span(
                     [
                         html.Span(
-                            "Color-code node names?:",
+                            "Color-code names?:",
                             style={"font-weight": "bold"},
                         ),
                         f" {ui_utils.b2y(colorcode)}",
