@@ -14,6 +14,7 @@ from .. import (
     ui_utils,
     seq_utils,
     path_utils,
+    data_utils,
     name_utils,
     misc_utils,
     chart_utils,
@@ -159,8 +160,12 @@ class AssemblyGraph(object):
 
         self.node_data_filename = node_data_fp
         self.node_data_basename = misc_utils.get_basename_if_fp(node_data_fp)
+        self.node_data_df = None
+
         self.edge_data_filename = edge_data_fp
         self.edge_data_basename = misc_utils.get_basename_if_fp(edge_data_fp)
+        self.edge_data_df = None
+
         self.data_files_are_tsv = dtsv
 
         self.agp_filename = agp_fp
@@ -479,6 +484,12 @@ class AssemblyGraph(object):
                 f'  Loading input node data file "{self.node_data_basename}"'
                 "..."
             )
+            self.node_data_df = data_utils.load(
+                self.node_data_filename,
+                dtsv=self.data_files_are_tsv,
+                node=True,
+            )
+            logger.info(self.node_data_df.columns)
             logger.info("  ... j/k not implemented yet")
 
         if self.edge_data_filename is not None:
@@ -486,6 +497,12 @@ class AssemblyGraph(object):
                 f'  Loading input edge data file "{self.edge_data_basename}"'
                 "..."
             )
+            self.edge_data_df = data_utils.load(
+                self.edge_data_filename,
+                dtsv=self.data_files_are_tsv,
+                node=False,
+            )
+            logger.info(self.edge_data_df.columns)
             logger.info("  ... j/k not implemented yet")
 
         # Process paths, if given.
