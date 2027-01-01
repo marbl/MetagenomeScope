@@ -31,6 +31,22 @@ from . import __version__, defaults, descs, config
     help=descs.FASTA,
 )
 @click.option(
+    "-n",
+    "--node-data",
+    type=click.Path(exists=True, dir_okay=False, readable=True),
+    default=None,
+    required=False,
+    help=descs.NODE_DATA,
+)
+@click.option(
+    "-e",
+    "--edge-data",
+    type=click.Path(exists=True, dir_okay=False, readable=True),
+    default=None,
+    required=False,
+    help=descs.EDGE_DATA,
+)
+@click.option(
     "-a",
     "--agp",
     type=click.Path(exists=True, dir_okay=False, readable=True),
@@ -77,6 +93,13 @@ from . import __version__, defaults, descs, config
     help=descs.DECOMP,
 )
 @click.option(
+    "--dtsv/--no-dtsv",
+    is_flag=True,
+    default=defaults.DTSV,
+    show_default=True,
+    help=descs.DTSV,
+)
+@click.option(
     "--dcheck/--no-dcheck",
     is_flag=True,
     default=defaults.DCHECK,
@@ -115,12 +138,15 @@ from . import __version__, defaults, descs, config
 def run_script(
     graph: str,
     fasta: str,
+    node_data: str,
+    edge_data: str,
     agp: str,
     vtsv: str,
     info: str,
     port: int,
     rmdup: str,
     decomp: bool,
+    dtsv: bool,
     dcheck: bool,
     debug: bool,
     verbose: bool,
@@ -147,12 +173,15 @@ def run_script(
             "Settings:",
             f"Graph file: {graph}",
             f"FASTA file: {fasta}",
+            f"Node data file: {node_data}",
+            f"Edge data file: {edge_data}",
             f"AGP file: {agp}",
             f"Verkko paths TSV file: {vtsv}",
             f"Flye info file: {info}",
             f"Port: {port}",
             f"Remove parallel edges?: {config.RMDUP2HR[rmdup]}",
             f"Decomp?: {b2y(decomp)}",
+            f"Treat data files as TSV?: {b2y(dtsv)}",
             f"Post-decomp check?: {b2y(dcheck)}",
             f"Debug mode?: {b2y(debug)}",
             f"Verbose?: {b2y(verbose)}",
@@ -167,11 +196,14 @@ def run_script(
     run(
         graph=graph,
         fasta=fasta,
+        node_data=node_data,
+        edge_data=edge_data,
         agp=agp,
         vtsv=vtsv,
         flye_info=info,
         port=port,
         rmdup=rmdup,
+        dtsv=dtsv,
         debug=debug,
         decomp=decomp,
         dcheck=dcheck,

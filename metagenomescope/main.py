@@ -39,11 +39,14 @@ from .errors import UIError, WeirdError
 def run(
     graph: str = None,
     fasta: str = None,
+    node_data: str = None,
+    edge_data: str = None,
     agp: str = None,
     vtsv: str = None,
     flye_info: str = None,
     port: int = defaults.PORT,
     rmdup: str = defaults.RMDUP,
+    dtsv: bool = defaults.DTSV,
     debug: bool = defaults.DEBUG,
     decomp: bool = defaults.DECOMP,
     dcheck: bool = defaults.DCHECK,
@@ -56,10 +59,16 @@ def run(
     graph: str
         Path to the assembly graph to be visualized.
 
-    fasta: str
+    fasta: str or None
         Path to a FASTA file describing node sequences. Eventually this
         will support edge sequences in DOT files, etc., probably.
         (Optional.)
+
+    node_data: str or None
+        Path to a CSV file describing node metadata. (Optional.)
+
+    edge_data: str or None
+        Path to a CSV file describing edge metadata. (Optional.)
 
     agp: str or None
         Path to an AGP file describing paths of nodes/edges in the graph.
@@ -78,6 +87,9 @@ def run(
 
     rmdup: str
         Indicates whether or not to remove parallel edges.
+
+    dtsv: bool
+        If True, treat node / edge data files as TSV instead of CSV.
 
     debug: bool
         If True, run Dash in debug mode. See https://dash.plotly.com/devtools.
@@ -110,10 +122,13 @@ def run(
     ag = AssemblyGraph(
         graph,
         fasta_fp=fasta,
+        node_data_fp=node_data,
+        edge_data_fp=edge_data,
         agp_fp=agp,
         verkko_tsv_fp=vtsv,
         flye_info_fp=flye_info,
         rmdup=rmdup,
+        dtsv=dtsv,
         run_decomposition=decomp,
         sanity_check_post_decomposition=dcheck,
     )

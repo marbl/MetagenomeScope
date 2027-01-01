@@ -1,4 +1,5 @@
 PORT = 8050
+DTSV = False
 RMDUP = "gfaonly"
 VERBOSE = False
 QUIET = False
