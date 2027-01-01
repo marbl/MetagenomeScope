@@ -166,6 +166,6 @@ RMDUP_OPTIONS = [
 ]
 RMDUP2HR = {
     RMDUP_GFAONLY: "only for GFA files",
-    RMDUP_YES: "True",
-    RMDUP_NO: "False",
+    RMDUP_YES: "Yes",
+    RMDUP_NO: "No",
 }

@@ -14,6 +14,18 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
   application, in order to explain various parts of the interface
   ([#29](https://github.com/marbl/MetagenomeScope/issues/29)).
 
+- Add the option `Show lengths in axis labels?` to the dot plot dialog, and
+  turn it on by default
+  ([#529](https://github.com/marbl/MetagenomeScope/issues/529)).
+
+  - Previously, sequence lengths were not shown when there were multiple
+    sequences drawn along an axis; now, they are always shown by default (but
+    you can toggle this behavior as desired).
+
+- Add the option `Color-code node names?` to the dot plot dialog, and turn it
+  on by default
+  ([#532](https://github.com/marbl/MetagenomeScope/issues/532)).
+
 ### Changed
 
 - Better abbreviations of sequence names in dot plot labels
@@ -23,10 +35,22 @@ this format is adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1
   plots in the `Graph info` dialog
   ([#377](https://github.com/marbl/MetagenomeScope/issues/377)).
 
+- Slightly smaller font size for axis labels in the dot plots (for axes that
+  have only one sequence), and smaller font size for the
+  `Parameters used for this plot` values.
+
+- When starting MetagenomeScope's command-line program, refer to flag values
+  using `Yes`/`No` instead of `True`/`False`.
+
 - Since it is included in the Bootstrap JS bundle, link to Popper.js from the
   README and add its license to `metagenomescope/assets/vendor/licenses/`.
 
 - Various improvements to the documentation and code.
+
+### Fixed
+
+- Better error handling when specifying an empty sequence in the dot plot
+  dialog.
 
 
 ## [v1.4.0] - 2026-12-16 - Sequences, decoupling, styles, speed

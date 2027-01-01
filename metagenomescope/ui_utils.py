@@ -1599,3 +1599,7 @@ def fail_flush(curr_toasts, error_name, err):
 
 def update_n_clicks(nc):
     return nc + 1 if nc is not None else 1
+
+
+def b2y(b):
+    return "Yes" if b else "No"

@@ -31,6 +31,9 @@ DRAW = (
 SEARCH = (
     'Specify a node name (e.g. "6") or list of node names (e.g. "6, 7") to '
     "search for these nodes."
+    f"{LB}"
+    "This is an exact search; you need to specify the node name(s) as they "
+    "were given in your input graph."
 )
 
 SELECTED = (
@@ -50,11 +53,13 @@ PATHS = (
     "options turned off, should result in all paths being available.)"
 )
 
-PATHS_ZOOM = "If checked: zoom to show the elements within the selected path."
+PATHS_ZOOM = (
+    "If checked: when a path is selected, zoom to show the elements within it."
+)
 
 PATHS_TOAST = (
-    "If checked: show a dialog message with some details about the selected "
-    "path."
+    "If checked: when a path is selected, show a dialog message with some "
+    "details about it."
 )
 
 COLORS = (
@@ -275,7 +280,7 @@ AUTOFILL_1_2 = (
 AUTOFILL_BUBBLE = (
     "If a bubble is selected: show a dot plot comparing the two longest paths "
     "through this bubble. By default, the longest path goes on the x-axis, "
-    "and the second longest path goes on the y-axis."
+    "and the second-longest path goes on the y-axis."
 )
 
 AUTOFILL_PATH = (
@@ -303,16 +308,23 @@ KMER_SIZE = (
     "Smaller values can reveal more details, at the cost of showing more "
     "random matches between the sequences (resulting in more memory being "
     "needed)."
+    f"{LB}"
+    '"Autoselect" means that we will try to select a reasonable k-mer size '
+    "based on the lengths of your input sequences."
 )
 
 MARKER_SIZE = (
-    "Each dot (representing a match) will be drawn with this size."
+    "Each dot (representing a match) will be drawn with this size. "
     "Bigger sizes make the dots more visually obvious, but big enough sizes "
-    "can result in dots overlapping each other."
+    "can cause dots to overlap with each other."
     f"{LB}"
-    "By default, the autoselection method here will try to pick the biggest "
-    "size possible that will not cause overlap. This size may be rounded up "
-    "if it is very small."
+    '"Autoselect" means that we will try to pick the biggest '
+    "size possible that will not cause overlap. (There might still be some "
+    "overlap.) "
+    "If the dot plot matrix between two sequences is very big, then this "
+    "autoselected marker size may be small enough that matplotlib will not "
+    "be able to show it. To avoid such cases, we round up the autoselected "
+    f"marker size to {PLACEHOLDER}."
 )
 
 SPACE = (
@@ -321,6 +333,20 @@ SPACE = (
     f"{LB}"
     "This should be a value from 0 - 1, representing a fraction of the "
     "average plot width / height."
+)
+
+SHOW_LENGTHS = (
+    "Controls whether or not sequence lengths are shown in the plot's "
+    "axis labels."
+)
+
+COLORCODE = (
+    "Controls whether or not node names / lengths in the axis labels are "
+    "color-coded by their assigned random color in the graph visualization."
+    f"{LB}"
+    "(The goal of this is to make it easier to see at a glance which nodes "
+    "are which, but if you don't like how that looks then you can turn this "
+    "off.)"
 )
 
 ###############################################################################
@@ -342,7 +368,12 @@ MAX_BINS = (
     "to be followed perfectly; Plotly may choose a different number of bins."
 )
 
-MAX_X = "Truncate the x-axis of the histogram to be \u2264 this value."
+MAX_X = (
+    "Truncates the x-axis of the histogram to "
+    "contain only values that are less than or equal to this value."
+    f"{LB}"
+    "This can be useful if there are big outlier(s) that you want to ignore."
+)
 
 SCALE = "Controls whether this axis' scale is linear or logarithmic."
 

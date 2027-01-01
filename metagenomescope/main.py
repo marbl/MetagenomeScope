@@ -456,7 +456,6 @@ def run(
                             ag.basename,
                             className="font-monospace",
                             style={
-                                "margin-top": "2em",
                                 # If the user passes in a graph with a really
                                 # long filename, split it over multiple lines.
                                 # There are multiple ways to do this in CSS but
@@ -1159,13 +1158,14 @@ def run(
                                 ),
                             ],
                         ),
-                        ctrl_sep,
                     ],
                     id="innerControlsDivForBorder",
                     style={
                         "border-right": f"{css_config.CONTROLS_BORDER_THICKNESS} solid {css_config.CONTROLS_BORDER_COLOR}",
                         "background-color": css_config.CONTROLS_BG_COLOR,
                         "width": "100%",
+                        "padding-bottom": "1.5em",
+                        "padding-top": "3em",
                     },
                 ),
                 id="controls",
@@ -2886,6 +2886,8 @@ def run(
             State("dotPlotSpace", "value"),
             State("dotPlotMarkerSizeType", "value"),
             State("dotPlotMarkerSize", "value"),
+            State("dotPlotShowLengths", "value"),
+            State("dotPlotColorcode", "value"),
             # if the user presses enter on any of these text inputs, update the
             # plot. this limits the need to manually click on stuff
             Input("dp1GraphSeq", "n_submit"),
@@ -2917,6 +2919,8 @@ def run(
             space,
             mstype,
             ms,
+            showlens,
+            colorcode,
             nsg1,
             nsg2,
             nsk,
@@ -2938,6 +2942,8 @@ def run(
                     space=space,
                     mstype=mstype,
                     ms=ms,
+                    showlens=showlens,
+                    colorcode=colorcode,
                 )
             except UIError as err:
                 logging.debug("...Ran into an error.")

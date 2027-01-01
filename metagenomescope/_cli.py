@@ -165,6 +165,7 @@ def run_script(
     # it.) Anyway, for this reason, let's hold off on importing main.run() as
     # long as possible.
     from . import log_utils
+    from .ui_utils import b2y
 
     log_utils.start_log(verbose=verbose, quiet=quiet)
     log_utils.log_lines_with_sep(
@@ -179,13 +180,13 @@ def run_script(
             f"Flye info file: {info}",
             f"Port: {port}",
             f"Remove parallel edges?: {config.RMDUP2HR[rmdup]}",
-            f"Treat data files as TSV?: {dtsv}",
-            f"Decomp?: {decomp}",
-            f"Post-decomp check?: {dcheck}",
-            f"Debug mode?: {debug}",
-            f"Verbose?: {verbose}",
-            f"Quiet?: {quiet}",
-            f"Dry run?: {dry}",
+            f"Treat data files as TSV?: {b2y(dtsv)}",
+            f"Decomp?: {b2y(decomp)}",
+            f"Post-decomp check?: {b2y(dcheck)}",
+            f"Debug mode?: {b2y(debug)}",
+            f"Verbose?: {b2y(verbose)}",
+            f"Quiet?: {b2y(quiet)}",
+            f"Dry run?: {b2y(dry)}",
         ],
         endsepline=True,
     )

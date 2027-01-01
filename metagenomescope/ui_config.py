@@ -253,6 +253,7 @@ DEFAULT_PATH_SETTINGS = [PATH_SETTINGS_ZOOM, PATH_SETTINGS_TOAST]
 # HTML separators
 ###############################################################################
 
+PARAM_LIST_SEP = html.Span(" / ")
 OPTIONS_SEP = html.Div(style={"margin-top": "0.3em"})
 MEDIUM_SEP = html.Div(style={"margin-top": "0.7em"})
 BIGGER_SEP = html.Div(style={"margin-top": "1em"})
@@ -306,9 +307,8 @@ NO_COMPONENTS_SELECTED_MSG = html.Span(
 
 # html used to represent this parameter, because of course i gotta italicize
 # the "k" who do you think i am
-KMER_TEXT = html.Span(
-    [html.Span("k", style={"font-style": "italic"}), "-mer size"]
-)
+K_TEXT = html.Span("k", style={"font-style": "italic"})
+KMER_TEXT = html.Span([K_TEXT, "-mer size"])
 
 # Is the user specifying a sequence name in the FASTA file, or giving an
 # arbitrary sequence?
@@ -324,10 +324,21 @@ K_MANUAL = "manual"
 MARKERSIZE_AUTO = "auto"
 MARKERSIZE_MANUAL = "manual"
 
-# set to a reasonable approximation of nine plus ten
+# whether or not to show seq lengths in the axis labels of the dot plot
+SHOW_LENGTHS_YES = "yes"
+SHOW_LENGTHS_NO = "no"
+
+# whether or not to colorcode node labels in the dot plot
+COLORCODE_YES = "yes"
+COLORCODE_NO = "no"
+# used when colorcoding is off, or for "other" sequences
+DEFAULT_LABEL_COLOR = "#000000"
+
 K_DEFAULT = 21
-SPACE_DEFAULT = 0
 MARKERSIZE_DEFAULT = 0.1
+SPACE_DEFAULT = 0
+SHOW_LENGTHS_DEFAULT = SHOW_LENGTHS_YES
+COLORCODE_DEFAULT = COLORCODE_YES
 
 # There is some witchcraft associated with this; see the commit message for
 # https://github.com/marbl/MetagenomeScope/commit/89678c470b58facb8ac69a9824a8654730128dcb
@@ -347,6 +358,10 @@ INTERNAL_SPINE_COLOR = "#bbb"
 # writing matplotlib reports the z-order of the outer spines as 2.5, so this
 # value seems to work well.
 INTERNAL_SPINE_ZORDER = 2.2
+
+# font sizes of axis labels
+LABEL_FONTSIZE_GRID = 8
+LABEL_FONTSIZE_SOLO = 15
 
 ###############################################################################
 # Component size rank selection

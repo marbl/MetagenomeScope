@@ -1327,3 +1327,10 @@ def test_get_maxx():
     with pytest.raises(UIError) as ei:
         uu.get_maxx("sdfij")
     assert str(ei.value) == 'Maximum x value: "sdfij" is not a valid number.'
+
+
+def test_b2y():
+    assert uu.b2y(True) == "Yes"
+    assert uu.b2y(False) == "No"
+    # and just in case...
+    assert uu.b2y(None) == "No"
