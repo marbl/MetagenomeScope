@@ -18,7 +18,7 @@ PORT = "Server port number."
 
 RMDUP = "Remove parallel edges."
 
-DATA_TSV = "Treat -n / -e as TSV instead of CSV."
+DTSV = "Treat -n / -e as TSV instead of CSV."
 
 VERBOSE = "Log extra details."
 

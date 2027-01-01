@@ -86,18 +86,18 @@ from . import __version__, defaults, descs, config
     help=descs.RMDUP,
 )
 @click.option(
-    "--dtsv/--no-dtsv",
-    is_flag=True,
-    default=defaults.DATA_TSV,
-    show_default=True,
-    help=descs.DATA_TSV,
-)
-@click.option(
     "--decomp/--no-decomp",
     is_flag=True,
     default=defaults.DECOMP,
     show_default=True,
     help=descs.DECOMP,
+)
+@click.option(
+    "--dtsv/--no-dtsv",
+    is_flag=True,
+    default=defaults.DTSV,
+    show_default=True,
+    help=descs.DTSV,
 )
 @click.option(
     "--dcheck/--no-dcheck",
@@ -145,8 +145,8 @@ def run_script(
     info: str,
     port: int,
     rmdup: str,
-    dtsv: bool,
     decomp: bool,
+    dtsv: bool,
     dcheck: bool,
     debug: bool,
     verbose: bool,
@@ -180,8 +180,8 @@ def run_script(
             f"Flye info file: {info}",
             f"Port: {port}",
             f"Remove parallel edges?: {config.RMDUP2HR[rmdup]}",
-            f"Treat data files as TSV?: {b2y(dtsv)}",
             f"Decomp?: {b2y(decomp)}",
+            f"Treat data files as TSV?: {b2y(dtsv)}",
             f"Post-decomp check?: {b2y(dcheck)}",
             f"Debug mode?: {b2y(debug)}",
             f"Verbose?: {b2y(verbose)}",
@@ -196,11 +196,14 @@ def run_script(
     run(
         graph=graph,
         fasta=fasta,
+        node_data=node_data,
+        edge_data=edge_data,
         agp=agp,
         vtsv=vtsv,
         flye_info=info,
         port=port,
         rmdup=rmdup,
+        dtsv=dtsv,
         debug=debug,
         decomp=decomp,
         dcheck=dcheck,

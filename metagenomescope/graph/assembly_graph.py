@@ -68,10 +68,13 @@ class AssemblyGraph(object):
         self,
         graph_fp,
         fasta_fp=None,
+        node_data_fp=None,
+        edge_data_fp=None,
         agp_fp=None,
         verkko_tsv_fp=None,
         flye_info_fp=None,
         rmdup=config.RMDUP_GFAONLY,
+        dtsv=False,
         run_decomposition=True,
         sanity_check_post_decomposition=True,
     ):
@@ -85,6 +88,12 @@ class AssemblyGraph(object):
         fasta_fp: str or None
             If specified, this should be a path to a FASTA file describing the
             sequences of nodes in the graph.
+
+        node_data_fp: str or None
+            If specified, this should be a path to a CSV file of node metadata.
+
+        edge_data_fp: str or None
+            If specified, this should be a path to a CSV file of edge metadata.
 
         agp_fp: str or None
             If specified, this should be a path to an AGP file describing paths
@@ -113,6 +122,10 @@ class AssemblyGraph(object):
             Tools like Bandage and Gfapy seem to silently remove duplicate
             edges by default, so I GUESS we should mirror them here.
 
+        dtsv: bool
+            If True, treat node / edge data files as TSV. If False, treat them
+            as CSV.
+
         run_decomposition: bool
             If True, run decomposition. If False, skip it.
 
@@ -138,10 +151,18 @@ class AssemblyGraph(object):
 
         self.filename = graph_fp
         self.basename = misc_utils.get_basename_if_fp(graph_fp)
+
         self.fasta_filename = fasta_fp
         self.fasta_basename = misc_utils.get_basename_if_fp(fasta_fp)
         self.seq_holder = None
         self.has_seqs = False
+
+        self.node_data_filename = node_data_fp
+        self.node_data_basename = misc_utils.get_basename_if_fp(node_data_fp)
+        self.edge_data_filename = edge_data_fp
+        self.edge_data_basename = misc_utils.get_basename_if_fp(edge_data_fp)
+        self.data_files_are_tsv = dtsv
+
         self.agp_filename = agp_fp
         self.agp_basename = misc_utils.get_basename_if_fp(agp_fp)
         self.verkko_tsv_filename = verkko_tsv_fp
@@ -452,6 +473,20 @@ class AssemblyGraph(object):
                 "  ...Done. It contained "
                 f"{ui_utils.pluralize(len(self.seq_holder), 'sequence')}."
             )
+
+        if self.node_data_filename is not None:
+            logger.info(
+                f'  Loading input node data file "{self.node_data_basename}"'
+                "..."
+            )
+            logger.info("  ... j/k not implemented yet")
+
+        if self.edge_data_filename is not None:
+            logger.info(
+                f'  Loading input edge data file "{self.edge_data_basename}"'
+                "..."
+            )
+            logger.info("  ... j/k not implemented yet")
 
         # Process paths, if given.
         #
